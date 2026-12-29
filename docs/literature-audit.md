@@ -75,16 +75,29 @@ is the candidate original piece, pending item 4-5 audit.
   not "absent from literature". Candidate: prefix-renormalized fixed
   weights + shared relative-offset maps ⇒ |P|≤1.
 
-## F4 prior-art comparison matrix
-| Neighbour | Operator class | Boundary policy | Shared params | Normalization | Representability conclusion |
-|---|---|---|---|---|---|
-| Normalized convolution 1993 | linear, certainty/applicability | missing=certainty 0 | filter basis shared | weighted LS normalization | estimation accuracy, no exact characterization |
-| Causal softmax attention | input-dependent scores | mask future | QK/V shared | softmax over prefix | none (expressivity empirical) |
-| Row-renormalized truncated kernel | convolution kernel | clip + renormalize rows to sum 1 | kernel shared | row-stochastic | weighted-average preservation only |
-| F4 (ours) | tied linear A_δ, shared B_δ | prefix D_i grows | B_δ, q_δ fixed | α=q_δ/Q_i | exact: representable iff |P|≤1 |
+## F4 prior-art comparison matrix (constraint-based)
 
-Gap: neighbours normalize to preserve averaging/estimation; none
-characterizes exact representability of a tied operator under
-prefix renormalization + shared-map rigidity. Search coverage still
-incomplete: Toeplitz row-stochastic, fixed relative-position logits
-attention, variable-length tied operators remain to check.
+| Neighbour | Tied offsets | Prefix normalization | Position-independent target | Shared-map factorization | Exact representability theorem |
+|---|---|---|---|---|---|
+| Normalized convolution | related | yes, certainty/applicability | not F4 setup | filter/basis shared, own framework | not established by cited source |
+| Causal softmax attention | often | yes | not generally | shared projections, different structure | not established |
+| Row-renormalized truncated kernel | yes | yes, same formula `q_δ/Q_i` | depends on formulation | depends | needs exact source |
+| F4 (ours) | yes | yes | yes | yes, `A_δ=(q_δ/Q_i)B_δ` ∀i | iff `|P|≤1` |
+
+Distinctions: Toeplitz = tied diagonals; row-stochastic = rows sum
+1; F4 extra rigidity = fixed target factored as prefix-normalized
+scalar × shared map at every position. Normalization mechanism
+itself is known; candidate is exact characterization under
+position-independent target + shared maps. Gap statement provisional
+pending theorem-level comparison.
+
+F4 assumptions (always state): finite window `w`; all lengths
+`n≥w`; `D_i={0..min(w-1,i-1)}`; fixed `q_δ≥0`; `Q_i>0` every `i`
+(forces `q_0>0`); shared `B_δ` independent of `i`; target `A_δ`
+independent of `i`; exact equality, not approximation.
+
+Five-question test for any candidate source: fixed target `A_δ`?
+maps shared across positions? normalization domain grows with
+prefix? exact equality every position? support restriction `|P|≤1`
+derived? All five yes = possible exact prior result; normalization
+only = neighbour.
