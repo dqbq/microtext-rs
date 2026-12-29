@@ -60,7 +60,8 @@ theorem lean03_active_kernel_sign_opposition
   by_cases ha : (0 : Rat) ≤ a
   · left
     refine ⟨ha, ?_⟩
-    by_contra hb
+    by_cases hb : b ≤ 0
+    · exact hb
     have hb' : (0 : Rat) < b := by grind
     have hq1' : (0 : Rat) ≤ q1 := by grind
     have h1 : (0 : Rat) ≤ q1 * a := Rat.mul_nonneg hq1' ha
@@ -69,7 +70,8 @@ theorem lean03_active_kernel_sign_opposition
   · right
     have ha' : a < 0 := by grind
     refine ⟨by grind, ?_⟩
-    by_contra hb
+    by_cases hb : (0 : Rat) ≤ b
+    · exact hb
     have hb' : b < 0 := by grind
     have h1 : (0 : Rat) < q1 * (-a) :=
       Rat.mul_pos hq1 (by grind)
@@ -86,7 +88,8 @@ theorem lean03_active_kernel_pos_forces_neg_right
     (ha : 0 < a) (h : q1 * a + q2 * b = 0) :
     b < 0 := by
   have h1 : (0 : Rat) < q1 * a := Rat.mul_pos hq1 ha
-  by_contra hb
+  by_cases hb : b < 0
+  · exact hb
   have hb' : (0 : Rat) ≤ b := by grind
   have hq2' : (0 : Rat) ≤ q2 := by grind
   have h2 : (0 : Rat) ≤ q2 * b := Rat.mul_nonneg hq2' hb'
@@ -98,7 +101,8 @@ theorem lean03_active_kernel_pos_forces_neg_left
     (hb : 0 < b) (h : q1 * a + q2 * b = 0) :
     a < 0 := by
   have h2 : (0 : Rat) < q2 * b := Rat.mul_pos hq2 hb
-  by_contra ha
+  by_cases ha : a < 0
+  · exact ha
   have ha' : (0 : Rat) ≤ a := by grind
   have hq1' : (0 : Rat) ≤ q1 := by grind
   have h1 : (0 : Rat) ≤ q1 * a := Rat.mul_nonneg hq1' ha'
