@@ -1,15 +1,23 @@
 # HOS — Higher-Order Sequence Algebra
 
-## Formalization v0.2 (specification, no code)
+## Formalization v0.3 (specification, no code)
+
+**FORMALIZATION UNDER REVIEW** — not frozen, not verified.
 
 Exploratory research concept, Chapter 1. Working name, draft formalism,
 **not** an established discovery. Claims are registered in
 [claims.md](claims.md). Mathematical validity, literature novelty, and
 practical advantage are three separate claims, always.
 
-**Status: Theorem 1 proof accepted within its stated scope. HOS
-framework: verification pending. No architecture or Rust implementation
-until this specification survives review.**
+**Review ledger:** Theorem 1 separation — accepted within scope.
+General separation proposition — mathematically sound. Stability
+proposition — formal proof in Section 6, uniformity audit pending.
+Prefix consistency — assumptions formalized in Section 7. Canonical
+decomposition — uniqueness proven conditional on existence
+(Section 9), existence itself can fail. Information preservation —
+characterized for convex aggregation (Section 5), remedies open.
+Computational advantage — unestablished. No architecture or Rust
+implementation until this specification survives review.
 
 ## 1. Function space and norm (R-006)
 
@@ -109,55 +117,109 @@ It does not separate HOS from multi-layer attention, which composes
 pairwise operations with nonlinearities. The open question is
 efficiency and guarantees at comparable resources (Claim C-003).
 
-## 5. A5b analysis obligation: what normalization loses (R-007)
+## 5. A5b: information-loss characterization of convex aggregation (R-007)
 
-Output-scale control is not information preservation. Examples:
+Stability and information preservation are separate questions and are
+not merged into one theorem. **Does convex aggregation preserve
+higher-order interaction information? In general, no:**
 
-- Convex combination: `(Φ_1, Φ_2) = (a, -a)` with equal weights and
-  `(0, 0)` both give `y_i = 0`; interaction magnitude and opposition
-  are invisible in the output.
-- Softmax weights are invariant to adding a constant to all logits;
-  absolute evidence strength is lost unless carried separately.
+**Proposition (aggregation kernel).** Fix position `i` with
+`m = |H_i|` structures and fixed convex weights `α_S > 0`. The
+aggregation map `A : (R^d)^m → R^d`, `A((v_S)) = Σ_S α_S v_S`, is
+linear with rank at most `d`, hence kernel dimension at least
+`(m-1)d`. For `m ≥ 2` it is never injective: distinct interaction
+configurations collide, e.g. `(a, -a)` and `(0, 0)` at equal weights.
+Fibers are affine subspaces `A^{-1}(y)` of dimension `≥ (m-1)d`.
 
-Proof obligations before A5b can be adopted in any form:
+Corollaries and variants:
 
-1. Characterize the fibers of the aggregation map: which input
-   configurations collide.
-2. State sufficient conditions for injectivity on a restricted class
-   (e.g. weight lower bounds, linearly independent interaction ranges,
-   an auxiliary unnormalized magnitude channel such as log-sum-exp).
-3. Measure the loss on synthetic tasks where magnitude is the label.
+- Magnitude/opposition information inside the kernel is unrecoverable
+  from `y_i` alone, however bounded the output is.
+- Softmax weights add a second loss: invariance to constant logit
+  shifts removes absolute evidence strength.
+- Input-dependent weights make `A` nonlinear; collisions persist
+  (the `(a,-a)` vs `(0,0)` example needs only equal weights at those
+  inputs), and fiber structure becomes input-dependent.
 
-## 6. Stability: sufficient conditions (conjecture → proposition form)
+**Preservation remedies (open, to be tested, not assumed):**
 
-**Proposition (stability, sufficient conditions).** Assume A1–A5a,
-order at most `k`, per-argument Lipschitz constant `L` uniform in
-`i, S, n` (A4), and bounded interactions `‖Φ_S‖ ≤ M` (A3).
+1. **Order-stratified aggregation:** output the tuple of per-order
+   sums `(y_i^{(1)}, y_i^{(2)}, y_i^{(3)})` instead of one sum.
+   Kernel dimension drops to `Σ_r (m_r - 1)d` over orders present;
+   cross-order cancellation is eliminated, within-order remains.
+2. **Magnitude channel:** append an unnormalized statistic such as
+   log-sum-exp of interaction norms.
+3. **Multi-head aggregation:** several independent weightings; kernel
+   is the intersection, shrinking with each generic head.
 
-- Fixed weights: `T` is `kL`-Lipschitz w.r.t. `‖·‖_seq`, independent
-  of `n`. Reason: per-argument `L` gives joint bound `rL ≤ kL` under
-  the sup norm by telescoping over arguments; convex combination
-  preserves the bound.
-- Input-dependent weights: if additionally
-  `‖α_i(X) - α_i(X')‖_1 ≤ L_α ‖X-X'‖_seq` uniformly, then `T` is
-  `(kL + M·L_α)`-Lipschitz, independent of `n`.
+Proof obligations: characterize fibers for input-dependent weights;
+state conditions under which remedies restore injectivity on a
+restricted interaction class; measure loss on synthetic tasks where
+magnitude/opposition is the label.
 
-Status: proof sketch complete; formal write-up and uniformity audit
-pending. Without uniformity in `n`, `n`-independence does not follow.
+## 6. Stability proposition (complete proof, sufficient conditions)
 
-## 7. Translation equivariance and variable length (R-009)
+**Assumptions.** (i) Each `H_i` is finite. (ii) Weights for `X` and
+`X'` are defined on the **same** structure index set `H_i`.
+(iii) Order at most `k`. (iv) Per-argument Lipschitz constant `L` and
+bound `M` are **uniform over all `n`, `i`, `S`** (A3, A4).
+(v) Inputs lie in the bounded domain `‖X‖_seq, ‖X'‖_seq ≤ B`.
 
-A2 parameter sharing by relative offsets plus A1 causality imply
-**prefix consistency**: for `i ≤ m ≤ n`,
+**Proposition.** Under A1–A5a and (i)–(v):
+
+- Fixed weights: `‖T(X) - T(X')‖_seq ≤ kL ‖X - X'‖_seq`.
+- Input-dependent weights with uniform bound
+  `‖α_i(X) - α_i(X')‖_1 ≤ L_α ‖X-X'‖_seq` for all `n, i`:
+  `‖T(X) - T(X')‖_seq ≤ (kL + M·L_α) ‖X - X'‖_seq`.
+
+Constants are independent of `n` precisely because of uniformity (iv).
+
+**Proof.** Fix `i` and `S = (j_1,...,j_r)`, `r ≤ k`. Telescope over
+arguments, changing one at a time and applying per-argument Lipschitz
+(A4) at each step:
 
 ```
-(T_n(X))_i = (T_m(X_1..X_m))_i
+‖Φ_S(X_S) - Φ_S(X'_S)‖ ≤ Σ_t L‖x_{j_t} - x'_{j_t}‖ ≤ rL‖X-X'‖_seq ≤ kL‖X-X'‖_seq.
 ```
 
-whenever aggregation weights also depend only on relative offsets and
-causal inputs. Boundary effect: near `i = 1` the window is truncated,
-so `H_i` is smaller; this is a defined behaviour, not an exception.
-Proof obligation: verify weight rule satisfies the same locality.
+Fixed weights: `y_i - y'_i = Σ_S α_S (Φ_S(X_S) - Φ_S(X'_S))`, so by
+triangle inequality and `Σ α_S = 1`, `‖y_i - y'_i‖ ≤ kL‖X-X'‖_seq`.
+Taking max over `i` gives the claim.
+
+Input-dependent weights: split
+`y_i - y'_i = Σ_S α_S(X)(Φ_S(X_S)-Φ_S(X'_S)) + Σ_S (α_S(X)-α_S(X'))Φ_S(X'_S)`.
+First sum bounded by `kL‖X-X'‖_seq` as above; second by
+`M‖α_i(X)-α_i(X')‖_1 ≤ M·L_α‖X-X'‖_seq` using A3. ∎
+
+**Audit notes.** Without uniformity (iv), no `n`-independent constant
+follows. Without same index set (ii) — e.g. structure family depending
+on input — the proof breaks at the first line. The `M·L_α` term
+requires the stated uniform `L_1` weight bound; softmax weights do not
+automatically provide a useful `L_α`.
+
+## 7. Prefix consistency: assumptions and proof (R-009)
+
+**Assumptions.** (P1) `H_i` depends only on `i` and the window/order
+parameters, not on total length `n` or future positions.
+(P2) Interaction parameters depend only on relative-offset pattern
+(A2 sharing). (P3) Aggregation weights `α_{i,S}` depend only on inputs
+at positions `≤ i` (weight-rule locality), including any normalization
+denominator, which ranges over `H_i` only — never over the whole
+sequence. (P4) `Φ_S` depends only on `X_S`.
+
+**Proposition.** Under A1, A2, and P1–P4, for `i ≤ m ≤ n`:
+`(T_n(X))_i = (T_m(X_1..X_m))_i`.
+
+**Proof.** By A1 every `S ∈ H_i` lies in `{1..i} ⊆ {1..m}`; by P1 the
+family `H_i` is the same in both computations; by P2 the parameters of
+each `Φ_S` are the same; by P4 each `Φ_S(X_S)` is the same; by P3 each
+weight `α_{i,S}` is the same. Hence the convex sums agree term by
+term. ∎
+
+**Failure example.** Softmax normalization over all positions of the
+sequence violates P3: extending the sequence changes the denominator,
+hence `y_i`, hence prefix consistency fails. Causality and parameter
+sharing alone do not suffice.
 
 ## 8. Complexity: interaction count vs FLOPs (R-008)
 
@@ -181,21 +243,46 @@ comparator: local attention costs `O(n·w·d + n·d^2)` per layer.
 Comparing local HOS only with full `O(n^2)` attention is not a fair
 efficiency claim.
 
-## 9. Identifiability and canonical form (R-010)
+## 9. Canonical decomposition: uniqueness conditional on existence (R-010)
 
-Representation is not unique (R-005): gauge freedom includes moving
-terms between structures and adding cancelling pairs. Candidate
-canonical form, ANOVA-style: fix a reference product measure `μ` on
-inputs and require, for every structure `S` and proper subset
-`T ⊊ S`,
+Two different questions must not be conflated: (a) removing
+lower-order components from each interaction term, and (b) unique
+decomposition of the whole operator. Full support of a measure alone
+settles neither.
 
-```
-E_μ[ Φ_S(X_S) | X_T ] = 0
-```
+**Setup.** Fix position `i`, window variables `X_W`, a **product**
+measure `μ` on inputs, square-integrable interaction maps, fixed
+aggregation weights absorbed into `Φ_S`, and hierarchical
+orthogonality: for every structure `S` and proper subset `T ⊊ S`,
+`E_μ[Φ_S(X_S) | X_T] = 0`.
 
-plus A5a normalization. Conjecture: under `μ` with full support, this
-makes the decomposition unique. Status: conjecture; existence of the
-decomposition for sequence operators and the choice of `μ` are open.
+**Proposition (uniqueness given existence).** Under the setup above,
+if `y_i = Σ_{S∈H_i} Φ_S(X_S)` with each `Φ_S` satisfying hierarchical
+orthogonality, the decomposition is unique `μ`-almost everywhere.
+
+**Proof sketch.** Distinct components are pairwise orthogonal in
+`L^2(μ)`: for `S ≠ U`, one is not a subset of the other, say
+`j ∈ S \ U`. Then `E[Φ_S | X_{-j}] = E[ E[Φ_S | X_{S\{j}}] | X_{-j} ] = 0`
+by hierarchical orthogonality and product structure, and `Φ_U` is
+measurable w.r.t. `X_{-j}`, so `E[⟨Φ_S, Φ_U⟩] = 0`. If two
+decompositions agree, their difference is a sum of pairwise
+orthogonal terms equal to zero, so each term is zero a.e. ∎
+
+**Existence can fail (counterexample).** Let `j ≠ i` in the window and
+`y_i = x_j` (copy a neighbour). Any representing term containing `j`
+and `i`, e.g. `Φ_{i,j} = x_j`, violates orthogonality for proper
+subset `{j}`: `E[Φ_{i,j} | x_j] = x_j ≠ 0`. Terms not containing `j`
+cannot produce dependence on `x_j`. So no canonical decomposition
+exists within structures containing `i`; existence requires the
+operator's ANOVA components on subsets not containing `i` to vanish,
+or enlarging the family beyond `i`-structures. Input-dependent weights
+break the setup entirely: `α_S(X)Φ_S(X_S)` is not a function of `X_S`
+alone.
+
+Status: uniqueness proposition proof sketch complete; existence
+conditions, choice of `μ`, boundary structures, and admissible
+function space remain open. Uniqueness is not claimed from full
+support alone.
 
 ## 10. Failure modes when an axiom is absent
 
@@ -214,10 +301,10 @@ counterexample instance before it is used in any proof.
 
 ## 11. Proof obligations before implementation
 
-1. Formal stability proof with uniformity audit (Section 6).
-2. A5b fiber characterization and preservation conditions (Section 5).
-3. Prefix-consistency proof including the weight rule (Section 7).
-4. Canonical-form existence/uniqueness or counterexample (Section 9).
+1. Independent audit of stability proof uniformity assumptions (Section 6).
+2. A5b remedies: preservation conditions for order-stratified /
+   magnitude-channel / multi-head aggregation (Section 5).
+3. Canonical-form existence conditions and choice of measure (Section 9).
 5. Counterexample hunt: can 2-layer attention simulate order-3
    products at equal budget? Does position-aware A2 suffice for Bangla
    morphology? Does A5a destroy task-relevant magnitude?
