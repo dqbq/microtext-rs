@@ -67,13 +67,17 @@ knowledge. That is research.
 
 ## Current phase: Chapter 1 — Mathematical Verification
 
-No new architecture or Rust implementation until: definitions and
-A1–A6 consistency checked, Theorem 1 assumptions/proof audited, each
-axiom removed in search of counterexamples, second theorem candidate
-formed, and literature relation verified. Theorem 1 status:
-**PROVISIONALLY VERIFIED — REQUIRES INDEPENDENT REVIEW**, not
-"proven original contribution". Mathematical validity, literature
-novelty, and practical significance are separate claims.
+No new architecture or Rust implementation until the HOS Formalization
+v0.2 specification ([hos.md](hos.md)) survives review: exact A1–A6,
+A5 split into A5a aggregation stability (axiom) and A5b information
+preservation (analysis obligation, not an axiom), stability sufficient
+conditions, interaction count separated from FLOPs, general separation
+proposition with Theorem 1 as `k=3` corollary, and failure modes
+stated as possibilities with counterexample instances. Theorem 1
+status: **proof accepted within scope, PROVISIONALLY VERIFIED —
+REQUIRES INDEPENDENT REVIEW**; HOS framework: verification pending.
+Mathematical validity, literature novelty, and practical significance
+are separate claims.
 
 Experiment reports separate: (1) empirical performance
 (loss/perplexity), (2) resource efficiency (parameters, training

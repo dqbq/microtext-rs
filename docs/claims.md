@@ -15,6 +15,21 @@ irrelevant, or wrongly supported).
 | C-005 | Looped shared layers converge to a fixed point under contraction conditions, giving depth with stability guarantees. | Looped 100k-exp trained stably; dynamical-systems literature (ADAPT) | Conjectured | Non-contractive weights diverge or oscillate | Measure ‖x_{t+1}−x_t‖ across loops during training | Chapter 3 definitions (pending) |
 | C-006 | Factorized embedding rank imposes a provable information-capacity bound with testable predictions for val_loss vs rank. | Rank-8 (10K) and rank-16 (100K) models trained; information-bottleneck literature (ADAPT) | Conjectured | Capacity may not bind at our data scale | Rank sweep at equal total parameters | Chapter 4 definitions (pending) |
 
+## Review questions
+
+| ID | Question | Status |
+| --- | --- | --- |
+| R-001 | Arbitrary nonlinear pairwise functions allowed? | Answered: yes, no regularity assumed |
+| R-002 | Domain R^3 or bounded/discrete? | Answered: any domain with the required grid |
+| R-003 | Permutation symmetry vs ordered sequence? | Answered: A2 revised to position-aware + translation equivariance |
+| R-004 | Lipschitz constant determination? | Answered: from parameterization, order, activation bound; bounded domain only |
+| R-005 | HOS representation unique? | Answered: no, gauge freedom; canonical form is R-010 |
+| R-006 | Function space and norm? | Specified in hos.md v0.2: sup norm over positions, operator family across lengths |
+| R-007 | What information does A5 normalization lose? | Open: A5b analysis obligation, fiber characterization pending |
+| R-008 | Interaction count vs actual FLOPs? | Specified: count × per-structure cost × backward factor; fair comparator is local attention at same window/budget |
+| R-009 | Translation equivariance, variable length? | Prefix consistency stated; proof obligation includes weight rule |
+| R-010 | Identifiable/canonical HOS form? | Conjecture: ANOVA-style orthogonality under reference measure; existence open |
+
 ## Literature decisions
 
 | Source | Decision | Reason |
