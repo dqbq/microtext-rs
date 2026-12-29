@@ -43,3 +43,5 @@ cc -O2 -std=c11 -Wall -Wextra -o rational_prefix rational_prefix.c
 cc -O2 -std=c11 -Wall -Wextra -o debt_residual_ceng01 debt_residual_ceng01.c && ./debt_residual_ceng01
 cc -O2 -std=c11 -Wall -Wextra -o signed_q_ceng02 signed_q_ceng02.c
 ./signed_q_ceng02
+cc -O2 -std=c11 -Wall -Wextra -o perf_two_offset_ceng07 perf_two_offset_ceng07.c
+./perf_two_offset_ceng07
