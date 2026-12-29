@@ -48,3 +48,4 @@ jobs:
           ~/.elan/bin/lean lean/RepresentabilityDefs.lean
           ~/.elan/bin/lean lean/FiniteWitness.lean
           ~/.elan/bin/lean lean/OrderComplexity.lean
+          ~/.elan/bin/lean lean/Lean02Gauge.lean
