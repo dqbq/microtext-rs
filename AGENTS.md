@@ -21,3 +21,10 @@
    clearly licensed.
 6. **Deterministic by default.** Same seed, same model, same output, on
    every machine. Randomness goes through the hand-written RNG only.
+7. **Invent, do not copy.** This is PhD-level mathematics research.
+   Prior art is surveyed and cited for mechanisms and open problems;
+   implementations and mathematics here are our own. Every new
+   mechanism starts as a definition with complexity/stability/gradient
+   analysis, is gradient-checked, and must win a controlled experiment
+   (equal params/data/steps/seed, held-out val_loss) or be recorded as
+   a negative result. See `docs/research.md`.

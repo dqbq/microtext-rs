@@ -1,5 +1,42 @@
 # Architecture research: not the way everyone does it
 
+## The research program
+
+This project is run as PhD-level research in mathematics: the goal is
+not to re-implement known architectures at bigger sizes, but to
+**invent** — a new mathematical mechanism for sequence modeling, proven
+on paper and measured in code, built entirely from scratch.
+
+The central research question:
+
+> Can a new sequence-mixing operator, designed from first principles,
+> beat attention at equal parameters and equal compute on byte-level
+> Bangla+English data — with mathematical guarantees (complexity,
+> stability, gradient behaviour) that attention does not have?
+
+How we work, as researchers:
+
+1. **Prior art first.** Survey what exists (below), cite it honestly,
+   and state precisely what is *not* yet known or done. Originality is
+   claimed only where it is real.
+2. **Mathematics before code.** Every new mechanism starts as a
+   definition: the operator, its complexity, its stability and gradient
+   properties, what it can and cannot express. Conjectures are labelled
+   conjectures until proven.
+3. **Implementation from scratch.** The mechanism is implemented by
+   hand in this repo, gradient-checked against numeric derivatives.
+4. **Controlled experiments.** Equal parameters, data, steps, seed;
+   held-out `val_loss` decides; ablations isolate each ingredient;
+   negative results are recorded, not hidden.
+5. **Write it up.** Each milestone becomes a paper-style report:
+   problem, prior art, new mathematics, proofs, experiments, limits.
+   Together they form a thesis.
+
+Honest boundary: a PhD degree is awarded by a university, with a
+supervisor and examination. This repo is the research itself — the
+invention, the proofs, the experiments, and the writing — done to that
+standard, whoever eventually examines it.
+
 MicroText is built from scratch, and it will not just clone the standard
 transformer recipe at bigger sizes. This file records what we studied,
 what we are trying ourselves, and how every idea must prove itself:
