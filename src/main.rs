@@ -175,6 +175,17 @@ fn curriculum(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+fn eval(args: &[String]) -> Result<(), String> {
+    let model_path = flag(args, "--model").ok_or("eval needs --model")?;
+    let data_path = flag(args, "--data").ok_or("eval needs --data")?;
+    let windows: usize = parse(args, "--windows", 50)?;
+    let model = Model::load(std::path::Path::new(&model_path))
+        .map_err(|e| format!("cannot load {model_path}: {e}"))?;
+    let data = std::fs::read(&data_path).map_err(|e| e.to_string())?;
+    println!("{:.4}", model.eval_loss(&data, windows));
+    Ok(())
+}
+
 fn train(args: &[String]) -> Result<(), String> {
     let data_path = flag(args, "--data").unwrap_or_else(|| "data/sample-bn-en.txt".into());
     let steps: usize = parse(args, "--steps", 2000)?;
@@ -286,6 +297,7 @@ fn run() -> Result<(), String> {
         Some("dump-extract") => dump_extract(),
         Some("average") => average(&args[1..]),
         Some("curriculum") => curriculum(&args[1..]),
+        Some("eval") => eval(&args[1..]),
         Some("train") => train(&args[1..]),
         Some("generate") => generate(&args[1..]),
         Some("-h" | "--help" | "help") | None => {
