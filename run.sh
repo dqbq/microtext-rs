@@ -69,3 +69,4 @@ cc -O2 -std=c11 -Wall -Wextra -o seq_window_ceng02 seq_window_ceng02.c && ./seq_
 cc -O2 -std=c11 -Wall -Wextra -o signed_offset_guard_ceng07 signed_offset_guard_ceng07.c && ./signed_offset_guard_ceng07
 cc -O2 -std=c11 -Wall -Wextra -o manifest_row_shape_data02 manifest_row_shape_data02.c && ./manifest_row_shape_data02
 cc -O2 -std=c11 -Wall -Wextra -o manifest_dup_data01 manifest_dup_data01.c && ./manifest_dup_data01
+cc -O2 -std=c11 -Wall -Wextra -o split_range_policy_data04 split_range_policy_data04.c && ./split_range_policy_data04
