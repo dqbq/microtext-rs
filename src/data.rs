@@ -214,6 +214,147 @@ pub fn prepare(raw: &[u8], val_percent: u64) -> Prepared {
     Prepared { train, val, stats }
 }
 
+/// Clean one article's wikitext into plain lines (hand-written):
+/// drop templates, refs, tables, headings markup, links keep text.
+pub fn clean_wikitext(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let bytes = text.as_bytes();
+    let mut i = 0;
+    let mut template_depth = 0usize;
+    while i < bytes.len() {
+        if text[i..].starts_with("{{") {
+            template_depth += 1;
+            i += 2;
+            continue;
+        }
+        if text[i..].starts_with("}}") {
+            template_depth = template_depth.saturating_sub(1);
+            i += 2;
+            continue;
+        }
+        if template_depth > 0 {
+            i += text[i..].chars().next().map_or(1, |c| c.len_utf8());
+            continue;
+        }
+        if text[i..].starts_with("[[") {
+            if let Some(end) = text[i..].find("]]") {
+                let inner = &text[i + 2..i + end];
+                let label = inner.rsplit('|').next().unwrap_or(inner);
+                let lower = inner.to_ascii_lowercase();
+                if !lower.starts_with("file:")
+                    && !lower.starts_with("image:")
+                    && !lower.starts_with("category:")
+                    && !inner.contains(':')
+                {
+                    out.push_str(label);
+                } else if inner.contains('|')
+                    && !lower.starts_with("file:")
+                    && !lower.starts_with("image:")
+                    && !lower.starts_with("category:")
+                {
+                    out.push_str(label);
+                }
+                i += end + 2;
+                continue;
+            }
+        }
+        if text[i..].starts_with("<ref") {
+            if let Some(end) = text[i..].find("</ref>") {
+                i += end + 6;
+                continue;
+            }
+            if let Some(end) = text[i..].find("/>") {
+                i += end + 2;
+                continue;
+            }
+        }
+        if bytes[i] == b'<' {
+            if let Some(end) = text[i..].find('>') {
+                i += end + 1;
+                continue;
+            }
+        }
+        if text[i..].starts_with("{|") {
+            if let Some(end) = text[i..].find("|}") {
+                i += end + 2;
+                continue;
+            }
+        }
+        let ch = text[i..].chars().next().unwrap_or(' ');
+        if ch != '\'' && ch != '=' && ch != '#' && ch != '*' {
+            out.push(ch);
+        }
+        i += ch.len_utf8();
+    }
+    out.replace("&amp;", "&")
+        .replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&quot;", "\"")
+        .replace("&nbsp;", " ")
+}
+
+/// Stream a Wikipedia XML dump (stdin) to cleaned article text lines.
+/// Only namespace 0, skips redirects. Hand-written, page by page.
+pub fn extract_dump<R: std::io::Read, W: std::io::Write>(
+    mut input: R,
+    mut output: W,
+) -> std::io::Result<u64> {
+    let mut written = 0u64;
+    let mut buf: Vec<u8> = Vec::with_capacity(1 << 20);
+    let mut chunk = [0u8; 65536];
+    loop {
+        let n = input.read(&mut chunk)?;
+        if n == 0 {
+            break;
+        }
+        buf.extend_from_slice(&chunk[..n]);
+        while let Some(end) = find_subslice(&buf, b"</page>") {
+            let page: Vec<u8> = buf.drain(..end + 7).collect();
+            written += process_page(&page, &mut output)?;
+        }
+        if buf.len() > 64 << 20 {
+            buf.drain(..buf.len() / 2);
+        }
+    }
+    Ok(written)
+}
+
+fn find_subslice(hay: &[u8], needle: &[u8]) -> Option<usize> {
+    hay.windows(needle.len()).position(|w| w == needle)
+}
+
+fn process_page<W: std::io::Write>(page: &[u8], output: &mut W) -> std::io::Result<u64> {
+    let text = String::from_utf8_lossy(page);
+    if !text.contains("<ns>0</ns>") || text.contains("<redirect") {
+        return Ok(0);
+    }
+    let Some(start) = text.find("<text") else {
+        return Ok(0);
+    };
+    let Some(gt) = text[start..].find('>') else {
+        return Ok(0);
+    };
+    let body_start = start + gt + 1;
+    let Some(end) = text[body_start..].find("</text>") else {
+        return Ok(0);
+    };
+    let body = &text[body_start..body_start + end];
+    if body.len() < 200 {
+        return Ok(0);
+    }
+    let cleaned = clean_wikitext(body);
+    let mut written = 0u64;
+    for line in cleaned.lines() {
+        let line = line.trim();
+        if line.chars().count() >= 40 {
+            output.write_all(line.as_bytes())?;
+            output.write_all(b"\n")?;
+            written += line.len() as u64 + 1;
+        }
+    }
+    Ok(written)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -270,6 +411,21 @@ mod tests {
         assert!(out.contains("ঢাকা বাংলাদেশের রাজধানী।"), "got: {out}");
         assert!(out.contains("দ্বিতীয় অনুচ্ছেদ \"উদ্ধৃতি\" সহ।"), "got: {out}");
         assert!(extract_wiki_text(b"{}").is_empty());
+    }
+
+    #[test]
+    fn cleans_wikitext_and_dump() {
+        let wiki = "ঢাকা [[বাংলাদেশ|বাংলাদেশের]] রাজধানী। {{তথ্যছক}} <ref>উৎস</ref> আরও লেখা এখানে আছে অনেক।";
+        let out = clean_wikitext(wiki);
+        assert!(out.contains("বাংলাদেশের রাজধানী"), "got: {out}");
+        assert!(!out.contains("তথ্যছক"));
+        let dump = format!(
+            "<page><ns>0</ns><revision><text>{}</text></revision></page>",
+            "এটি একটি দীর্ঘ বাংলা বাক্য যা পরীক্ষার জন্য লেখা হয়েছে এখানে। ".repeat(10)
+        );
+        let mut buf = Vec::new();
+        let n = extract_dump(dump.as_bytes(), &mut buf).unwrap();
+        assert!(n > 0 && !buf.is_empty());
     }
 
     #[test]

@@ -133,6 +133,15 @@ fn extract(args: &[String]) -> Result<(), String> {
         .map_err(|e| format!("cannot write extracted text: {e}"))
 }
 
+fn dump_extract() -> Result<(), String> {
+    let stdin = std::io::stdin();
+    let stdout = std::io::stdout();
+    let n = microtext::data::extract_dump(stdin.lock(), stdout.lock())
+        .map_err(|e| format!("dump extract failed: {e}"))?;
+    eprintln!("dump-extract wrote {n} bytes");
+    Ok(())
+}
+
 fn train(args: &[String]) -> Result<(), String> {
     let data_path = flag(args, "--data").unwrap_or_else(|| "data/sample-bn-en.txt".into());
     let steps: usize = parse(args, "--steps", 2000)?;
@@ -237,6 +246,7 @@ fn run() -> Result<(), String> {
         },
         Some("prepare") => prepare(&args[1..]),
         Some("extract") => extract(&args[1..]),
+        Some("dump-extract") => dump_extract(),
         Some("train") => train(&args[1..]),
         Some("generate") => generate(&args[1..]),
         Some("-h" | "--help" | "help") | None => {
