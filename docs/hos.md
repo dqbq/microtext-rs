@@ -1,6 +1,6 @@
 # HOS — Higher-Order Sequence Algebra
 
-## Formalization v1.2 — specification corrections (specification, no code)
+## Formalization v1.3 — domain and slot formalization (specification, no code)
 
 **FORMALIZATION UNDER REVIEW** — not frozen, not verified.
 
@@ -111,10 +111,13 @@ assumed), on a domain containing a grid
   positions with incompatible remaining weights). Weight-map
   compatibility condition: the admissible `α_{i,S}` rule and shared
   `Φ` must jointly realize the tied class; position-dependent `α`
-  may modulate but not break the factorization. Representability
-  holds under explicit
-  conditions: fixed weights with `α_S ≥ α_min > 0` on the relevant
-  order-1/order-2 structures, and admissible `Φ_S` including linear
+  may modulate but not break the factorization. For the general
+  offset-tied class, the fixed-weight algebraic construction uses
+  **F3 padded slots**: fixed `α_δ > 0`, `Σ_{δ<w} α_δ = 1`,
+  `B_δ = A_δ/α_δ`. This is not an F1 construction; F1 is subject to
+  its available-slot boundary degeneracy. Representability holds
+  under explicit conditions: F3 weights with `α_δ ≥ α_min > 0`, and
+  admissible `Φ_S` including linear
   maps of norm up to `max_δ‖A_δ‖/α_min`, giving
   `‖Φ_δ‖ ≤ (sup_δ‖A_δ‖/α_min)·B` on `‖x‖ ≤ B` (signed scale lives inside
   `Φ_S`, e.g. `Φ_δ(x_j,x_i) = A_δ x_j / α_δ` for offset-tied weights `α_δ`; identity via F3 padding construction: `α_0=1/w`, shared `B_0=wI`, other terms zero (not an F1 construction)). Separate restrictions, not one condition: if a required structure
@@ -137,7 +140,12 @@ norm-bounded, coefficient representability must satisfy
 position-wise normalization feasibility.** Padding is a construction,
 not a substitute for the theorem.
 
-**Setup.** Tied linear operator `y_i = Σ_{δ∈D_i} A_δ x_{i-δ}`,
+**Setup.** The theorem concerns the tied operator family over all
+sequence lengths `n ≥ w`, so every offset `δ ∈ {0,...,w-1}` is
+applicable at some position and coefficients are identifiable. (For
+fixed `n < w`, offsets `δ ≥ n` never apply and are unconstrained;
+restrict to the active offset set.) Tied linear operator
+`y_i = Σ_{δ∈D_i} A_δ x_{i-δ}`,
 `D_i = {0,...,min(w-1,i-1)}`, shared maps `Φ_δ = B_δ x_{i-δ}`,
 weights `α_{i,δ} ≥ 0` in general (hence `>0` on support offsets), scalar weights, shared `B_δ` at every applicable position. Support `P = {δ : A_δ ≠ 0}`, zero offsets
 `Z = {δ : A_δ = 0}`.
@@ -152,9 +160,9 @@ represent general tied operators with nonzero later offsets.
 nonzero offsets, flexibility on zero offsets. **F3** fixed weights
 on **padded slots**: full slot set `D={0,...,w-1}` every position,
 `Σ_{δ<w} α_δ = 1`, missing slots null. F1 ≠ F3 (missing slots exist
-only in F3). Fixed unnormalized base weights renormalized per
-position, `α_{i,δ}=q_δ/Σ_{η∈D_i}q_η`, is a distinct class (effective
-weights position-dependent), not F1. The boundary theorem is F2;
+only in F3). **F4** fixed base weights with available-slot renormalization:
+`α_{i,δ}=q_δ/Σ_{η∈D_i}q_η` (effective weights position-dependent);
+distinct from F1/F2, not analyzed yet. The boundary theorem is F2;
 padding is F3.
 
 **Lemma (weight rigidity).** For `δ ∈ P`, `A_δ = α_{i,δ} B_δ` with
@@ -180,8 +188,12 @@ offsets: feasibility is exactly the two displayed conditions.
 
 **Absorber definition.** An absorber is a zero-output normalization
 component: `Φ_abs,i ≡ 0`, weight `β_i`; it takes normalization mass
-and adds nothing to the target operator. A learned nonzero map is
-not an absorber — it changes the representability equation.
+and adds nothing to the target operator. Formally it lives in the
+extended aggregation index family `H̃_i = H_i ∪ {abs_i}` with
+normalization `Σ_{S∈H_i} α_{i,S} + β_i = 1`; like F3 null slots it
+is a formal aggregation slot, not a Definition 1 ordered-tuple
+structure. A learned nonzero map is not an absorber — it changes
+the representability equation.
 **Theorem (with absorbers, F2).** Residual `r_i = 1 - s_i ≥ 0`
 required. Allocation: if `Z∩D_i = ∅`, absorber weight `β_i = r_i`
 forced; if zero offsets exist with nonnegative weights,
@@ -203,8 +215,9 @@ avoids this by normalizing slot weights to 1.)
 **Uniformity cost.** Padding establishes algebraic representability
 for every finite tied operator with fixed finite window width.
 Uniform A3-compatible representability requires the ratio condition
-`sup_δ ‖A_δ‖/α_δ < ∞` (sufficient: `sup‖A_δ‖<∞` and
-`inf α_δ > 0`). With `α_δ=1/w`,
+`sup_{δ∈P} ‖A_δ‖/c_δ < ∞` on the nonzero support (F2; zero offsets
+excluded, avoiding 0/0), resp. `sup_δ ‖A_δ‖/α_δ < ∞` over all slots
+in F3 where `α_δ>0` (sufficient: `sup‖A_δ‖<∞` and `inf α_δ > 0`). With `α_δ=1/w`,
 `‖B_δ‖ = w‖A_δ‖` and `M ≤ wB·sup_δ‖A_δ‖`, which is not
 length-independent if `w` grows with `n`. Representability does not
 imply uniform stability.
