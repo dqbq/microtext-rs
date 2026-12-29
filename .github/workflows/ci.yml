@@ -73,3 +73,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean09DeterminingSetStructure.lean
           ~/.elan/bin/lean lean/Theorem07BlindDivisionBoundary.lean
           ~/.elan/bin/lean lean/Lean10AffineDetermining.lean
+          ~/.elan/bin/lean lean/Lean03KappaRepresentation.lean
