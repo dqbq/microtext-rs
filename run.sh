@@ -32,3 +32,6 @@ cc -O2 -std=c11 -Wall -Wextra -o synthetic_tasks synthetic_tasks.c
 cc -O2 -std=c11 -Wall -Wextra -o schema_check schema_check.c -lsqlite3
 ./schema_check /tmp/teamchat-test.db
 echo schema-check-ok
+cc -O2 -std=c11 -Wall -Wextra -o perf_measure perf_measure.c
+./perf_measure
+echo perf-ok
