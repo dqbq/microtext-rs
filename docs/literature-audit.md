@@ -79,7 +79,7 @@ is the candidate original piece, pending item 4-5 audit.
 
 | Neighbour | Tied offsets | Prefix normalization | Position-independent target | Shared-map factorization | Exact representability theorem |
 |---|---|---|---|---|---|
-| Normalized convolution | related | yes, certainty/applicability | not F4 setup | filter/basis shared, own framework | not established by cited source |
+| Normalized convolution | related | boundary/missing-data normalization; not F4 prefix scalar normalization | not F4 setup | filter/basis shared, own framework | not established by cited source |
 | Causal softmax attention | often | yes | not generally | shared projections, different structure | not established |
 | Row-renormalized truncated kernel | yes | yes, same formula `q_δ/Q_i` | depends on formulation | depends | needs exact source |
 | F4 (ours) | yes | yes | yes | yes, `A_δ=(q_δ/Q_i)B_δ` ∀i | iff `|P|≤1` |
@@ -96,8 +96,14 @@ F4 assumptions (always state): finite window `w`; all lengths
 (forces `q_0>0`); shared `B_δ` independent of `i`; target `A_δ`
 independent of `i`; exact equality, not approximation.
 
-Five-question test for any candidate source: fixed target `A_δ`?
-maps shared across positions? normalization domain grows with
-prefix? exact equality every position? support restriction `|P|≤1`
-derived? All five yes = possible exact prior result; normalization
-only = neighbour.
+Six-question test: fixed target `A_δ`? maps shared across
+positions? prefix-dependent normalization? exact equality every
+applicable position? **same inverse-representability direction**
+(given fixed `A_δ`, do `q,B` exist reproducing it at every prefix —
+vs forward construction characterizing resulting operator)? support
+restriction `|P|≤1` derived? All six yes = possible exact prior
+result; same weights forward-only = neighbour.
+
+Phase 2 ledger frozen provisional. F4 exact only within finite
+fixed-window shared-map fixed-target class; no extension to
+arbitrary variable-length convolution, attention, nonlinear HOS.
