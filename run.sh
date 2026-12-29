@@ -27,3 +27,5 @@ cc -O2 -std=c11 -Wall -Wextra -o falsify falsify.c
 echo falsify-ok
 cc -O2 -std=c11 -Wall -Wextra -o size_measure size_measure.c
 ./size_measure
+cc -O2 -std=c11 -Wall -Wextra -o synthetic_tasks synthetic_tasks.c
+./synthetic_tasks
