@@ -33,7 +33,7 @@ theorem not_positionBlind_marker :
     ¬ PositionBlind (fun i x => x + (i : Rat)) := by
   intro h
   have h01 := h 0 1 0
-  simp at h01
+  grind
 
 /- Prefix weight for the two-slot scalar case: `Q_0 = 0`,
     `Q_1 = q_1`, and `Q_i = q_1 + q_2` for every later prefix.
@@ -77,7 +77,7 @@ def SingleOffsetRepresentable (q A : Rat) : Prop :=
 theorem singleOffsetRepresentable_of_pos {q A : Rat} (hq : 0 < q) :
     SingleOffsetRepresentable q A := by
   refine ⟨hq, A, ?_⟩
-  field_simp
+  grind [Rat.ne_of_gt hq]
 
 #check @PositionBlind
 #check @not_positionBlind_marker
