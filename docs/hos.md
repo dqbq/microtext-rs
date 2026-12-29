@@ -1,6 +1,6 @@
 # HOS — Higher-Order Sequence Algebra
 
-## Formalization v0.6 — notation and domain corrections (specification, no code)
+## Formalization v0.7 — four amendments (specification, no code)
 
 **FORMALIZATION UNDER REVIEW** — not frozen, not verified.
 
@@ -193,8 +193,16 @@ Corollaries and variants:
    range. Separate accounting alone removes no information loss.
 2. **Magnitude channel:** append an unnormalized statistic such as
    log-sum-exp of interaction norms.
-3. **Multi-head aggregation:** several independent weightings; kernel
-   is the intersection, shrinking with each generic head.
+3. **Multi-head aggregation:** several weightings, one per head. Exact
+   formula: with head weight matrix `H` (each row one head's weights
+   over the `m` structures, each head aggregating the same
+   `d`-dimensional interaction vectors), stacked aggregation has
+   `dim ker A_multi = (m - rank H)·d`. More heads help only through
+   rank: `rank H ≤ min(h, m)`, and linearly dependent weight vectors
+   shrink the kernel less than head count suggests. Multi-head is not
+   an information-preserving remedy in general; it reduces loss only
+   under rank conditions, and full preservation needs `rank H = m`
+   (at least `m` independent heads) plus injective downstream map.
 
 Proof obligations: characterize fibers for input-dependent weights;
 state conditions under which remedies restore injectivity on a
@@ -274,12 +282,17 @@ sharing alone do not suffice.
 
 ## 8. Complexity: interaction count vs FLOPs (R-008)
 
-Interaction count per position (structures containing `i`, order ≤ k,
-window `w`):
+Maximum (interior-position) interaction count (structures containing
+`i`, order ≤ k, window `w`):
 
 ```
 N(w,k) = Σ_{r=1}^{min(k,w)} C(w-1, r-1),   total ≤ n·N(w,k) = O(n·w^{k-1}) for fixed k
 ```
+
+Near the sequence start fewer previous positions exist; exact
+position-specific count is
+`N_i(w,k) = Σ_{r=1}^{min(k,i)} C(min(w-1, i-1), r-1) ≤ N(w,k)`, and
+total count `Σ_i N_i(w,k) ≤ n·N(w,k)`.
 
 This is a **count**, not computational cost: `O(n·w^{k-1})` is an
 interaction-count upper bound for fixed `k` and proves no
@@ -364,7 +377,10 @@ of `X_W` (vector-valued `L^2`; conditional expectation componentwise;
 scalar case is `d = 1`), with full ANOVA decomposition
 `F = Σ_{U⊆W} f_U(X_U)` (including constant term `f_∅ = E_μ[F]`), each
 `f_U` satisfying hierarchical orthogonality `E_μ[f_U | X_T] = 0` for
-all `T ⊊ U`. Then `F = Σ_{S∈H_i} Φ_S(X_{S̲})` with each `Φ_S`
+all `T ⊊ U`. **Scope: fixed aggregation weights**, absorbed into
+`Φ_S`. With input-dependent weights, `α_S(X)Φ_S(X_S)` is generally not
+a function of `X_S` alone and this theorem does not apply. Then
+`F = Σ_{S∈H_i} Φ_S(X_{S̲})` with each `Φ_S`
 satisfying hierarchical orthogonality holds if and only if
 
 ```
@@ -385,7 +401,12 @@ decomposition of `F`; by uniqueness `f_{S̲} = Φ_S` on `A_i` and
 orthogonality, giving a canonical HOS decomposition; uniqueness
 follows from the conditional uniqueness proposition. ∎
 
-**Boundary reading.** The condition `U ∉ A_i` covers three distinct
+**Boundary reading.** The criterion is
+`supp_ANOVA(F) ⊆ A_i`: any nonzero ANOVA component outside the
+admissible structures makes canonical representation impossible in
+this formalism. This connects known ANOVA decomposition to admissible
+sequence structures; it is not claimed as a new theorem or algebraic
+discovery. The condition `U ∉ A_i` covers three distinct
 exclusions: subsets not containing `i`; subsets containing `i` but
 exceeding the order limit `k` (e.g. `W={1,2,3,4}`, `i=4`, `k=2`:
 `{1,2,4}` contains `i` yet is inadmissible); and subsets containing
