@@ -40,3 +40,4 @@ jobs:
           ~/.elan/bin/lean lean/F4Rigidity.lean
           ~/.elan/bin/lean lean/PositionEncoding.lean
           ~/.elan/bin/lean lean/F4Boundary.lean
+          ~/.elan/bin/lean lean/ActiveOffset.lean
