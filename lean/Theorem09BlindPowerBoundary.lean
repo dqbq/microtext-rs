@@ -112,7 +112,7 @@ theorem th09_one_pow_eq_one : ∀ n : Nat, (1 : Rat) ^ n = 1 := by
   intro n
   induction n with
   | zero => rfl
-  | succ k ih => rw [pow_succ, ih, mul_one]
+  | succ k ih => grind
 
 theorem th09_one_pow_position_blind :
     Th09PositionBlind (fun i _x => (1 : Rat) ^ i) := by
