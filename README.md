@@ -47,14 +47,50 @@ Scaling is a config change, not a rewrite.
 
 ```sh
 cargo run --release -- info
-cargo run --release -- train --steps 2000 --out model.bin
-cargo run --release -- generate --model model.bin --prompt "the small model" --tokens 128
-cargo run --release -- train --data your-text.txt --steps 5000 --lr 0.01
+cargo run --release -- prepare
+cargo run --release -- train --data data/prepared/train.txt --val data/prepared/val.txt --steps 2000 --out model.bin
+cargo run --release -- generate --model model.bin --prompt "ছোট মডেল" --tokens 128
 ```
 
 `generate` without `--model` uses a fresh untrained model (gibberish, as
 expected). Temperature `0` is greedy; higher is wilder. Same seed, same
 output, on every machine.
+
+## Data: Bangla + English
+
+The model learns Bangla and English together. Byte-level input means both
+scripts are just bytes — no special handling, no tokenizer to train.
+
+Data needed grows with the model (rule of thumb: ~20 bytes of text per
+parameter):
+
+| Model | Text needed |
+| --- | ---: |
+| 10K | ~200 KB |
+| 100K | ~2 MB |
+| 1M | ~20 MB |
+| 10M | ~200 MB |
+
+In the repo: `data/sample-bn-en.txt`, a small original Bangla+English
+starter corpus written for this project (pipeline proof, not enough to
+learn a language). `data/sample.txt` is the earlier English-only demo.
+
+The data pipeline is also from scratch (`src/data.rs`): `prepare` cleans
+whitespace, removes duplicate and too-short lines, and splits
+train/validation deterministically by line hash, so no line can leak into
+both sets. Training reports `val_loss` on held-out text — that number,
+not training loss, says whether the model is generalizing.
+
+For real training at bigger scales, use open-license text and keep it
+local (`data/raw/` and `data/prepared/` are gitignored):
+
+- Bengali and English Wikipedia dumps (CC BY-SA; keep local, do not
+  commit the text into this MIT repo)
+- Public-domain books (Project Gutenberg) for English
+- Our own writing, always welcome
+
+No scraped copyrighted books, ever. Quality beats quantity: clean,
+deduplicated text in the two languages we want the model to speak.
 
 ## How it is built
 
@@ -63,6 +99,8 @@ output, on every machine.
   Every backward pass is hand-derived.
 - `src/model.rs` — config, parameter layout, forward pass, Adam,
   training loop, sampling, binary save/load with shape validation.
+- `src/data.rs` — data preparation: cleaning, dedup, deterministic
+  train/validation split (hand-written FNV-1a hash).
 - `src/rng.rs` — SplitMix64 + Box-Muller gaussians. Deterministic.
 - `src/main.rs` — the CLI. Argument parsing by hand, like everything else.
 

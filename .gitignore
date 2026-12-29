@@ -1,3 +1,5 @@
 /target
 *.bin
 model.bin
+/data/raw/
+/data/prepared/

@@ -7,6 +7,7 @@
 //! The config scales from there (more layers, wider `d_model`, longer
 //! context) without changing the code paths.
 
+pub mod data;
 pub mod model;
 pub mod rng;
 // Matrix kernels index several flat buffers at once; range loops are the

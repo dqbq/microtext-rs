@@ -54,5 +54,6 @@ jobs:
         run: |
           cargo build --locked --release
           ./target/release/microtext info
-          ./target/release/microtext train --steps 50 --log-every 25 --out /tmp/model.bin
-          ./target/release/microtext generate --model /tmp/model.bin --prompt "the small model" --tokens 32 --temperature 0
+          ./target/release/microtext prepare --out-dir /tmp/prepared
+          ./target/release/microtext train --data /tmp/prepared/train.txt --val /tmp/prepared/val.txt --steps 50 --log-every 25 --out /tmp/model.bin
+          ./target/release/microtext generate --model /tmp/model.bin --prompt "ছোট মডেল" --tokens 32 --temperature 0

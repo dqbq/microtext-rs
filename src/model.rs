@@ -381,6 +381,32 @@ impl Model {
         (first, last)
     }
 
+    /// Mean loss over `windows` evenly spaced windows of `data`.
+    /// Deterministic: same model and data always give the same number.
+    /// Use it on held-out validation text to measure generalization.
+    pub fn eval_loss(&self, data: &[u8], windows: usize) -> f32 {
+        assert!(!data.is_empty(), "evaluation data is empty");
+        assert!(windows > 0, "need at least one evaluation window");
+        let context = self.config.context;
+        let mut corpus = data.to_vec();
+        while corpus.len() < context + 2 {
+            corpus.extend_from_slice(data);
+        }
+        let max_offset = corpus.len() - context - 1;
+        let mut total = 0.0;
+        for i in 0..windows {
+            let offset = if windows == 1 {
+                0
+            } else {
+                i * max_offset / (windows - 1)
+            };
+            let inputs = &corpus[offset..offset + context];
+            let targets = &corpus[offset + 1..offset + context + 1];
+            total += self.loss(inputs, targets);
+        }
+        total / windows as f32
+    }
+
     /// Continue `prompt` by `tokens` bytes. Temperature 0 means greedy.
     pub fn generate(&self, prompt: &[u8], tokens: usize, temperature: f32, seed: u64) -> Vec<u8> {
         let mut rng = Rng::new(seed);
@@ -625,6 +651,16 @@ mod tests {
             last < first * 0.75,
             "loss did not drop enough: first {first} last {last}"
         );
+    }
+
+    #[test]
+    fn eval_loss_is_deterministic_and_finite() {
+        let model = Model::new(Config::tiny_10k(), 5);
+        let data = "আমি বাংলায় কথা বলি। I speak English too. ".repeat(10);
+        let a = model.eval_loss(data.as_bytes(), 8);
+        let b = model.eval_loss(data.as_bytes(), 8);
+        assert_eq!(a, b);
+        assert!(a.is_finite() && a > 0.0, "eval loss {a}");
     }
 
     #[test]
