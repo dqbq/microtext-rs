@@ -7,6 +7,7 @@
 //! experimental 100K variant (looped shared layers, mixed local/global
 //! heads) measured against the plain baseline. See `docs/research.md`.
 
+pub mod asio;
 pub mod curriculum;
 pub mod data;
 pub mod gpu;

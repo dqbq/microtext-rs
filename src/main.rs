@@ -204,6 +204,38 @@ fn quantize(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+fn asio_train(args: &[String]) -> Result<(), String> {
+    let data_path = flag(args, "--data").ok_or("asio-train needs --data")?;
+    let epochs: usize = parse(args, "--epochs", 20)?;
+    let window: usize = parse(args, "--window", 16)?;
+    let order: usize = parse(args, "--order", 3)?;
+    let data = std::fs::read(&data_path).map_err(|e| e.to_string())?;
+    let split = data.len() * 9 / 10;
+    let (train, val) = data.split_at(split);
+    let mut model = microtext::asio::Asio::new(window, order);
+    println!(
+        "ASIO params={} file_bytes~{} window={window} order={order}",
+        model.param_count(),
+        model.param_count() * 4
+    );
+    for epoch in 0..epochs {
+        let mut total = 0.0f32;
+        let mut n = 0usize;
+        for i in 1..train.len() {
+            let start = i.saturating_sub(window);
+            total += model.learn(&train[start..i], train[i], 0.5);
+            n += 1;
+        }
+        println!(
+            "epoch {epoch} mean_residual={:.4} train_acc={:.4} val_acc={:.4}",
+            total / n as f32,
+            model.accuracy(&train[..train.len().min(20000)]),
+            model.accuracy(&val[..val.len().min(20000)])
+        );
+    }
+    Ok(())
+}
+
 fn train(args: &[String]) -> Result<(), String> {
     let data_path = flag(args, "--data").unwrap_or_else(|| "data/sample-bn-en.txt".into());
     let steps: usize = parse(args, "--steps", 2000)?;
@@ -317,6 +349,7 @@ fn run() -> Result<(), String> {
         Some("curriculum") => curriculum(&args[1..]),
         Some("eval") => eval(&args[1..]),
         Some("quantize") => quantize(&args[1..]),
+        Some("asio-train") => asio_train(&args[1..]),
         Some("train") => train(&args[1..]),
         Some("generate") => generate(&args[1..]),
         Some("-h" | "--help" | "help") | None => {
