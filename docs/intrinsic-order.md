@@ -245,12 +245,17 @@ representable and `r_min^struct` equals the HOS-A formula:
 1 for zero/nonzero-constant, else `max_{T∈supp_int} |T ∪ {i}|`.
 Gap vs `ord_causal` is again in `{0,1}` with HOS-A's characterization.
 
-Proof. Lower bound: B1 terms are HOS-A terms. Construction: take
-HOS-A anchored embedding; replace each term `N·f_T` on structure
-`T∪{i}` by a cancelling pair `N·f_T + g(x_i)`, `N·f_T - g(x_i)`
-with equal weights and fixed nonconstant `g`; each map essentially
-depends on `x_i` (variation in `x_i` is `±g`), sum unchanged.
-Constants/zero: pair `c±g` on `{i}`. ∎
+Proof. Lower bound: B1 terms are HOS-A terms. Construction: `M` anchored components, structures `S_T = T∪{i}`,
+pairs `Φ_T^± = M·f_T ± λh(x_i)` with weights `1/(2M)` each, `h`
+nonconstant (exists since `|X_i|≥2`). A fixed `h` does not suffice:
+if `i∈T`, `f_T` may already contain `h(x_i)` and one side can lose
+`x_i`-dependence. Choose scalar `λ≠0` outside a finite exceptional
+set: for fixed `T` and sign, independence of `M·f_T ± λh` from `x_i`
+forces at most one exceptional `λ` (compare values at `u,v` with
+`h(u)≠h(v)`); finitely many components give finitely many
+exceptions. Then every map essentially depends on `x_i`, weights
+positive summing to 1, output exactly `F_i`. Constants/zero: pair
+`c±λh` on `{i}`. ∎
 
 Caveats: without repeated structures the construction can fail
 (`i=1`, only structure `{1}`, constant `F` impossible in B1).
