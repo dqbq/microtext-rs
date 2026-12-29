@@ -613,7 +613,7 @@ impl Model {
         if models.iter().any(|m| m.params.len() != first.params.len()) {
             return None;
         }
-        let mut out = Model::new(first.config.clone(), 0);
+        let mut out = Model::new(first.config, 0);
         for (idx, param) in out.params.iter_mut().enumerate() {
             for (slot, value) in param.data.iter_mut().enumerate() {
                 let sum: f32 = models.iter().map(|m| m.params[idx].data[slot]).sum();
