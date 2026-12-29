@@ -110,8 +110,9 @@ theorem lean02_subset_need_not_preserve_packaged :
         (∀ B, D' B → D B) →
         Lean02PackagedDomain D' := by
   intro h
-  have hsub : ∀ B, (fun _ => False) B →
-      (fun B => B = fun _ x => x) B := by
+  have hsub : ∀ B : Nat → Rat → Rat, (fun _ => False) B →
+      (fun B : Nat → Rat → Rat =>
+        B = (fun _ x => x : Nat → Rat → Rat)) B := by
     intro B hB
     exact hB.elim
   exact lean02_empty_blind_not_packaged.2
