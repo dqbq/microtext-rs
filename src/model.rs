@@ -122,7 +122,7 @@ impl Model {
     pub fn new(config: Config, seed: u64) -> Self {
         let mut rng = Rng::new(seed);
         let mut params: Vec<Param> = Vec::new();
-        let mut push = |params: &mut Vec<Param>, param: Param| -> usize {
+        let push = |params: &mut Vec<Param>, param: Param| -> usize {
             params.push(param);
             params.len() - 1
         };
