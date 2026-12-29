@@ -244,7 +244,6 @@ pub fn clean_wikitext(text: &str) -> String {
                 if !lower.starts_with("file:")
                     && !lower.starts_with("image:")
                     && !lower.starts_with("category:")
-                    && !inner.contains(':')
                 {
                     out.push_str(label);
                 } else if inner.contains('|')
