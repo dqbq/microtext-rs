@@ -133,10 +133,14 @@ fn train(args: &[String]) -> Result<(), String> {
         data.len()
     );
     // Train in chunks so validation loss can be measured between chunks.
+    // With validation data, the checkpoint saved is the best-val one,
+    // not the final one: Experiment 1 showed both presets overfit the
+    // small corpus after ~1,000 steps while train loss kept falling.
     let chunk = if log_every == 0 { steps } else { log_every };
     let mut done = 0;
     let mut first = 0.0;
     let mut last = 0.0;
+    let mut best: Option<(f32, usize)> = None;
     while done < steps {
         let this = chunk.min(steps - done);
         let chunk_lr = microtext::model::lr_at(done, steps, lr);
@@ -158,14 +162,30 @@ fn train(args: &[String]) -> Result<(), String> {
             Some(val) if !val.is_empty() => {
                 let val_loss = model.eval_loss(val, 20);
                 println!("step {done:>6}  loss {last:.4}  val_loss {val_loss:.4}");
+                if best.is_none_or(|(best_loss, _)| val_loss < best_loss) {
+                    model
+                        .save(Path::new(&out))
+                        .map_err(|e| format!("cannot save model {out}: {e}"))?;
+                    best = Some((val_loss, done));
+                }
             }
             _ => println!("step {done:>6}  loss {last:.4}"),
         }
     }
-    model
-        .save(Path::new(&out))
-        .map_err(|e| format!("cannot save model {out}: {e}"))?;
-    println!("loss {first:.4} -> {last:.4}; saved {out}");
+    match best {
+        Some((best_loss, best_step)) => {
+            println!(
+                "loss {first:.4} -> {last:.4}; saved best checkpoint \
+                 (val_loss {best_loss:.4} at step {best_step}) to {out}"
+            );
+        }
+        None => {
+            model
+                .save(Path::new(&out))
+                .map_err(|e| format!("cannot save model {out}: {e}"))?;
+            println!("loss {first:.4} -> {last:.4}; saved {out}");
+        }
+    }
     Ok(())
 }
 

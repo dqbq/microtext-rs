@@ -110,4 +110,4 @@ Next candidates, in order, each behind the same experiment protocol:
 | Date | Comparison | Budget | Result |
 | --- | --- | --- | --- |
 | 2026-12-29 | 10k baseline, 20,000 steps | 10,016 params, starter corpus | val_loss 1.99 → 1.73; English word shapes, Bangla bytes broken (40-byte context ≈ 13 Bangla chars) |
-| 2026-12-29 | 100k vs 100k-exp | 100,672 params each, same steps/data/seed | pending first run |
+| 2026-12-29 | 100k vs 100k-exp (Experiment 1) | 100,672 params each, 2,500 steps, batch 4, peak lr 0.003, starter corpus (13.8 KB train) | Best val_loss: baseline 1.688 @1,250 steps, experimental 1.686 @1,000 steps — a tie within noise. Both then overfit: final val_loss 2.21 / 2.24 while train loss fell to 0.76. Experimental took 8m36s vs baseline 5m34s (looped depth costs compute). Samples show Bangla word shapes and sentence punctuation, still gibberish. **Conclusion: inconclusive on architecture; data is the bottleneck** (13.8 KB vs ~2 MB needed at this size). Next: best-val checkpointing, then real data at scale, then re-run the comparison with multiple seeds. |
