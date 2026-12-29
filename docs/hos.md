@@ -1,6 +1,6 @@
 # HOS — Higher-Order Sequence Algebra
 
-## Formalization v0.8 — A2-A6 consistency (specification, no code)
+## Formalization v0.9 — A6 boundary representability theorem (specification, no code)
 
 **FORMALIZATION UNDER REVIEW** — not frozen, not verified.
 
@@ -75,8 +75,14 @@ assumed), on a domain containing a grid
 - **A2 Position-aware interaction.** `Φ_S` may depend on the relative
   offsets `(i-j_1, ..., i-j_r)`. Permutation invariance inside `S` is
   not required (byte order carries meaning). Required symmetry:
-  **translation equivariance** — structures with equal relative-offset
-  patterns share parameters (Section 7).
+  **relative-offset parameter sharing** (shift-compatible parameter
+  tying) — structures with equal relative-offset patterns share
+  parameters wherever admissible. This is not full operator-level
+  translation equivariance, which would additionally require
+  transformation rules for sequence shift, boundary handling, `H_i`,
+  and aggregation weights; none are claimed. Boundary-induced
+  differences in the available structure family are permitted and
+  governed by the window and causality rules.
 - **A3 Boundedness.** `‖Φ_S(X_S)‖ ≤ M` whenever `‖X‖_seq ≤ B`, with
   `M` independent of `i`, `S`, and `n`.
 - **A4 Lipschitz on bounded domains.** Each `Φ_S` is `L`-Lipschitz in
@@ -123,6 +129,57 @@ assumed), on a domain containing a grid
   bounded structure-family size, since `α_S ≥ α_min > 0` with
   `Σα_S = 1` forces `|H_i| ≤ 1/α_min`. A6 claims the former in
   general and the latter only under those uniform bounds.
+
+### A6 boundary representability theorem
+
+**Question.** When can a relative-offset-tied linear operator
+`y_i = Σ_{δ∈D_i} A_δ x_{i-δ}`, `D_i = {0,...,min(w-1,i-1)}`, be
+represented by convex HOS aggregation with shared interaction maps
+`Φ_δ(x_{i-δ}, x_i) = B_δ x_{i-δ}` and weights `α_{i,δ} ≥ 0`,
+`Σ_{δ∈D_i} α_{i,δ} + β_i = 1`, where `β_i` is weight on additional
+structures (absorbers) whose maps contribute zero to this operator?
+
+**Lemma (weight rigidity).** If `A_δ ≠ 0` and
+`A_δ = α_{i,δ} B_δ` with `B_δ` position-independent, then
+`α_{i,δ}` is the same for every applicable position `i`.
+Position-dependent weights do not relax this: the factorization
+forces constancy wherever the coefficient is nonzero.
+
+**Theorem.** (a) *Without absorbers* (`β_i = 0` all `i`) and `w ≥ 2`:
+representability with `α_{i,δ} > 0` holds only if `A_δ = 0` for all
+`δ ≥ 1`. Proof: at `i=1`, `D_1={0}` forces `α_{1,0}=1`; rigidity
+gives `α_{i,0}=1` everywhere if `A_0≠0`, leaving no weight for
+`δ≥1`; if `A_0=0` the same argument at the first position where a
+nonzero offset appears blocks all larger offsets. Boundary positions
+break naive convex normalization. (b) *With absorbers:* representable
+iff there exist constants `α_δ > 0` for `δ` in the support of `A`
+with `Σ_{δ<w} α_δ ≤ 1`, setting `B_δ = A_δ/α_δ` and
+`β_i = 1 - Σ_{δ∈D_i} α_δ ≥ 0`, provided an absorber structure with
+zero map is admissible at every position with `β_i > 0`. Necessity is
+rigidity plus normalization; sufficiency is direct substitution.
+Identity (`A_0 = I`, rest zero) is the special case needing no
+absorber beyond `α_0 = 1`, or any `α_0<1` with absorber.
+
+**Padding realization (Path A, formalized).** Fixed offset slots
+`D = {0,...,w-1}` at every position; slots with `δ ≥ i` are *null
+structures*: defined output identically zero, reading no input (A1
+safe), bounded and 0-Lipschitz (A3/A4 safe), weight fixed. They are
+bookkeeping slots, not position subsets, and are excluded from
+`A_i` in Section 9 (zero components). Computational count is
+unchanged: null slots are skipped, exact cost remains the
+position-specific sum of Section 8. With padding, `α_δ` constant and
+`β_i` is exactly the total null-slot weight, so condition (b) is
+satisfiable for any finite tied operator by choosing `α_δ` small
+enough. Trade-off: A3 uniform bound `M ≤ B·sup_δ‖A_δ‖/α_min` grows
+as `α_min` shrinks; representability and uniform boundedness remain
+distinct claims. Zero-map absorbers among genuine structures (e.g.
+an order-3 structure with `Φ≡0`) are admissible where such structures
+exist, but not at `i=1`; padding is the uniform solution.
+
+**Consequence for A6.** A6 is defensible exactly in this form:
+offset-tied linear class + fixed weights + null-slot padding (or
+equivalent absorber). Without padding/absorber, A6 as stated is
+false at boundaries for `w ≥ 2` with any nonzero `A_δ`, `δ≥1`.
 
 ## 4. Separation proposition (Theorem 1 as corollary)
 
@@ -183,7 +240,12 @@ Corollaries and variants:
   Correct statement: **fix all external context and suppose the
   weights define a continuous function of the interaction tuple
   `v ∈ (R^d)^m`; then `A : (R^d)^m → R^d` cannot be injective on any
-  nonempty open subset when `m ≥ 2`** (invariance of domain). Without
+  nonempty open subset when `m ≥ 2`**. Proof idea: if `A` were
+  injective on an open set, composing with coordinate inclusion
+  `R^d ↪ R^{md}` gives a continuous injection into `R^{md}` whose
+  image lies in a `d`-dimensional coordinate subspace; invariance of
+  domain would force the image open in `R^{md}`, contradiction since
+  `md > d`. Without
   continuity, or without fixing external context, this argument does
   not apply and non-injectivity must not be claimed from it.
 
