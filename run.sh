@@ -40,3 +40,4 @@ cc -O2 -std=c11 -Wall -Wextra -o rational_verify rational_verify.c
 echo rational-verify-ok
 cc -O2 -std=c11 -Wall -Wextra -o rational_prefix rational_prefix.c
 ./rational_prefix
+cc -O2 -std=c11 -Wall -Wextra -o debt_residual_ceng01 debt_residual_ceng01.c && ./debt_residual_ceng01
