@@ -108,11 +108,17 @@ theorem th09_recovery_fails_at_square :
   ⟨th09Sign, th09_sign_not_blind, th09_sign_square_blind⟩
 
 /- (7) Base 1 collapses the exponent channel: 1^i blind. -/
+theorem th09_one_pow_eq_one : ∀ n : Nat, (1 : Rat) ^ n = 1 := by
+  intro n
+  induction n with
+  | zero => rfl
+  | succ k ih => rw [pow_succ, ih, mul_one]
+
 theorem th09_one_pow_position_blind :
     Th09PositionBlind (fun i _x => (1 : Rat) ^ i) := by
   intro i j x
   show (1 : Rat) ^ i = (1 : Rat) ^ j
-  simp
+  rw [th09_one_pow_eq_one i, th09_one_pow_eq_one j]
 
 #check @th09_pow_const_blind
 #check @th09_pow_blind_exponent_blind
