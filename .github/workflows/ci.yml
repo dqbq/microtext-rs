@@ -50,3 +50,4 @@ jobs:
           ~/.elan/bin/lean lean/OrderComplexity.lean
           ~/.elan/bin/lean lean/Lean02Gauge.lean
           ~/.elan/bin/lean lean/Lean08InteractionBoundary.lean
+          ~/.elan/bin/lean lean/Lean01TwoOffset.lean
