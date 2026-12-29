@@ -82,3 +82,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean07ThreeResidualBoundary.lean
           ~/.elan/bin/lean lean/Lean02SortedPairBoundary.lean
           ~/.elan/bin/lean lean/Theorem04DomainCombinationBoundary.lean
+          ~/.elan/bin/lean lean/Theorem05BlindCompositionBoundary.lean
