@@ -25,3 +25,5 @@ echo harness-ok
 cc -O2 -std=c11 -Wall -Wextra -o falsify falsify.c
 ./falsify
 echo falsify-ok
+cc -O2 -std=c11 -Wall -Wextra -o size_measure size_measure.c
+./size_measure
