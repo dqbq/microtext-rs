@@ -1,6 +1,6 @@
 # HOS — Higher-Order Sequence Algebra
 
-## Formalization v1.0 — A6 boundary theorem corrected (specification, no code)
+## Formalization v1.1 — weight model classes F1/F2/F3 (specification, no code)
 
 **FORMALIZATION UNDER REVIEW** — not frozen, not verified.
 
@@ -117,8 +117,7 @@ assumed), on a domain containing a grid
   order-1/order-2 structures, and admissible `Φ_S` including linear
   maps of norm up to `max_δ‖A_δ‖/α_min`, giving
   `‖Φ_δ‖ ≤ (sup_δ‖A_δ‖/α_min)·B` on `‖x‖ ≤ B` (signed scale lives inside
-  `Φ_S`, e.g. `Φ_δ(x_j,x_i) = A_δ x_j / α_δ` for offset-tied weights `α_δ`; identity via
-  `Φ_{i} = x_i/α_{i}`, other terms zero). If some `α_S = 0`, weights
+  `Φ_S`, e.g. `Φ_δ(x_j,x_i) = A_δ x_j / α_δ` for offset-tied weights `α_δ`; identity via shared `B_0 = I/α_0` with position-independent `α_0` (padding: `α_0=1/w`, `B_0=wI`), other terms zero). If some `α_S = 0`, weights
   are input-dependent, or `Φ` is norm-bounded by `M`, representability
   is restricted accordingly (e.g. `|A_ij| ≲ α_(j,i) M / B` on
   `‖x‖ ≤ B`) and must be re-derived, not assumed.
@@ -141,17 +140,29 @@ not a substitute for the theorem.
 weights `α_{i,δ} > 0`. Support `P = {δ : A_δ ≠ 0}`, zero offsets
 `Z = {δ : A_δ = 0}`.
 
+**Weight model classes** (each result below names its class):
+**F1** fixed per-offset weights (same slot weight every position);
+**F2** position-dependent weights (rigidity on nonzero offsets,
+flexibility on zero offsets); **F3** fixed padded slots (`w` slots
+every position, missing slots null). The boundary theorem is an F2
+theorem; padding is an F3 construction; F1 full-slot weights obey
+`Σ_{δ<w} α_δ = 1`, `A_δ = α_δ B_δ`, consistent with padding but not
+equivalent to F2. "Fixed weights" elsewhere means F1/F3 unless stated.
+
 **Lemma (weight rigidity).** For `δ ∈ P`, `A_δ = α_{i,δ} B_δ` with
 shared `B_δ ≠ 0` forces `α_{i,δ} = c_δ` constant across applicable
 positions, `B_δ = A_δ/c_δ`. For `δ ∈ Z`, take `B_δ = 0`; its weight
 is unconstrained by rigidity and may vary with position, supplying
 normalization mass.
 
-**Theorem (without absorbers).** Representable iff there exist
-constants `c_δ > 0` (`δ ∈ P`) such that for every position `i`:
-if `Z ∩ D_i ≠ ∅` then `Σ_{δ∈P∩D_i} c_δ < 1`; if `Z ∩ D_i = ∅` then
-`Σ_{δ∈P∩D_i} c_δ = 1`. (Remaining mass distributes positively over
-zero offsets.) Special cases: `A_0 ≠ 0` forces `c_0 = 1` at `i=1`,
+**Theorem (without absorbers, F2).** Let `s_i = Σ_{δ∈P∩D_i} c_δ`.
+*Nonnegative weights* (Definition 2's full class, `α ≥ 0`):
+representable iff constants `c_δ > 0` on `P` exist with, for every
+`i`: `s_i ≤ 1` if `Z∩D_i ≠ ∅`, and `s_i = 1` if `Z∩D_i = ∅`
+(remainder distributes nonnegatively over zero offsets; e.g. identity
+`A_0=I, A_1=0` with weights `(1,0)`). *Strictly positive weights*
+(`α > 0`): same with `s_i < 1` when `Z∩D_i ≠ ∅`, since zero-offset
+weights must also be positive. Special cases: `A_0 ≠ 0` forces `c_0 = 1` at `i=1`,
 blocking every later nonzero offset — the earlier v0.9 claim holds
 only in this case. `A_0 = 0` lets offset 0 supply mass: e.g. `w=2`,
 `A_0=0`, `A_1=2`, `B_1=2`, weights `(1)` at `i=1`, `(1/2,1/2)` after
@@ -159,11 +170,12 @@ only in this case. `A_0 = 0` lets offset 0 supply mass: e.g. `w=2`,
 All-zero operator: any positive weights, all `B_δ=0`. Mixed zero
 offsets: feasibility is exactly the two displayed conditions.
 
-**Theorem (with absorbers).** Adding zero-output absorber weight
-`β_i ≥ 0`: representable iff constants `c_δ > 0` on `P` satisfy
-`Σ_{δ∈P∩D_i} c_δ ≤ 1` for all `i` (strict if positive weights on
-zero offsets are also required), with `β_i` plus zero-offset weights
-absorbing the remainder, absorber admissible wherever `β_i > 0`.
+**Theorem (with absorbers, F2).** Residual `r_i = 1 - s_i ≥ 0`
+required. Allocation: if `Z∩D_i = ∅`, absorber weight `β_i = r_i`
+forced; if zero offsets exist with nonnegative weights,
+`β_i ∈ [0, r_i]` freely chosen, remainder to zero offsets; if
+zero-offset weights strictly positive, `β_i < r_i` and `r_i > 0`
+required. Absorber admissible wherever `β_i > 0`.
 
 **Padding construction.** Extended aggregation index family: fixed
 slots `D = {0,...,w-1}` at every position, of which `δ ≥ i` are null
@@ -308,7 +320,7 @@ uniform over all `n, i`; softmax alone does not provide `L_α` — the
 logit function's Lipschitz constant and input dependence must be
 controlled.
 
-**Proposition.** Under A1–A5a and (i)–(v):
+**Proposition.** Under A1–A5a: fixed weights need (i)–(v); input-dependent weights need (i)–(vi):
 
 - Fixed weights: `‖T(X) - T(X')‖_seq ≤ kL ‖X - X'‖_seq`.
 - Input-dependent weights with uniform bound
