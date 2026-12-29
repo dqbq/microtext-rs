@@ -107,10 +107,8 @@ theorem lean01_monotonicity_witness :
       ∧ Lean01ActiveOffset (1 / 2) (fun _ => (1 : Rat)) := by
   have h1 : Lean01ActiveOffset 1 (fun _ => (1 : Rat)) :=
     ⟨by grind, ⟨0, by grind⟩⟩
-  refine ⟨h1, lean01_active_mono_le (by grind) h1, ?_⟩
-  obtain ⟨q0, hlt, hq0⟩ := lean01_exists_smaller_active h1
-  have : q0 = 1 / 2 := by grind
-  rwa [this] at hq0
+  exact ⟨h1, lean01_active_mono_le (by grind) h1,
+    ⟨by grind, ⟨0, by grind⟩⟩⟩
 
 #check @lean01_active_mono_le
 #check @lean01_active_mono_lt
