@@ -1,4 +1,4 @@
-/-- F4 boundary cases (lean-05).
+/- F4 boundary cases (lean-05).
 
     The scalar rigidity theorem needs both hypotheses:
     the second offset active (`q2 > 0`) and the target
