@@ -110,6 +110,11 @@ fn prepare(args: &[String]) -> Result<(), String> {
     );
     println!("train {train_path}: {} bytes", s.train_bytes);
     println!("val   {val_path}: {} bytes", s.val_bytes);
+    println!(
+        "manifest train_hash={:016x} val_hash={:016x}",
+        microtext::data::fnv1a(&prepared.train),
+        microtext::data::fnv1a(&prepared.val)
+    );
     if prepared.val.is_empty() {
         println!("warning: validation set is empty; add more data or raise --val-percent");
     }

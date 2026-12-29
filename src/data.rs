@@ -29,7 +29,7 @@ pub struct Prepared {
 const MIN_CHARS: usize = 4;
 
 /// FNV-1a 64-bit hash, written by hand like everything else here.
-fn fnv1a(bytes: &[u8]) -> u64 {
+pub fn fnv1a(bytes: &[u8]) -> u64 {
     let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
     for &byte in bytes {
         hash ^= byte as u64;
