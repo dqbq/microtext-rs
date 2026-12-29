@@ -1,8 +1,14 @@
 name: CI
 on:
-  push: { branches: [main], paths-ignore: ['docs/**', '*.md'] }
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '*.md'
   pull_request:
-concurrency: { group: ci-${{ github.ref }}, cancel-in-progress: true }
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   c:
     runs-on: ubuntu-latest
@@ -16,7 +22,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
-        with: { path: ~/.elan, key: elan-stable }
+        with:
+          path: ~/.elan
+          key: elan-stable
       - run: |
           if [ ! -x ~/.elan/bin/lean ]; then
             curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain stable
