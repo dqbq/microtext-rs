@@ -48,7 +48,7 @@ theorem lean03_slotSum_append (xs ys : List Rat) :
     lean03SlotSum (xs ++ ys)
       = lean03SlotSum xs + lean03SlotSum ys := by
   induction xs with
-  | nil => simp [lean03SlotSum]
+  | nil => simp [lean03SlotSum]; grind
   | cons q qs ih => simp [lean03SlotSum, ih]; grind
 
 theorem lean03_countActive_append (xs ys : List Rat) :
@@ -62,7 +62,7 @@ theorem lean03_slotSum_zeros (n : Nat) :
     lean03SlotSum (lean03Zeros n) = 0 := by
   induction n with
   | zero => rfl
-  | succ n ih => simp [lean03Zeros, lean03SlotSum, ih]
+  | succ n ih => simp [lean03Zeros, lean03SlotSum, ih]; grind
 
 theorem lean03_countActive_zeros (n : Nat) :
     lean03CountActive (lean03Zeros n) = 0 := by
