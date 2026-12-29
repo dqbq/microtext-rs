@@ -22,3 +22,6 @@ echo server-build-ok
 cc -O2 -std=c11 -Wall -Wextra -o harness harness.c -lm
 ./harness
 echo harness-ok
+cc -O2 -std=c11 -Wall -Wextra -o falsify falsify.c
+./falsify
+echo falsify-ok
