@@ -63,3 +63,5 @@ cc -O2 -std=c11 -Wall -Wextra -o stable_id_check_ceng03 stable_id_check_ceng03.c
 cc -O2 -std=c11 -Wall -Wextra -o overflow_guard_ceng04 overflow_guard_ceng04.c
 ./overflow_guard_ceng04
 cc -O2 -std=c11 -Wall -Wextra -o arg_guard_ceng06 arg_guard_ceng06.c && ./arg_guard_ceng06
+cc -O2 -std=c11 -Wall -Wextra -o nonvacuity_gate_data11 nonvacuity_gate_data11.c
+./nonvacuity_gate_data11
