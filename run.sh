@@ -38,3 +38,5 @@ echo perf-ok
 cc -O2 -std=c11 -Wall -Wextra -o rational_verify rational_verify.c
 ./rational_verify
 echo rational-verify-ok
+cc -O2 -std=c11 -Wall -Wextra -o rational_prefix rational_prefix.c
+./rational_prefix
