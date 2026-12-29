@@ -1,6 +1,6 @@
 # HOS — Higher-Order Sequence Algebra
 
-## Formalization v0.3 (specification, no code)
+## Formalization v0.4 — Mathematical Correction and Boundary Audit (specification, no code)
 
 **FORMALIZATION UNDER REVIEW** — not frozen, not verified.
 
@@ -89,8 +89,20 @@ assumed), on a domain containing a grid
 - **A5b Information preservation — NOT an axiom.** Whether
   normalization loses information is an analysis obligation
   (Section 5), not an assumption.
-- **A6 Identity inclusion.** Order-1 and order-2 structures are
-  included, so copy and conventional aggregation are representable.
+- **A6 Representational availability.** Order-1 and order-2 structures
+  are included, and the admissible parameterization of interaction maps
+  and aggregation weights is such that the identity map and a specified
+  conventional linear aggregation class are representable. Specified
+  class: window linear aggregations `y_i = Σ_{j∈W_i} A_ij x_j` with
+  arbitrary real `A_ij`. Representability holds under explicit
+  conditions: fixed weights with `α_S ≥ α_min > 0` on the relevant
+  order-1/order-2 structures, and admissible `Φ_S` including linear
+  maps of norm up to `max|A_ij|/α_min` (signed scale lives inside
+  `Φ_S`, e.g. `Φ_(j,i)(x_j,x_i) = A_ij x_j / α_(j,i)`; identity via
+  `Φ_{i} = x_i/α_{i}`, other terms zero). If some `α_S = 0`, weights
+  are input-dependent, or `Φ` is norm-bounded by `M`, representability
+  is restricted accordingly (e.g. `|A_ij| ≲ α_(j,i) M / B` on
+  `‖x‖ ≤ B`) and must be re-derived, not assumed.
 
 ## 4. Separation proposition (Theorem 1 as corollary)
 
@@ -123,13 +135,14 @@ Stability and information preservation are separate questions and are
 not merged into one theorem. **Does convex aggregation preserve
 higher-order interaction information? In general, no:**
 
-**Proposition (aggregation kernel).** Fix position `i` with
-`m = |H_i|` structures and fixed convex weights `α_S > 0`. The
+**Proposition (aggregation kernel, fixed weights).** Fix position `i`
+with `m = |H_i|` structures and fixed convex weights `α_S > 0`. The
 aggregation map `A : (R^d)^m → R^d`, `A((v_S)) = Σ_S α_S v_S`, is
-linear with rank at most `d`, hence kernel dimension at least
-`(m-1)d`. For `m ≥ 2` it is never injective: distinct interaction
-configurations collide, e.g. `(a, -a)` and `(0, 0)` at equal weights.
-Fibers are affine subspaces `A^{-1}(y)` of dimension `≥ (m-1)d`.
+linear with rank exactly `d` (positive weights; each output coordinate
+is a nonzero linear functional), hence `dim ker A = (m-1)d` exactly.
+For `m ≥ 2` it is never injective: distinct interaction configurations
+collide, e.g. `(a, -a)` and `(0, 0)` at equal weights. Fibers are
+affine subspaces `A^{-1}(y)` of dimension `(m-1)d`.
 
 Corollaries and variants:
 
@@ -137,16 +150,35 @@ Corollaries and variants:
   from `y_i` alone, however bounded the output is.
 - Softmax weights add a second loss: invariance to constant logit
   shifts removes absolute evidence strength.
-- Input-dependent weights make `A` nonlinear; collisions persist
-  (the `(a,-a)` vs `(0,0)` example needs only equal weights at those
-  inputs), and fiber structure becomes input-dependent.
+- Input-dependent weights make `A` generally nonlinear; there is no
+  kernel in the linear sense and fibers are arbitrary level sets, not
+  affine subspaces. Correct non-injectivity statement: **for
+  continuous input-dependent aggregation weights, the aggregation map
+  cannot be injective on an open subset of `(R^d)^m` when `m ≥ 2`**
+  (invariance of domain: no continuous injection from an open subset
+  of `R^{md}` into `R^d` for `md > d`). Without continuity, this
+  dimension argument does not apply and non-injectivity must not be
+  claimed from it.
+
+| Property | Fixed weights | Input-dependent weights |
+| --- | --- | --- |
+| Aggregation map | Linear | Generally nonlinear |
+| Kernel | Linear subspace, dim `(m-1)d` | Not defined as kernel in general |
+| Fibers | Affine subspaces | Arbitrary level sets |
+| Non-injectivity | Certain for `m ≥ 2` | Certain under continuity on open domain; otherwise unproven |
 
 **Preservation remedies (open, to be tested, not assumed):**
 
 1. **Order-stratified aggregation:** output the tuple of per-order
-   sums `(y_i^{(1)}, y_i^{(2)}, y_i^{(3)})` instead of one sum.
-   Kernel dimension drops to `Σ_r (m_r - 1)d` over orders present;
+   sums `(y_i^{(1)}, y_i^{(2)}, y_i^{(3)})` in **separate output
+   coordinates** (direct sum), each order's weights positive. Then
+   each order map has rank `d` (if that order is present) and total
+   kernel dimension is exactly `Σ_r (m_r - 1)d` over orders present;
    cross-order cancellation is eliminated, within-order remains.
+   Warning: merely computing orders separately and then linearly
+   mixing them back into `R^d` reintroduces kernel; preservation holds
+   only if the downstream map is injective on the stratified output
+   range. Separate accounting alone removes no information loss.
 2. **Magnitude channel:** append an unnormalized statistic such as
    log-sum-exp of interaction norms.
 3. **Multi-head aggregation:** several independent weightings; kernel
@@ -260,13 +292,26 @@ orthogonality: for every structure `S` and proper subset `T ⊊ S`,
 if `y_i = Σ_{S∈H_i} Φ_S(X_S)` with each `Φ_S` satisfying hierarchical
 orthogonality, the decomposition is unique `μ`-almost everywhere.
 
-**Proof sketch.** Distinct components are pairwise orthogonal in
-`L^2(μ)`: for `S ≠ U`, one is not a subset of the other, say
-`j ∈ S \ U`. Then `E[Φ_S | X_{-j}] = E[ E[Φ_S | X_{S\{j}}] | X_{-j} ] = 0`
-by hierarchical orthogonality and product structure, and `Φ_U` is
-measurable w.r.t. `X_{-j}`, so `E[⟨Φ_S, Φ_U⟩] = 0`. If two
-decompositions agree, their difference is a sum of pairwise
-orthogonal terms equal to zero, so each term is zero a.e. ∎
+**Proof.** Distinct components are pairwise orthogonal in `L^2(μ)`:
+for `S ≠ U`, one is not a subset of the other, say `j ∈ S \ U`.
+`Φ_S` depends only on `X_S` and `X_j` is independent of the other
+coordinates under the product measure `μ`, so conditioning on all
+coordinates except `j` gives the same result as conditioning on
+`S \ {j}` alone:
+
+```
+E[Φ_S | X_{-j}] = E[Φ_S | X_{S\{j}}] = 0
+```
+
+by hierarchical orthogonality. (This step uses independence, **not**
+the tower property: `σ(X_{S\{j}}) ⊆ σ(X_{-j})`, and conditioning
+first on the smaller σ-algebra then the larger does not in general
+recover the larger conditional expectation.) Since `j ∉ U`, `Φ_U` is
+`X_{-j}`-measurable, hence
+`E[⟨Φ_S, Φ_U⟩] = E[⟨E[Φ_S|X_{-j}], Φ_U⟩] = 0`. If two decompositions
+agree, their difference is a sum of pairwise orthogonal terms equal
+to zero, so each term is zero `μ`-almost everywhere — uniqueness is
+a.e., not pointwise everywhere. ∎
 
 **Existence can fail (counterexample).** Let `j ≠ i` in the window and
 `y_i = x_j` (copy a neighbour). Any representing term containing `j`
@@ -279,9 +324,22 @@ or enlarging the family beyond `i`-structures. Input-dependent weights
 break the setup entirely: `α_S(X)Φ_S(X_S)` is not a function of `X_S`
 alone.
 
-Status: uniqueness proposition proof sketch complete; existence
-conditions, choice of `μ`, boundary structures, and admissible
-function space remain open. Uniqueness is not claimed from full
+**Existence characterization (sufficient and necessary, sketch).**
+Let `F(X_W)` be the output as a function of window variables, with
+full ANOVA decomposition over all subsets of `W` under product `μ`
+(components via Möbius inversion of conditional expectations). A
+canonical HOS decomposition using only structures containing `i`
+exists **iff** every ANOVA component indexed by a subset not
+containing `i` vanishes a.e. (the copy-neighbour counterexample is
+exactly a nonzero `{j}` component). Enlarging the family to all
+subsets of `W` restores existence but abandons the `i`-structure
+definition. Two research questions stay separate: (1) which sequence
+operators admit a canonical decomposition — characterized above at
+the function level, open at the architecture level; (2) uniqueness
+for those that do — proven above conditional on existence. Without
+existence, canonical representation is not a universal property of
+the HOS framework. Choice of `μ`, boundary structures, and admissible
+function space remain open; uniqueness is not claimed from full
 support alone.
 
 ## 10. Failure modes when an axiom is absent
