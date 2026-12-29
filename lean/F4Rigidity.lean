@@ -14,10 +14,14 @@ theorem f4_rigidity_scalar (b A q1 q2 : Rat)
     (hq1 : 0 < q1) (hq2 : 0 < q2) (hA : A ≠ 0)
     (h1 : b * (q1 / q1) = A)
     (h2 : b * (q1 / (q1 + q2)) = A) : False := by
-  have hq1ne : q1 ≠ 0 := ne_of_gt hq1
-  have hsumne : q1 + q2 ≠ 0 := ne_of_gt (add_pos hq1 hq2)
+  have hq1ne : q1 ≠ 0 := by
+    intro h; rw [h] at hq1; exact (lt_self_iff_false 0).mp hq1
+  have hsumpos : 0 < q1 + q2 := add_pos hq1 hq2
+  have hsumne : q1 + q2 ≠ 0 := by
+    intro h; rw [h] at hsumpos; exact (lt_self_iff_false 0).mp hsumpos
   -- First position: weight is 1, so the shared map equals A.
-  rw [div_self hq1ne, mul_one] at h1
+  have hself : q1 / q1 = 1 := by simp [hq1ne]
+  rw [hself, mul_one] at h1
   subst h1
   -- Second position: A * (q1 / (q1 + q2)) = A, and A ≠ 0,
   -- so the fraction itself must be 1.
@@ -34,6 +38,7 @@ theorem f4_rigidity_scalar (b A q1 q2 : Rat)
     have h := congrArg (fun x => x - q1) heq
     simp only [add_sub_cancel_left, sub_self] at h
     exact h.symm
-  exact absurd this (ne_of_gt hq2)
+  rw [this] at hq2
+  exact (lt_self_iff_false 0).mp hq2
 
 #check @f4_rigidity_scalar
