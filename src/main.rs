@@ -162,7 +162,7 @@ fn train(args: &[String]) -> Result<(), String> {
             Some(val) if !val.is_empty() => {
                 let val_loss = model.eval_loss(val, 20);
                 println!("step {done:>6}  loss {last:.4}  val_loss {val_loss:.4}");
-                if best.is_none_or(|(best_loss, _)| val_loss < best_loss) {
+                if best.map_or(true, |(best_loss, _)| val_loss < best_loss) {
                     model
                         .save(Path::new(&out))
                         .map_err(|e| format!("cannot save model {out}: {e}"))?;
