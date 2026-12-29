@@ -38,13 +38,13 @@ jobs:
           fi
           ~/.elan/bin/lean lean/IntrinsicOrder.lean
           ~/.elan/bin/lean lean/F4Rigidity.lean
+          ~/.elan/bin/lean lean/PrefixRigidity.lean
           ~/.elan/bin/lean lean/PositionEncoding.lean
           ~/.elan/bin/lean lean/F4Boundary.lean
           ~/.elan/bin/lean lean/ActiveOffset.lean
           ~/.elan/bin/lean lean/TheoremStatements.lean
           ~/.elan/bin/lean lean/F4Unified.lean
           ~/.elan/bin/lean lean/RepresentabilityDefs.lean
-          ~/.elan/bin/lean lean/PrefixRigidity.lean
           ~/.elan/bin/lean lean/FiniteWitness.lean
           ~/.elan/bin/lean lean/InteractionCancellation.lean
           ~/.elan/bin/lean lean/OrderComplexity.lean
