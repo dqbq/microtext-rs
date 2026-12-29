@@ -79,3 +79,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean05QuotientRemainderBoundary.lean
           ~/.elan/bin/lean lean/Theorem03ShiftInvarianceBoundary.lean
           ~/.elan/bin/lean lean/Lean02SortedPairBoundary.lean
+          ~/.elan/bin/lean lean/Lean07ThreeResidualBoundary.lean
