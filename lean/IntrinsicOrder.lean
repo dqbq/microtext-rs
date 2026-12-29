@@ -8,6 +8,7 @@ def mixedDiff (F : Int → Int → Int) (a b x y : Int) : Int :=
 theorem anchored_decomposition_two (F : Int → Int → Int) (a b x y : Int) :
     F x y = F a b + (F x b - F a b) + (F a y - F a b) + mixedDiff F a b x y := by
   unfold mixedDiff
+  dsimp only
   omega
 
 /-- Anchoring: the interaction term vanishes when a coordinate
@@ -15,11 +16,13 @@ theorem anchored_decomposition_two (F : Int → Int → Int) (a b x y : Int) :
 theorem mixedDiff_anchor_left (F : Int → Int → Int) (a b y : Int) :
     mixedDiff F a b a y = 0 := by
   unfold mixedDiff
+  dsimp only
   omega
 
 theorem mixedDiff_anchor_right (F : Int → Int → Int) (a b x : Int) :
     mixedDiff F a b x b = 0 := by
   unfold mixedDiff
+  dsimp only
   omega
 
 /-- Separation, lower-order side: an additive pairwise (here
@@ -27,6 +30,7 @@ theorem mixedDiff_anchor_right (F : Int → Int → Int) (a b x : Int) :
 theorem mixedDiff_additive (f g : Int → Int) (a b x y : Int) :
     mixedDiff (fun u v => f u + g v) a b x y = 0 := by
   unfold mixedDiff
+  dsimp only
   omega
 
 /-- Separation, product side: the product interaction has mixed
@@ -71,5 +75,9 @@ theorem support_depends_on_basepoint :
     weights. This is the lemma behind the A6 boundary theorem. -/
 theorem weight_rigidity (A α α' B : Int) (hB : B ≠ 0)
     (h : A = α * B) (h' : A = α' * B) : α = α' := by
-  have : α * B = α' * B := by omega
-  exact mul_right_cancel₀ hB this
+  have h0 : (α - α') * B = 0 := by
+    rw [Int.sub_mul]
+    omega
+  cases Int.mul_eq_zero.mp h0 with
+  | inl hsub => omega
+  | inr hB' => exact absurd hB' hB
