@@ -42,6 +42,7 @@ theorem lean10aff_adjacent_determine {a1 b1 a2 b2 p : Int}
     rw [Int.mul_add, Int.mul_one]
   have e2 : a2 * (p + 1) = a2 * p + a2 := by
     rw [Int.mul_add, Int.mul_one]
+  rw [e1, e2] at hp1
   omega
 
 /-- Hence agreement at two adjacent points gives equality everywhere. -/
