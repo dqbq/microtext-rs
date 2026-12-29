@@ -88,3 +88,4 @@ cc -O2 -std=c11 -Wall -Wextra -o token_bucket_ceng04 token_bucket_ceng04.c && ./
 cc -O2 -std=c11 -Wall -Wextra -o review_question_audit07 review_question_audit07.c && ./review_question_audit07
 cc -O2 -std=c11 -Wall -Wextra -o waiver_expiry_ceng03 waiver_expiry_ceng03.c && ./waiver_expiry_ceng03
 cc -O2 -std=c11 -Wall -Wextra -o digit_script_gate_data11 digit_script_gate_data11.c && ./digit_script_gate_data11
+cc -O2 -std=c11 -Wall -Wextra -o registry_coverage_audit02 registry_coverage_audit02.c && ./registry_coverage_audit02
