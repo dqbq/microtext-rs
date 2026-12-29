@@ -52,5 +52,5 @@ cc -O2 -std=c11 -Wall -Wextra -o overlap_factor_check_data03 overlap_factor_chec
 cc -O2 -std=c11 -Wall -Wextra -o perf_data_dependent_ceng09 perf_data_dependent_ceng09.c
 ./perf_data_dependent_ceng09 123456789 1024 200
 ./perf_data_dependent_ceng09 987654321 1024 200
-cc -O2 -std=c11 -Wall -Wextra -o overlap_norm_data06 overlap_norm_data06.c
-./overlap_norm_data06
+cc -O2 -std=c11 -Wall -Wextra -o factor_tag_check_data08 factor_tag_check_data08.c
+./factor_tag_check_data08
