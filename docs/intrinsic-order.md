@@ -27,8 +27,8 @@ No continuity, measurability, or finiteness of `X_j` needed; `n`
 finite. Vector-valued: componentwise.
 
 **Definition.** `ord_int^a(F) = max({|S| : S≠∅, f_S ≢ 0} ∪ {0})`.
-Zero function and nonzero constants have order 0; single-variable
-functions order 1. Basepoint dependence: interaction support
+Zero function and nonzero constants have order 0; every nonconstant
+function of a single coordinate has order 1. Basepoint dependence: interaction support
 `supp_int^a(F) = {S ≠ ∅ : f_S ≢ 0}` (constant component excluded;
 full component support would add `∅` when `F(a)≠0`) does depend on
 `a` (e.g. `F(x,y)=xy`: `{{1,2}}` at `(0,0)`, but
@@ -102,10 +102,10 @@ intrinsic order 1, representation order 2, a gap example, not
 impossibility. **HOS-B1:** each interaction map genuinely (essentially) depends on
 coordinate `i`. **HOS-B2:** each map anchored at `i`:
 `Φ_S(X_S)=0` whenever `x_i = a_i`. B1 ≠ B2: a nonconstant map
-depending on `x_i` can satisfy B1 without B2; constant maps satisfy
-neither as nontrivial structures. Copy-neighbour may fail under
+depending on `x_i` may satisfy B1 without B2. The zero map
+satisfies B2 but not B1; a nonzero constant map satisfies neither. Copy-neighbour may fail under
 B2 (all maps vanish at `x_i=a_i`, hence so does any weighted sum;
-copy-neighbour with `a_j ≠ 0` impossible). B1 does **not** forbid
+copy-neighbour not B2-representable whenever `X_j` contains a nonzero value, since its whole slice at `x_i=a_i` is not identically zero — the condition is the entire slice, not merely basepoint value `a_j`). B1 does **not** forbid
 copy-neighbour with multiple terms: cancellation
 `½(x_j+g(x_i)) + ½(x_j-g(x_i)) = x_j` with both maps genuinely
 depending on `x_i`. Single-term B1 may fail; multi-term B1 succeeds. Constant term:
