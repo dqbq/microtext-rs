@@ -47,3 +47,4 @@ jobs:
           ~/.elan/bin/lean lean/PrefixRigidity.lean
           ~/.elan/bin/lean lean/FiniteWitness.lean
           ~/.elan/bin/lean lean/InteractionCancellation.lean
+          ~/.elan/bin/lean lean/OrderComplexity.lean
