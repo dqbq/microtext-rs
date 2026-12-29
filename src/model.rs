@@ -61,6 +61,36 @@ impl Config {
         }
     }
 
+    /// 1M milestone: d_model 160, 4 layers, 256-byte context.
+    pub fn medium_1m() -> Self {
+        Self {
+            vocab: 256,
+            embed_rank: 16,
+            d_model: 160,
+            n_layer: 4,
+            n_head: 5,
+            context: 256,
+            mlp_hidden: 480,
+            n_loop: 1,
+            local_window: 0,
+        }
+    }
+
+    /// 10M milestone: d_model 352, 7 layers, 512-byte context.
+    pub fn medium_10m() -> Self {
+        Self {
+            vocab: 256,
+            embed_rank: 32,
+            d_model: 352,
+            n_layer: 7,
+            n_head: 8,
+            context: 512,
+            mlp_hidden: 1408,
+            n_loop: 1,
+            local_window: 0,
+        }
+    }
+
     /// Experimental 100K: same 100,672 parameters as `small_100k`, but
     /// the 2-layer stack is looped twice with shared weights (effective
     /// depth 4) and half the heads are local (48-byte window) while half

@@ -40,6 +40,8 @@ fn config_for_size(args: &[String]) -> Result<Config, String> {
         None | Some("100k") => Ok(Config::small_100k()),
         Some("10k") => Ok(Config::tiny_10k()),
         Some("100k-exp") => Ok(Config::small_100k_experimental()),
+        Some("1m") => Ok(Config::medium_1m()),
+        Some("10m") => Ok(Config::medium_10m()),
         Some(other) => Err(format!(
             "unknown --size {other}; use 10k, 100k, or 100k-exp"
         )),
