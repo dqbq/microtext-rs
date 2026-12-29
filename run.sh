@@ -35,3 +35,6 @@ echo schema-check-ok
 cc -O2 -std=c11 -Wall -Wextra -o perf_measure perf_measure.c
 ./perf_measure
 echo perf-ok
+cc -O2 -std=c11 -Wall -Wextra -o rational_verify rational_verify.c
+./rational_verify
+echo rational-verify-ok
