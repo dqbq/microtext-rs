@@ -67,6 +67,7 @@ theorem th06_add_blind
     (hB : Th06PositionBlind B) (hC : Th06PositionBlind C) :
     Th06PositionBlind (fun i x => B i x + C i x) := by
   intro i j x
+  show B i x + C i x = B j x + C j x
   rw [hB i j x, hC i j x]
 
 /- (1b) Pointwise product of blind maps is blind. -/
@@ -75,6 +76,7 @@ theorem th06_mul_blind
     (hB : Th06PositionBlind B) (hC : Th06PositionBlind C) :
     Th06PositionBlind (fun i x => B i x * C i x) := by
   intro i j x
+  show B i x * C i x = B j x * C j x
   rw [hB i j x, hC i j x]
 
 /- (1c) Pointwise difference of blind maps is blind. -/
@@ -83,6 +85,7 @@ theorem th06_sub_blind
     (hB : Th06PositionBlind B) (hC : Th06PositionBlind C) :
     Th06PositionBlind (fun i x => B i x - C i x) := by
   intro i j x
+  show B i x - C i x = B j x - C j x
   rw [hB i j x, hC i j x]
 
 /- (2a) Composition of blind maps is blind: the inner map cannot
@@ -92,6 +95,7 @@ theorem th06_comp_blind
     (hB : Th06PositionBlind B) (hC : Th06PositionBlind C) :
     Th06PositionBlind (fun i x => B i (C i x)) := by
   intro i j x
+  show B i (C i x) = B j (C j x)
   rw [hC i j x, hB i j (C j x)]
 
 /- (2b) Post-composition with any position-independent function
@@ -102,6 +106,7 @@ theorem th06_postcomp_blind
     (hB : Th06PositionBlind B) :
     Th06PositionBlind (fun i x => f (B i x)) := by
   intro i j x
+  show f (B i x) = f (B j x)
   rw [hB i j x]
 
 /- (3) Adding the marker to any blind map destroys blindness,
