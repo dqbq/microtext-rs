@@ -58,3 +58,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean04ThreeOffsetKernel.lean
           ~/.elan/bin/lean lean/Lean05ThreeOffsetSignScope.lean
           ~/.elan/bin/lean lean/Lean06ActiveOffsetBoundary.lean
+          ~/.elan/bin/lean lean/Lean07PositionBlindDomainScope.lean
