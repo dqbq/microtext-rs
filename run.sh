@@ -86,3 +86,4 @@ cc -O2 -std=c11 -Wall -Wextra -o invisible_surface_data09 invisible_surface_data
 cc -O2 -std=c11 -Wall -Wextra -o surface_era_audit08 surface_era_audit08.c && ./surface_era_audit08
 cc -O2 -std=c11 -Wall -Wextra -o token_bucket_ceng04 token_bucket_ceng04.c && ./token_bucket_ceng04
 cc -O2 -std=c11 -Wall -Wextra -o review_question_audit07 review_question_audit07.c && ./review_question_audit07
+cc -O2 -std=c11 -Wall -Wextra -o waiver_expiry_ceng03 waiver_expiry_ceng03.c && ./waiver_expiry_ceng03
