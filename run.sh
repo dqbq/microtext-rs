@@ -82,3 +82,4 @@ cc -O2 -std=c11 -Wall -Wextra -o interval_cover_ceng10 interval_cover_ceng10.c &
 cc -O2 -std=c11 -Wall -Wextra -o waiver_scope_ceng01 waiver_scope_ceng01.c && ./waiver_scope_ceng01
 cc -O2 -std=c11 -Wall -Wextra -o claim_boundary_audit06 claim_boundary_audit06.c && ./claim_boundary_audit06
 cc -O2 -std=c11 -Wall -Wextra -o waiver_receipt_ceng05 waiver_receipt_ceng05.c && ./waiver_receipt_ceng05
+cc -O2 -std=c11 -Wall -Wextra -o invisible_surface_data09 invisible_surface_data09.c && ./invisible_surface_data09
