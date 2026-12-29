@@ -101,7 +101,11 @@ coordinate `i`. **HOS-B2:** each map anchored at `i`:
 `Φ_S(X_S)=0` whenever `x_i = a_i`. B1 ≠ B2: a nonconstant map
 depending on `x_i` can satisfy B1 without B2; constant maps satisfy
 neither as nontrivial structures. Copy-neighbour may fail under
-both. Constant term:
+B2 (all maps vanish at `x_i=a_i`, hence so does any weighted sum;
+copy-neighbour with `a_j ≠ 0` impossible). B1 does **not** forbid
+copy-neighbour with multiple terms: cancellation
+`½(x_j+g(x_i)) + ½(x_j-g(x_i)) = x_j` with both maps genuinely
+depending on `x_i`. Single-term B1 may fail; multi-term B1 succeeds. Constant term:
 `F_i = c` is HOS-representable by a constant map; `E[F]=0` is only
 the canonical ANOVA formulation's restriction (mean component
 excluded), not a general HOS admissibility condition. Convex
@@ -133,7 +137,7 @@ literature: Boolean/Fourier degree, circuit complexity).
 For output position `i`, `F_i : X_1 × ... × X_i → R^d`, define
 
 ```
-ord_causal(F_i) = max{|S| : S ⊆ {1..i}, Δ_S^a F_i not identically 0}.
+ord_causal^a(F_i) = max({|S| : S≠∅, S ⊆ {1..i}, Δ_S^a F_i ≢ 0} ∪ {0}).
 ```
 
 This is intrinsic order restricted to causal history. Whether it is
@@ -158,3 +162,36 @@ conditions, boundary/normalization effects. Central question:
 **when does intrinsic interaction order equal minimum causal
 representation order, and what is the algebraic cause of the gap
 when not?** Research question, not yet a theorem.
+
+## 9. Structural vs dependence order; HOS-A theorem
+
+Two quantities: structural order `r_struct(S) = |S|` and dependence
+order `r_dep(Φ_S) = |EssVar(Φ_S)|`. They need not agree
+(`S=(j,i)`, `Φ_S=x_j`: structural 2, dependence 1). Minimum
+structural and minimum dependence order are analyzed separately.
+
+**Theorem (HOS-A minimum structural order).** Assumptions: output
+position `i`, structures contain `i`, arbitrary interaction maps,
+nonnegative convex weights summing to 1, no shared-map restriction.
+Then every causal `F_i` is representable, and
+
+```
+r_min^struct(F_i) = 0                          if F_i = 0,
+                  = 1                          if F_i nonzero constant,
+                  = max_{T ∈ supp_int(F_i)} |T ∪ {i}|   otherwise.
+```
+
+Proof. Convex weights are no restriction: scale maps by inverse
+weights (drop zero-weight terms). Construction: anchored components
+`f_T`; embed each into structure `T ∪ {i}` with map ignoring `x_i`
+when `i ∉ T`; constant component into `{i}`. Lower bound: if
+`f_T ≢ 0`, some representation term must essentially depend on every
+variable in `T` (else `Δ_T` of the sum vanishes), and its structure
+contains `i`, so structural order `≥ |T ∪ {i}|`. ∎
+
+**Gap characterization.** `r_min^struct - ord_causal ∈ {0, 1}`:
+gap 0 iff some maximum-order interaction component contains `i`;
+gap 1 iff every maximum-order component excludes `i` (copy-neighbour:
+ord 1, structural 2), and for nonzero constants (ord 0, structural
+1). Equality question answered exactly for HOS-A. Next classes
+HOS-B1/B2 and F1-F4 will move both existence and gap.
