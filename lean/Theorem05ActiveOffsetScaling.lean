@@ -51,7 +51,7 @@ theorem th05_dependent_smul_iff {c : Rat} (hc : c ≠ 0)
       ↔ Th05EssentiallyDependent A := by
   constructor
   · rintro ⟨x, hx⟩
-    exact ⟨x, fun hAx => hx (by rw [hAx]; grind)⟩
+    exact ⟨x, fun hAx => hx (by grind)⟩
   · rintro ⟨x, hx⟩
     exact ⟨x, by
       intro hprod
