@@ -21,3 +21,4 @@ cc -O2 -std=c11 -Wall -Wextra -o teamserver teamserver.c -lsqlite3
 echo server-build-ok
 cc -O2 -std=c11 -Wall -Wextra -o harness harness.c -lm
 ./harness
+echo harness-ok
