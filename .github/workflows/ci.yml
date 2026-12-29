@@ -76,3 +76,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean03KappaRepresentation.lean
           ~/.elan/bin/lean lean/Lean04CancellationBoundary.lean
           ~/.elan/bin/lean lean/Theorem09BlindPowerBoundary.lean
+          ~/.elan/bin/lean lean/Lean05QuotientRemainderBoundary.lean
