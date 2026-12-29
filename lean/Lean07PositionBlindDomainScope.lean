@@ -40,6 +40,7 @@ def lean07Marker : Nat → Rat → Rat :=
 theorem lean07_marker_not_blind : ¬ Lean07PositionBlind lean07Marker := by
   intro h
   have h01 := h 0 1 0
+  unfold lean07Marker at h01
   grind
 
 /- (1) One non-blind member breaks the whole domain requirement.
