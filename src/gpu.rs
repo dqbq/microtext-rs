@@ -84,16 +84,32 @@ type FnMemAlloc = unsafe extern "C" fn(*mut u64, usize) -> CuResult;
 type FnMemcpyHtoD = unsafe extern "C" fn(u64, *const c_void, usize) -> CuResult;
 type FnMemcpyDtoH = unsafe extern "C" fn(*mut c_void, u64, usize) -> CuResult;
 type FnLaunch = unsafe extern "C" fn(
-    *mut c_void, u32, u32, u32, u32, u32, u32, u32, *mut c_void,
-    *mut *mut c_void, *mut *mut c_void,
+    *mut c_void,
+    u32,
+    u32,
+    u32,
+    u32,
+    u32,
+    u32,
+    u32,
+    *mut c_void,
+    *mut *mut c_void,
+    *mut *mut c_void,
 ) -> CuResult;
 type FnSync = unsafe extern "C" fn() -> CuResult;
 type FnMemFree = unsafe extern "C" fn(u64) -> CuResult;
 
 struct Cuda {
-    init: FnInit, device_get: FnDeviceGet, ctx_create: FnCtxCreate,
-    module_load: FnModuleLoad, module_fn: FnModuleFn, mem_alloc: FnMemAlloc,
-    h2d: FnMemcpyHtoD, d2h: FnMemcpyDtoH, launch: FnLaunch, sync: FnSync,
+    init: FnInit,
+    device_get: FnDeviceGet,
+    ctx_create: FnCtxCreate,
+    module_load: FnModuleLoad,
+    module_fn: FnModuleFn,
+    mem_alloc: FnMemAlloc,
+    h2d: FnMemcpyHtoD,
+    d2h: FnMemcpyDtoH,
+    launch: FnLaunch,
+    sync: FnSync,
     mem_free: FnMemFree,
 }
 
@@ -108,7 +124,9 @@ fn load() -> Result<Cuda, String> {
             ($n:literal, $t:ty) => {{
                 let s = CString::new($n).unwrap();
                 let p = dlsym(lib, s.as_ptr());
-                if p.is_null() { return Err(format!("missing CUDA symbol {}", $n)); }
+                if p.is_null() {
+                    return Err(format!("missing CUDA symbol {}", $n));
+                }
                 std::mem::transmute::<*mut c_void, $t>(p)
             }};
         }
@@ -129,13 +147,22 @@ fn load() -> Result<Cuda, String> {
 }
 
 fn check(code: CuResult, what: &str) -> Result<(), String> {
-    if code == 0 { Ok(()) } else { Err(format!("{what} failed: CUDA error {code}")) }
+    if code == 0 {
+        Ok(())
+    } else {
+        Err(format!("{what} failed: CUDA error {code}"))
+    }
 }
 
 /// GPU matmul C = A*B, row-major f32. Returns C.
-pub fn gpu_matmul(a: &[f32], b: &[f32], m: usize, n: usize, k: usize, iters: usize)
-    -> Result<(Vec<f32>, f64), String>
-{
+pub fn gpu_matmul(
+    a: &[f32],
+    b: &[f32],
+    m: usize,
+    n: usize,
+    k: usize,
+    iters: usize,
+) -> Result<(Vec<f32>, f64), String> {
     let cu = load()?;
     unsafe {
         check((cu.init)(0), "cuInit")?;
@@ -145,16 +172,28 @@ pub fn gpu_matmul(a: &[f32], b: &[f32], m: usize, n: usize, k: usize, iters: usi
         check((cu.ctx_create)(&mut ctx, 0, dev), "cuCtxCreate")?;
         let ptx = CString::new(PTX).unwrap();
         let mut module: *mut c_void = std::ptr::null_mut();
-        check((cu.module_load)(&mut module, ptx.as_ptr() as *const c_void), "cuModuleLoadData")?;
+        check(
+            (cu.module_load)(&mut module, ptx.as_ptr() as *const c_void),
+            "cuModuleLoadData",
+        )?;
         let fname = CString::new("matmul").unwrap();
         let mut func: *mut c_void = std::ptr::null_mut();
-        check((cu.module_fn)(&mut func, module, fname.as_ptr()), "cuModuleGetFunction")?;
+        check(
+            (cu.module_fn)(&mut func, module, fname.as_ptr()),
+            "cuModuleGetFunction",
+        )?;
         let (mut da, mut db, mut dc) = (0u64, 0u64, 0u64);
         check((cu.mem_alloc)(&mut da, m * k * 4), "cuMemAlloc A")?;
         check((cu.mem_alloc)(&mut db, k * n * 4), "cuMemAlloc B")?;
         check((cu.mem_alloc)(&mut dc, m * n * 4), "cuMemAlloc C")?;
-        check((cu.h2d)(da, a.as_ptr() as *const c_void, m * k * 4), "HtoD A")?;
-        check((cu.h2d)(db, b.as_ptr() as *const c_void, k * n * 4), "HtoD B")?;
+        check(
+            (cu.h2d)(da, a.as_ptr() as *const c_void, m * k * 4),
+            "HtoD A",
+        )?;
+        check(
+            (cu.h2d)(db, b.as_ptr() as *const c_void, k * n * 4),
+            "HtoD B",
+        )?;
         let (mu, nu, ku) = (m as u32, n as u32, k as u32);
         let mut params: [*mut c_void; 6] = [
             &mut da as *mut u64 as *mut c_void,
@@ -168,15 +207,33 @@ pub fn gpu_matmul(a: &[f32], b: &[f32], m: usize, n: usize, k: usize, iters: usi
         let grid_y = ((m + 15) / 16) as u32;
         let start = Instant::now();
         for _ in 0..iters {
-            check((cu.launch)(func, grid_x, grid_y, 1, 16, 16, 1, 0,
-                std::ptr::null_mut(), params.as_mut_ptr(), std::ptr::null_mut()),
-                "cuLaunchKernel")?;
+            check(
+                (cu.launch)(
+                    func,
+                    grid_x,
+                    grid_y,
+                    1,
+                    16,
+                    16,
+                    1,
+                    0,
+                    std::ptr::null_mut(),
+                    params.as_mut_ptr(),
+                    std::ptr::null_mut(),
+                ),
+                "cuLaunchKernel",
+            )?;
         }
         check((cu.sync)(), "cuCtxSynchronize")?;
         let secs = start.elapsed().as_secs_f64();
         let mut c = vec![0f32; m * n];
-        check((cu.d2h)(c.as_mut_ptr() as *mut c_void, dc, m * n * 4), "DtoH C")?;
-        (cu.mem_free)(da); (cu.mem_free)(db); (cu.mem_free)(dc);
+        check(
+            (cu.d2h)(c.as_mut_ptr() as *mut c_void, dc, m * n * 4),
+            "DtoH C",
+        )?;
+        (cu.mem_free)(da);
+        (cu.mem_free)(db);
+        (cu.mem_free)(dc);
         Ok((c, secs))
     }
 }
@@ -195,7 +252,9 @@ pub fn gpu_test() -> Result<String, String> {
     let mut max_diff = 0f32;
     for &(i, j) in &[(0, 0), (10, 20), (511, 511), (100, 7), (255, 300)] {
         let mut s = 0f32;
-        for t in 0..k { s += a[i * k + t] * b[t * n + j]; }
+        for t in 0..k {
+            s += a[i * k + t] * b[t * n + j];
+        }
         max_diff = max_diff.max((s - c[i * n + j]).abs());
     }
     let gflops = 2.0 * (m * n * k) as f64 * iters as f64 / secs / 1e9;

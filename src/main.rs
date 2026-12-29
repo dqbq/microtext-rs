@@ -226,7 +226,13 @@ fn run() -> Result<(), String> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
         Some("info") => info(&args[1..]),
-        Some("gpu-test") => match microtext::gpu::gpu_test() { Ok(m) => { println!("{m}"); Ok(()) } Err(e) => Err(e) },
+        Some("gpu-test") => match microtext::gpu::gpu_test() {
+            Ok(m) => {
+                println!("{m}");
+                Ok(())
+            }
+            Err(e) => Err(e),
+        },
         Some("prepare") => prepare(&args[1..]),
         Some("extract") => extract(&args[1..]),
         Some("train") => train(&args[1..]),
