@@ -8,7 +8,6 @@ def mixedDiff (F : Int → Int → Int) (a b x y : Int) : Int :=
 theorem anchored_decomposition_two (F : Int → Int → Int) (a b x y : Int) :
     F x y = F a b + (F x b - F a b) + (F a y - F a b) + mixedDiff F a b x y := by
   unfold mixedDiff
-  dsimp only
   omega
 
 /-- Anchoring: the interaction term vanishes when a coordinate
@@ -16,13 +15,11 @@ theorem anchored_decomposition_two (F : Int → Int → Int) (a b x y : Int) :
 theorem mixedDiff_anchor_left (F : Int → Int → Int) (a b y : Int) :
     mixedDiff F a b a y = 0 := by
   unfold mixedDiff
-  dsimp only
   omega
 
 theorem mixedDiff_anchor_right (F : Int → Int → Int) (a b x : Int) :
     mixedDiff F a b x b = 0 := by
   unfold mixedDiff
-  dsimp only
   omega
 
 /-- Separation, lower-order side: an additive pairwise (here
