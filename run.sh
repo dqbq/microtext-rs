@@ -68,3 +68,4 @@ cc -O2 -std=c11 -Wall -Wextra -o nonvacuity_gate_data11 nonvacuity_gate_data11.c
 cc -O2 -std=c11 -Wall -Wextra -o seq_window_ceng02 seq_window_ceng02.c && ./seq_window_ceng02
 cc -O2 -std=c11 -Wall -Wextra -o signed_offset_guard_ceng07 signed_offset_guard_ceng07.c && ./signed_offset_guard_ceng07
 cc -O2 -std=c11 -Wall -Wextra -o manifest_row_shape_data02 manifest_row_shape_data02.c && ./manifest_row_shape_data02
+cc -O2 -std=c11 -Wall -Wextra -o manifest_dup_data01 manifest_dup_data01.c && ./manifest_dup_data01
