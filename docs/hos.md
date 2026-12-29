@@ -1,6 +1,6 @@
 # HOS — Higher-Order Sequence Algebra
 
-## Formalization v0.9 — A6 boundary representability theorem (specification, no code)
+## Formalization v1.0 — A6 boundary theorem corrected (specification, no code)
 
 **FORMALIZATION UNDER REVIEW** — not frozen, not verified.
 
@@ -132,54 +132,63 @@ assumed), on a domain containing a grid
 
 ### A6 boundary representability theorem
 
-**Question.** When can a relative-offset-tied linear operator
-`y_i = Σ_{δ∈D_i} A_δ x_{i-δ}`, `D_i = {0,...,min(w-1,i-1)}`, be
-represented by convex HOS aggregation with shared interaction maps
-`Φ_δ(x_{i-δ}, x_i) = B_δ x_{i-δ}` and weights `α_{i,δ} ≥ 0`,
-`Σ_{δ∈D_i} α_{i,δ} + β_i = 1`, where `β_i` is weight on additional
-structures (absorbers) whose maps contribute zero to this operator?
+**Boundary representability = nonzero-offset weight rigidity +
+position-wise normalization feasibility.** Padding is a construction,
+not a substitute for the theorem.
 
-**Lemma (weight rigidity).** If `A_δ ≠ 0` and
-`A_δ = α_{i,δ} B_δ` with `B_δ` position-independent, then
-`α_{i,δ}` is the same for every applicable position `i`.
-Position-dependent weights do not relax this: the factorization
-forces constancy wherever the coefficient is nonzero.
+**Setup.** Tied linear operator `y_i = Σ_{δ∈D_i} A_δ x_{i-δ}`,
+`D_i = {0,...,min(w-1,i-1)}`, shared maps `Φ_δ = B_δ x_{i-δ}`,
+weights `α_{i,δ} > 0`. Support `P = {δ : A_δ ≠ 0}`, zero offsets
+`Z = {δ : A_δ = 0}`.
 
-**Theorem.** (a) *Without absorbers* (`β_i = 0` all `i`) and `w ≥ 2`:
-representability with `α_{i,δ} > 0` holds only if `A_δ = 0` for all
-`δ ≥ 1`. Proof: at `i=1`, `D_1={0}` forces `α_{1,0}=1`; rigidity
-gives `α_{i,0}=1` everywhere if `A_0≠0`, leaving no weight for
-`δ≥1`; if `A_0=0` the same argument at the first position where a
-nonzero offset appears blocks all larger offsets. Boundary positions
-break naive convex normalization. (b) *With absorbers:* representable
-iff there exist constants `α_δ > 0` for `δ` in the support of `A`
-with `Σ_{δ<w} α_δ ≤ 1`, setting `B_δ = A_δ/α_δ` and
-`β_i = 1 - Σ_{δ∈D_i} α_δ ≥ 0`, provided an absorber structure with
-zero map is admissible at every position with `β_i > 0`. Necessity is
-rigidity plus normalization; sufficiency is direct substitution.
-Identity (`A_0 = I`, rest zero) is the special case needing no
-absorber beyond `α_0 = 1`, or any `α_0<1` with absorber.
+**Lemma (weight rigidity).** For `δ ∈ P`, `A_δ = α_{i,δ} B_δ` with
+shared `B_δ ≠ 0` forces `α_{i,δ} = c_δ` constant across applicable
+positions, `B_δ = A_δ/c_δ`. For `δ ∈ Z`, take `B_δ = 0`; its weight
+is unconstrained by rigidity and may vary with position, supplying
+normalization mass.
 
-**Padding realization (Path A, formalized).** Fixed offset slots
-`D = {0,...,w-1}` at every position; slots with `δ ≥ i` are *null
-structures*: defined output identically zero, reading no input (A1
-safe), bounded and 0-Lipschitz (A3/A4 safe), weight fixed. They are
-bookkeeping slots, not position subsets, and are excluded from
-`A_i` in Section 9 (zero components). Computational count is
-unchanged: null slots are skipped, exact cost remains the
-position-specific sum of Section 8. With padding, `α_δ` constant and
-`β_i` is exactly the total null-slot weight, so condition (b) is
-satisfiable for any finite tied operator by choosing `α_δ` small
-enough. Trade-off: A3 uniform bound `M ≤ B·sup_δ‖A_δ‖/α_min` grows
-as `α_min` shrinks; representability and uniform boundedness remain
-distinct claims. Zero-map absorbers among genuine structures (e.g.
-an order-3 structure with `Φ≡0`) are admissible where such structures
-exist, but not at `i=1`; padding is the uniform solution.
+**Theorem (without absorbers).** Representable iff there exist
+constants `c_δ > 0` (`δ ∈ P`) such that for every position `i`:
+if `Z ∩ D_i ≠ ∅` then `Σ_{δ∈P∩D_i} c_δ < 1`; if `Z ∩ D_i = ∅` then
+`Σ_{δ∈P∩D_i} c_δ = 1`. (Remaining mass distributes positively over
+zero offsets.) Special cases: `A_0 ≠ 0` forces `c_0 = 1` at `i=1`,
+blocking every later nonzero offset — the earlier v0.9 claim holds
+only in this case. `A_0 = 0` lets offset 0 supply mass: e.g. `w=2`,
+`A_0=0`, `A_1=2`, `B_1=2`, weights `(1)` at `i=1`, `(1/2,1/2)` after
+— representable with no absorber, refuting the v0.9 statement.
+All-zero operator: any positive weights, all `B_δ=0`. Mixed zero
+offsets: feasibility is exactly the two displayed conditions.
 
-**Consequence for A6.** A6 is defensible exactly in this form:
-offset-tied linear class + fixed weights + null-slot padding (or
-equivalent absorber). Without padding/absorber, A6 as stated is
-false at boundaries for `w ≥ 2` with any nonzero `A_δ`, `δ≥1`.
+**Theorem (with absorbers).** Adding zero-output absorber weight
+`β_i ≥ 0`: representable iff constants `c_δ > 0` on `P` satisfy
+`Σ_{δ∈P∩D_i} c_δ ≤ 1` for all `i` (strict if positive weights on
+zero offsets are also required), with `β_i` plus zero-offset weights
+absorbing the remainder, absorber admissible wherever `β_i > 0`.
+
+**Padding construction.** Extended aggregation index family: fixed
+slots `D = {0,...,w-1}` at every position, of which `δ ≥ i` are null
+symbols — not Definition 1 ordered-tuple structures, not subsets in
+Section 9's `A_i`. Null slot: output identically zero, reads no
+input, 0-Lipschitz, skipped in cost count. Set slot weights with
+`Σ_{δ=0}^{w-1} α_δ = 1` exactly (e.g. `α_δ = 1/w`, `B_δ = wA_δ`);
+then absorber mass is exactly null-slot weight
+`β_i = Σ_{δ∉D_i} α_δ`, no residual. (Choosing `Σα_δ < 1` would leave
+residual `ρ = 1-Σα_δ` needing a further absorber; the construction
+avoids this by normalizing slot weights to 1.)
+
+**Uniformity cost.** Padding establishes algebraic representability
+for every finite tied operator with fixed finite window width.
+Uniform A3-compatible representability additionally requires a
+uniform bound on window width, or a weight rule giving a uniform
+positive lower bound on required slot weights: with `α_δ=1/w`,
+`‖B_δ‖ = w‖A_δ‖` and `M ≤ wB·sup_δ‖A_δ‖`, which is not
+length-independent if `w` grows with `n`. Representability does not
+imply uniform stability.
+
+**Consequence for A6.** Defensible form: offset-tied class, shared
+maps, and either normalization feasibility per the theorem above or
+null-slot padding. Identity is `A_0=I` (needs padding/absorber if
+other nonzero offsets coexist; alone, `α_0=1` works).
 
 ## 4. Separation proposition (Theorem 1 as corollary)
 
@@ -414,6 +423,7 @@ orthogonality, the decomposition is unique `μ`-almost everywhere.
 
 **Proof.** Distinct components are pairwise orthogonal in `L^2(μ)`:
 for `S ≠ U`, one is not a subset of the other, say `j ∈ S \ U`.
+Here `X_{-j}` denotes all window coordinates except `j`.
 `Φ_S` depends only on `X_S` and `X_j` is independent of the other
 coordinates under the product measure `μ`, so conditioning on all
 coordinates except `j` gives the same result as conditioning on
