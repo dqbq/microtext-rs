@@ -90,3 +90,4 @@ cc -O2 -std=c11 -Wall -Wextra -o waiver_expiry_ceng03 waiver_expiry_ceng03.c && 
 cc -O2 -std=c11 -Wall -Wextra -o digit_script_gate_data11 digit_script_gate_data11.c && ./digit_script_gate_data11
 cc -O2 -std=c11 -Wall -Wextra -o registry_coverage_audit02 registry_coverage_audit02.c && ./registry_coverage_audit02
 cc -O2 -std=c11 -Wall -Wextra -o escape_guard_ceng02 escape_guard_ceng02.c && ./escape_guard_ceng02
+cc -O2 -std=c11 -Wall -Wextra -o fencing_epoch_ceng07 fencing_epoch_ceng07.c && ./fencing_epoch_ceng07
