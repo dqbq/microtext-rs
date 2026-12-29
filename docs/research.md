@@ -7,12 +7,20 @@ not to re-implement known architectures at bigger sizes, but to
 **invent** — a new mathematical mechanism for sequence modeling, proven
 on paper and measured in code, built entirely from scratch.
 
-The central research question:
+The central research question (sharpened by the researcher's decision
+of 2026-12-29; full thesis direction in [thesis.md](thesis.md),
+claim registry in [claims.md](claims.md), Chapter 1 draft in
+[hos.md](hos.md)):
 
-> Can a new sequence-mixing operator, designed from first principles,
-> beat attention at equal parameters and equal compute on byte-level
-> Bangla+English data — with mathematical guarantees (complexity,
-> stability, gradient behaviour) that attention does not have?
+> Can we develop a mathematically rigorous higher-order algebra of
+> sequence computation, using topological and categorical structures to
+> characterize expressive power, local-global consistency, and dynamical
+> stability, and establish when such operators provide provable
+> advantages over conventional sequence-processing architectures?
+
+The sequence operator is the mathematical core; topology is its
+theoretical foundation and analytical tool. Higher-order structure of
+the sequence is itself the fundamental unit of computation.
 
 How we work, as researchers:
 

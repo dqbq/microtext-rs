@@ -1,0 +1,26 @@
+# Mathematical Research Knowledge System — claim registry
+
+Every research claim gets an ID, a precise statement, evidence, proof
+status, counterexamples, a reproducible experiment, and dependencies.
+Every paper read gets one decision: **ADOPT** (directly usable),
+**ADAPT** (modified to our framework), or **REJECT** (insufficient,
+irrelevant, or wrongly supported).
+
+| Claim ID | Mathematical statement | Existing evidence | Proof status | Counterexamples | Experiment | Dependencies |
+| --- | --- | --- | --- | --- | --- | --- |
+| C-001 | Multi-layer attention can represent higher-order dependencies by composing pairwise operations with nonlinearities; "attention is only pairwise" is false as a blanket claim. | Standard architecture analysis; researcher's correction 2026-12-29 | Proven (by construction, known) | None known | Synthetic product task with 2-layer attention at small width | — |
+| C-002 | Order-3 product interaction is representable by order-3 HOS but not by any additive pairwise operator. | [hos.md](hos.md) Theorem 1, finite-difference proof | Proven (draft, needs independent check) | None found yet; scope limited to additive pairwise class | Symbolic check of mixed finite differences | Definitions 1–3 in hos.md |
+| C-003 | Explicit higher-order operators compute certain structured dependencies more efficiently, or with stronger guarantees, than conventional attention at comparable resources. | Experiment 1 inconclusive (data bottleneck); no direct evidence yet | Conjectured | 2-layer attention simulating products cheaply would refute efficiency form | Equal-budget HOS vs attention on bn+en byte data; synthetic conjunct/product tasks | C-001, C-002 |
+| C-004 | Sheaf-style restriction/gluing consistency between local and global heads improves stability or generalization. | Local/global heads exist in 100k-exp; sheaf NN literature (ADAPT) | Conjectured | Consistency loss may over-constrain and hurt val_loss | Ablation: 100k-exp ± consistency loss, equal budget | Chapter 2 definitions (pending) |
+| C-005 | Looped shared layers converge to a fixed point under contraction conditions, giving depth with stability guarantees. | Looped 100k-exp trained stably; dynamical-systems literature (ADAPT) | Conjectured | Non-contractive weights diverge or oscillate | Measure ‖x_{t+1}−x_t‖ across loops during training | Chapter 3 definitions (pending) |
+| C-006 | Factorized embedding rank imposes a provable information-capacity bound with testable predictions for val_loss vs rank. | Rank-8 (10K) and rank-16 (100K) models trained; information-bottleneck literature (ADAPT) | Conjectured | Capacity may not bind at our data scale | Rank sweep at equal total parameters | Chapter 4 definitions (pending) |
+
+## Literature decisions
+
+| Source | Decision | Reason |
+| --- | --- | --- |
+| RWKV (decay linear attention) | ADAPT | Mechanism surveyed; our operator must be our own algebra |
+| Mamba (selective SSM) | ADAPT | Selectivity idea; no copied implementation |
+| Byte Latent Transformer | ADAPT | Byte-level validation; patching is a later axis |
+| Titans (surprise memory) | ADAPT | Memory as writable module; later candidate |
+| External deep-research report (topological/categorical AI) | ADAPT | Higher-order + sheaf + stability adopted as chapters; Python libraries and benchmark tourism rejected, see [report-review.md](report-review.md) |
