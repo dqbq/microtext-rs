@@ -29,3 +29,6 @@ cc -O2 -std=c11 -Wall -Wextra -o size_measure size_measure.c
 ./size_measure
 cc -O2 -std=c11 -Wall -Wextra -o synthetic_tasks synthetic_tasks.c
 ./synthetic_tasks
+cc -O2 -std=c11 -Wall -Wextra -o schema_check schema_check.c -lsqlite3
+./schema_check /tmp/teamchat-test.db
+echo schema-check-ok
