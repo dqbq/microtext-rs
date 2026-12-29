@@ -7,19 +7,19 @@
     statement must mean `q_d > 0` AND essentially dependent.
     Core Lean only (no Mathlib); rationals for reals. -/
 
-/-- Boundary 1: `q2 = 0` (second offset inactive).
+/- Boundary 1: `q2 = 0` (second offset inactive).
     No rigidity: the shared map `b = A` serves both prefixes. -/
 theorem f4_boundary_inactive (A q1 : Rat) (hq1 : 0 < q1) :
     ∃ b : Rat, b * (q1 / q1) = A ∧ b * (q1 / (q1 + 0)) = A := by
   refine ⟨A, ?_, ?_⟩ <;> grind [Rat.ne_of_gt hq1]
 
-/-- Boundary 2: `A = 0` (not essentially dependent).
+/- Boundary 2: `A = 0` (not essentially dependent).
     No rigidity: the zero map serves both prefixes. -/
 theorem f4_boundary_zero_target (q1 q2 : Rat) :
     ∃ b : Rat, b * (q1 / q1) = 0 ∧ b * (q1 / (q1 + q2)) = 0 := by
   exact ⟨0, by grind, by grind⟩
 
-/-- Boundary 3 (packaged): if one shared map serves both
+/- Boundary 3 (packaged): if one shared map serves both
     prefixes with `q1 > 0`, then necessarily `q2 = 0` or
     `A = 0`. Contrapositive is scalar rigidity: active
     second offset plus nonzero target is impossible. -/
