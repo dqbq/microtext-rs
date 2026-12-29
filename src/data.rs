@@ -14,6 +14,7 @@ pub struct Stats {
     pub lines_kept: usize,
     pub duplicates_removed: usize,
     pub too_short_removed: usize,
+    pub quality_removed: usize,
     pub train_bytes: usize,
     pub val_bytes: usize,
 }
@@ -42,6 +43,126 @@ fn clean_line(line: &str) -> String {
     line.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
+/// Data must be correct, not just plentiful. A line passes only if it is
+/// real prose in one of our two scripts: at least 12 letters, at least
+/// 70% of letters in Bangla or Latin script (one dominant), no markup,
+/// no URLs, no replacement characters, and not mostly digits. This drops
+/// headings, tables, reference lists, and mixed-script garbage.
+fn quality_ok(line: &str) -> bool {
+    if line.contains('\u{fffd}') || line.contains("http") {
+        return false;
+    }
+    let markup = line
+        .chars()
+        .filter(|c| "[]{}|<>\\_=*#".contains(*c))
+        .count();
+    if markup > 2 {
+        return false;
+    }
+    let (mut bangla, mut latin, mut other_letters, mut digits) = (0, 0, 0, 0);
+    for c in line.chars() {
+        if ('\u{0980}'..='\u{09ff}').contains(&c) {
+            bangla += 1;
+        } else if c.is_ascii_alphabetic() {
+            latin += 1;
+        } else if c.is_alphabetic() {
+            other_letters += 1;
+        } else if c.is_ascii_digit() {
+            digits += 1;
+        }
+    }
+    let letters = bangla + latin + other_letters;
+    if letters < 12 || digits > letters {
+        return false;
+    }
+    let dominant = bangla.max(latin);
+    dominant * 10 >= letters * 7
+}
+
+/// Normalized deduplication key: lowercase alphanumerics only, so the
+/// same sentence with different punctuation or spacing counts once.
+fn dedup_key(line: &str) -> String {
+    line.chars()
+        .filter(|c| c.is_alphanumeric() || c.is_whitespace())
+        .flat_map(|c| c.to_lowercase())
+        .collect::<String>()
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+/// Extract article plain text from a Wikimedia API JSON response,
+/// hand-parsed (no JSON crate): finds every `"extract":"..."` string
+/// and unescapes it, including `\uXXXX` and surrogate pairs.
+pub fn extract_wiki_text(json: &[u8]) -> Vec<u8> {
+    let text = String::from_utf8_lossy(json);
+    let needle = "\"extract\":\"";
+    let mut out = String::new();
+    let mut rest = text.as_ref();
+    while let Some(pos) = rest.find(needle) {
+        let after = &rest[pos + needle.len()..];
+        let (decoded, consumed) = decode_json_string(after);
+        if !decoded.trim().is_empty() {
+            out.push_str(&decoded);
+            out.push_str("\n\n");
+        }
+        rest = &after[consumed..];
+    }
+    out.into_bytes()
+}
+
+/// Decode a JSON string body starting just after the opening quote.
+/// Returns the decoded text and bytes consumed including closing quote.
+fn decode_json_string(s: &str) -> (String, usize) {
+    let bytes = s.as_bytes();
+    let mut out = String::new();
+    let mut i = 0;
+    while i < bytes.len() {
+        match bytes[i] {
+            b'"' => return (out, i + 1),
+            b'\\' if i + 1 < bytes.len() => {
+                match bytes[i + 1] {
+                    b'n' => out.push('\n'),
+                    b't' => out.push('\t'),
+                    b'r' => out.push('\r'),
+                    b'b' => out.push('\u{0008}'),
+                    b'f' => out.push('\u{000c}'),
+                    b'/' => out.push('/'),
+                    b'\\' => out.push('\\'),
+                    b'"' => out.push('"'),
+                    b'u' if i + 5 < bytes.len() => {
+                        let hex = |from: usize| -> u32 {
+                            u32::from_str_radix(&s[from..from + 4], 16).unwrap_or(0xfffd)
+                        };
+                        let mut code = hex(i + 2);
+                        i += 4;
+                        // Surrogate pair: high surrogate followed by \uXXXX low.
+                        if (0xd800..0xdc00).contains(&code)
+                            && i + 7 < bytes.len()
+                            && &s[i + 2..i + 4] == "\\u"
+                        {
+                            let low = hex(i + 4);
+                            if (0xdc00..0xe000).contains(&low) {
+                                code = 0x10000 + ((code - 0xd800) << 10) + (low - 0xdc00);
+                                i += 6;
+                            }
+                        }
+                        out.push(char::from_u32(code).unwrap_or('\u{fffd}'));
+                    }
+                    _ => {}
+                }
+                i += 2;
+            }
+            _ => {
+                let ch_len = s[i..].chars().next().map_or(1, |c| c.len_utf8());
+                out.push_str(&s[i..i + ch_len]);
+                i += ch_len;
+            }
+        }
+    }
+    (out, i)
+}
+
 /// Clean, deduplicate, and split raw text. `val_percent` of kept lines
 /// (by hash) go to validation, the rest to training.
 pub fn prepare(raw: &[u8], val_percent: u64) -> Prepared {
@@ -61,7 +182,11 @@ pub fn prepare(raw: &[u8], val_percent: u64) -> Prepared {
             stats.too_short_removed += 1;
             continue;
         }
-        if !seen.insert(cleaned.clone()) {
+        if !quality_ok(&cleaned) {
+            stats.quality_removed += 1;
+            continue;
+        }
+        if !seen.insert(dedup_key(&cleaned)) {
             stats.duplicates_removed += 1;
             continue;
         }
@@ -95,7 +220,7 @@ mod tests {
 
     #[test]
     fn cleans_dedups_and_splits() {
-        let raw = "  hello   world  \nhello world\n\nhi\nআমি বাংলায় কথা বলি।\nআমি বাংলায় কথা বলি।\nthe small model learns\n";
+        let raw = "  hello   brave   new world  \nhello brave new world!\n\nhi\nআমি বাংলায় কথা বলি প্রতিদিন।\nআমি বাংলায় কথা বলি প্রতিদিন।\nthe small model learns slowly\n";
         let prepared = prepare(raw.as_bytes(), 50);
         assert_eq!(prepared.stats.duplicates_removed, 2);
         assert_eq!(prepared.stats.too_short_removed, 2);
@@ -123,6 +248,28 @@ mod tests {
             "10 percent of 200 lines must not be empty"
         );
         assert!(a.val.len() < a.train.len());
+    }
+
+    #[test]
+    fn quality_filter_rejects_garbage() {
+        assert!(quality_ok("ঢাকা বাংলাদেশের রাজধানী ও সবচেয়ে বড় শহর।"));
+        assert!(quality_ok(
+            "Dhaka is the capital and largest city of Bangladesh."
+        ));
+        assert!(!quality_ok("ইতিহাস")); // heading, too few letters
+        assert!(!quality_ok("see https://example.com for more details here"));
+        assert!(!quality_ok("| table | row | with | many | pipes | here |"));
+        assert!(!quality_ok("12345678901234567890 12345 67890"));
+        assert!(!quality_ok("mixed বাংলা and English সমান সমান text here now"));
+    }
+
+    #[test]
+    fn extracts_wiki_json_text() {
+        let json = r#"{"query":{"pages":{"1":{"title":"ঢাকা","extract":"ঢাকা \u09ac\u09be\u0982\u09b2\u09be\u09a6\u09c7\u09b6\u09c7\u09b0 রাজধানী।\n\nদ্বিতীয় অনুচ্ছেদ \"উদ্ধৃতি\" সহ।"}}}}"#;
+        let out = String::from_utf8(extract_wiki_text(json.as_bytes())).unwrap();
+        assert!(out.contains("ঢাকা বাংলাদেশের রাজধানী।"), "got: {out}");
+        assert!(out.contains("দ্বিতীয় অনুচ্ছেদ \"উদ্ধৃতি\" সহ।"), "got: {out}");
+        assert!(extract_wiki_text(b"{}").is_empty());
     }
 
     #[test]

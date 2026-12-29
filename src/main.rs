@@ -11,6 +11,7 @@ USAGE:
   microtext info     [--size 10k|100k|100k-exp] [--model model.bin]
   microtext prepare  [--in data/sample-bn-en.txt] [--out-dir data/prepared]
                      [--val-percent 10]
+  microtext extract  --in api-response.json   (Wikimedia JSON -> text)
   microtext train    [--size 100k] [--data data/sample-bn-en.txt]
                      [--val data/prepared/val.txt] [--steps 2000]
                      [--batch 4] [--lr 0.003] [--seed 42]
@@ -98,8 +99,14 @@ fn prepare(args: &[String]) -> Result<(), String> {
         .map_err(|e| format!("cannot write {val_path}: {e}"))?;
     let s = &prepared.stats;
     println!(
-        "input {} bytes, {} lines -> kept {}, duplicates removed {}, too short removed {}",
-        s.input_bytes, s.lines_in, s.lines_kept, s.duplicates_removed, s.too_short_removed
+        "input {} bytes, {} lines -> kept {}, duplicates removed {}, \
+         too short removed {}, quality removed {}",
+        s.input_bytes,
+        s.lines_in,
+        s.lines_kept,
+        s.duplicates_removed,
+        s.too_short_removed,
+        s.quality_removed
     );
     println!("train {train_path}: {} bytes", s.train_bytes);
     println!("val   {val_path}: {} bytes", s.val_bytes);
@@ -107,6 +114,16 @@ fn prepare(args: &[String]) -> Result<(), String> {
         println!("warning: validation set is empty; add more data or raise --val-percent");
     }
     Ok(())
+}
+
+fn extract(args: &[String]) -> Result<(), String> {
+    use std::io::Write;
+    let in_path = flag(args, "--in").ok_or("extract needs --in <api-response.json>")?;
+    let raw = std::fs::read(&in_path).map_err(|e| format!("cannot read {in_path}: {e}"))?;
+    let text = microtext::data::extract_wiki_text(&raw);
+    std::io::stdout()
+        .write_all(&text)
+        .map_err(|e| format!("cannot write extracted text: {e}"))
 }
 
 fn train(args: &[String]) -> Result<(), String> {
@@ -205,6 +222,7 @@ fn run() -> Result<(), String> {
     match args.first().map(String::as_str) {
         Some("info") => info(&args[1..]),
         Some("prepare") => prepare(&args[1..]),
+        Some("extract") => extract(&args[1..]),
         Some("train") => train(&args[1..]),
         Some("generate") => generate(&args[1..]),
         Some("-h" | "--help" | "help") | None => {

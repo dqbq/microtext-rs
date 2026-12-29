@@ -12,6 +12,10 @@ on:
         description: "Preset: 10k, 100k, or 100k-exp"
         default: "100k"
         required: true
+      data:
+        description: "Corpus: wiki (curated bn+en Wikipedia) or starter"
+        default: "wiki"
+        required: true
       steps:
         description: Training steps
         default: "2500"
@@ -36,6 +40,7 @@ env:
   CARGO_TERM_COLOR: always
   CARGO_INCREMENTAL: "0"
   SIZE: ${{ inputs.size }}
+  DATA: ${{ inputs.data }}
   STEPS: ${{ inputs.steps }}
   BATCH: ${{ inputs.batch }}
   LR: ${{ inputs.lr }}
@@ -53,7 +58,17 @@ jobs:
       - name: Build
         run: cargo build --locked --release
       - name: Prepare Bangla+English data
-        run: ./target/release/microtext prepare --out-dir /tmp/prepared
+        run: |
+          case "$DATA" in
+            wiki)
+              sh scripts/fetch-wiki.sh /tmp/wiki-corpus.txt
+              ./target/release/microtext prepare --in /tmp/wiki-corpus.txt --out-dir /tmp/prepared
+              ;;
+            starter)
+              ./target/release/microtext prepare --out-dir /tmp/prepared
+              ;;
+            *) echo "unknown data source"; exit 1;;
+          esac
       - name: Train
         run: |
           case "$SIZE" in (10k|100k|100k-exp) ;; (*) echo "unknown size"; exit 1;; esac

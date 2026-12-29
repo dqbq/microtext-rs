@@ -94,21 +94,20 @@ starter corpus written for this project (pipeline proof, not enough to
 learn a language). `data/sample.txt` is the earlier English-only demo.
 
 The data pipeline is also from scratch (`src/data.rs`): `prepare` cleans
-whitespace, removes duplicate and too-short lines, and splits
-train/validation deterministically by line hash, so no line can leak into
-both sets. Training reports `val_loss` on held-out text — that number,
-not training loss, says whether the model is generalizing.
+whitespace, removes duplicates, rejects lines that are not real prose in
+Bangla or Latin script (markup, URLs, tables, mixed-script garbage), and
+splits train/validation deterministically by line hash, so no line can
+leak into both sets. Training reports `val_loss` on held-out text — that
+number, not training loss, says whether the model is generalizing.
 
-For real training at bigger scales, use open-license text and keep it
-local (`data/raw/` and `data/prepared/` are gitignored):
+Real data: curated major Wikipedia articles in Bangla and English
+(`data/topics-bn.txt`, `data/topics-en.txt`), fetched as plain text by
+`scripts/fetch-wiki.sh` and parsed by our own `microtext extract`
+command. CC BY-SA, training use only, kept local/CI and never committed.
+Full provenance and correctness gates: [docs/data.md](docs/data.md).
 
-- Bengali and English Wikipedia dumps (CC BY-SA; keep local, do not
-  commit the text into this MIT repo)
-- Public-domain books (Project Gutenberg) for English
-- Our own writing, always welcome
-
-No scraped copyrighted books, ever. Quality beats quantity: clean,
-deduplicated text in the two languages we want the model to speak.
+No scraped copyrighted books, ever. Data must be correct first, then
+plentiful.
 
 ## How it is built
 
