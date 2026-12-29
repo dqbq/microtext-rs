@@ -1,8 +1,7 @@
 # AGENTS.md — MicroText-RS rules
 
 1. **Everything from scratch.** Zero dependencies, forever. No crates, no
-   ML framework, no pretrained weights, no borrowed tokenizer. Only the
-   Rust standard library. New capabilities (multi-head attention, BPE,
+   ML framework, no pretrained weights, no borrowed tokenizer. Only C (C11) and Lean. New capabilities (multi-head attention, BPE,
    batching, parallel matmul, f16, checkpointing) are hand-written in
    this repo or not added at all. `Cargo.toml` never gains a
    `[dependencies]` section.
@@ -37,3 +36,6 @@
    renamed. Violations are listed in docs/originality.md and dropped
    or replaced by our own inventions. Toolchain/infrastructure
    (compiler, CI, OS, GPU driver) is not part of the model.
+9. **Rust is dropped completely (2026-12-29).** Use C and Lean
+   everywhere. Fast compile, fast test: single-file C, one shell
+   runner, CI in minutes, nothing reruns without need.
