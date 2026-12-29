@@ -203,8 +203,8 @@ pub fn gpu_matmul(
             &nu as *const u32 as *mut c_void,
             &ku as *const u32 as *mut c_void,
         ];
-        let grid_x = ((n + 15) / 16) as u32;
-        let grid_y = ((m + 15) / 16) as u32;
+        let grid_x = n.div_ceil(16) as u32;
+        let grid_y = m.div_ceil(16) as u32;
         let start = Instant::now();
         for _ in 0..iters {
             check(
