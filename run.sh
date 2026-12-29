@@ -74,3 +74,4 @@ cc -O2 -std=c11 -Wall -Wextra -o retry_budget_ceng08 retry_budget_ceng08.c && ./
 cc -O2 -std=c11 -Wall -Wextra -o canonical_byte_form_data06 canonical_byte_form_data06.c && ./canonical_byte_form_data06
 cc -O2 -std=c11 -Wall -Wextra -o path_canon_data03 path_canon_data03.c && ./path_canon_data03
 cc -O2 -std=c11 -Wall -Wextra -o near_duplicate_data05 near_duplicate_data05.c && ./near_duplicate_data05
+cc -O2 -std=c11 -Wall -Wextra -o verdict_class_ceng09 verdict_class_ceng09.c && ./verdict_class_ceng09
