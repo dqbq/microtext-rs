@@ -77,3 +77,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean04CancellationBoundary.lean
           ~/.elan/bin/lean lean/Theorem09BlindPowerBoundary.lean
           ~/.elan/bin/lean lean/Lean05QuotientRemainderBoundary.lean
+          ~/.elan/bin/lean lean/Theorem03ShiftInvarianceBoundary.lean
