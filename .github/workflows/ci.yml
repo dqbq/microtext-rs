@@ -62,4 +62,5 @@ jobs:
           ~/.elan/bin/lean lean/Theorem01PackagedBlindHypothesis.lean
           ~/.elan/bin/lean lean/Lean02PackagedBlindDomain.lean
           ~/.elan/bin/lean lean/Theorem10BlindFamilyWitness.lean
+          ~/.elan/bin/lean lean/Lean01ActiveOffsetMonotonicity.lean
           ~/.elan/bin/lean lean/Theorem02AffinePackagedInstance.lean
