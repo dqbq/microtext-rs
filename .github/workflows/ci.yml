@@ -43,5 +43,6 @@ jobs:
           ~/.elan/bin/lean lean/ActiveOffset.lean
           ~/.elan/bin/lean lean/F4Unified.lean
           ~/.elan/bin/lean lean/RepresentabilityDefs.lean
+          ~/.elan/bin/lean lean/PrefixRigidity.lean
           ~/.elan/bin/lean lean/FiniteWitness.lean
           ~/.elan/bin/lean lean/InteractionCancellation.lean
