@@ -8,6 +8,7 @@
 //! heads) measured against the plain baseline. See `docs/research.md`.
 
 pub mod data;
+pub mod gpu;
 pub mod model;
 pub mod rng;
 // Matrix kernels index several flat buffers at once; range loops are the
