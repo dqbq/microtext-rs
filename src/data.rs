@@ -246,12 +246,6 @@ pub fn clean_wikitext(text: &str) -> String {
                     && !lower.starts_with("category:")
                 {
                     out.push_str(label);
-                } else if inner.contains('|')
-                    && !lower.starts_with("file:")
-                    && !lower.starts_with("image:")
-                    && !lower.starts_with("category:")
-                {
-                    out.push_str(label);
                 }
                 i += end + 2;
                 continue;
