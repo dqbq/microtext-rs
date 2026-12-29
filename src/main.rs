@@ -142,6 +142,30 @@ fn dump_extract() -> Result<(), String> {
     Ok(())
 }
 
+fn average(args: &[String]) -> Result<(), String> {
+    let out = flag(args, "--out").ok_or("average needs --out <model.bin>")?;
+    let paths: Vec<&String> = args
+        .iter()
+        .filter(|a| a.ends_with(".bin") && *a != &out)
+        .collect();
+    if paths.is_empty() {
+        return Err("average needs input .bin files".into());
+    }
+    let mut models = Vec::new();
+    for path in &paths {
+        models.push(
+            Model::load(std::path::Path::new(path))
+                .map_err(|e| format!("cannot load {path}: {e}"))?,
+        );
+    }
+    let merged = Model::average(&models).ok_or("model shapes differ")?;
+    merged
+        .save(std::path::Path::new(&out))
+        .map_err(|e| e.to_string())?;
+    println!("averaged {} models -> {out}", models.len());
+    Ok(())
+}
+
 fn train(args: &[String]) -> Result<(), String> {
     let data_path = flag(args, "--data").unwrap_or_else(|| "data/sample-bn-en.txt".into());
     let steps: usize = parse(args, "--steps", 2000)?;
@@ -159,7 +183,11 @@ fn train(args: &[String]) -> Result<(), String> {
         ),
         None => None,
     };
-    let mut model = Model::new(config_for_size(args)?, seed);
+    let mut model = match flag(args, "--init") {
+        Some(path) => Model::load(std::path::Path::new(&path))
+            .map_err(|e| format!("cannot load init {path}: {e}"))?,
+        None => Model::new(config_for_size(args)?, seed),
+    };
     println!(
         "training {} parameters on {} bytes, {steps} steps, batch {batch}, peak lr {lr}",
         model.param_count(),
@@ -247,6 +275,7 @@ fn run() -> Result<(), String> {
         Some("prepare") => prepare(&args[1..]),
         Some("extract") => extract(&args[1..]),
         Some("dump-extract") => dump_extract(),
+        Some("average") => average(&args[1..]),
         Some("train") => train(&args[1..]),
         Some("generate") => generate(&args[1..]),
         Some("-h" | "--help" | "help") | None => {

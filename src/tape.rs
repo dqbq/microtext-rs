@@ -480,20 +480,46 @@ fn matmul(a: &[f32], ar: usize, ac: usize, b: &[f32], bc: usize) -> Vec<f32> {
         }
     }
     let mut out = vec![0.0; ar * bc];
-    for i in 0..ar {
+    let threads = thread_count(ar * ac * bc);
+    if threads > 1 && ar >= threads {
+        let rows_per = ar.div_ceil(threads);
+        std::thread::scope(|scope| {
+            for (chunk_idx, out_chunk) in out.chunks_mut(rows_per * bc).enumerate() {
+                let start_row = chunk_idx * rows_per;
+                scope.spawn(move || {
+                    matmul_rows(a, ac, b, bc, start_row, out_chunk);
+                });
+            }
+        });
+    } else {
+        matmul_rows(a, ac, b, bc, 0, &mut out);
+    }
+    out
+}
+
+fn thread_count(work: usize) -> usize {
+    if work < 1 << 20 {
+        return 1;
+    }
+    std::thread::available_parallelism()
+        .map_or(1, |n| n.get())
+        .min(16)
+}
+
+fn matmul_rows(a: &[f32], ac: usize, b: &[f32], bc: usize, start: usize, out: &mut [f32]) {
+    for (ri, out_row) in out.chunks_mut(bc).enumerate() {
+        let i = start + ri;
         for k in 0..ac {
             let aik = a[i * ac + k];
             if aik == 0.0 {
                 continue;
             }
-            let out_row = &mut out[i * bc..(i + 1) * bc];
             let b_row = &b[k * bc..(k + 1) * bc];
             for (o, bv) in out_row.iter_mut().zip(b_row) {
                 *o += aik * bv;
             }
         }
     }
-    out
 }
 
 /// `a (ar x ac) @ b^T (ac x br) -> ar x br`, where `b` is stored `br x ac`.
@@ -510,13 +536,35 @@ fn matmul_bt(a: &[f32], ar: usize, ac: usize, b: &[f32], br: usize) -> Vec<f32> 
         }
     }
     let mut out = vec![0.0; ar * br];
-    for i in 0..ar {
-        for j in 0..br {
-            let mut sum = 0.0;
-            for k in 0..ac {
-                sum += a[i * ac + k] * b[j * ac + k];
+    let threads = thread_count(ar * ac * br);
+    if threads > 1 && ar >= threads {
+        let rows_per = ar.div_ceil(threads);
+        std::thread::scope(|scope| {
+            for (chunk_idx, out_chunk) in out.chunks_mut(rows_per * br).enumerate() {
+                let start_row = chunk_idx * rows_per;
+                scope.spawn(move || {
+                    for (ri, out_row) in out_chunk.chunks_mut(br).enumerate() {
+                        let i = start_row + ri;
+                        for (j, o) in out_row.iter_mut().enumerate() {
+                            let mut sum = 0.0;
+                            for k in 0..ac {
+                                sum += a[i * ac + k] * b[j * ac + k];
+                            }
+                            *o = sum;
+                        }
+                    }
+                });
             }
-            out[i * br + j] = sum;
+        });
+    } else {
+        for i in 0..ar {
+            for j in 0..br {
+                let mut sum = 0.0;
+                for k in 0..ac {
+                    sum += a[i * ac + k] * b[j * ac + k];
+                }
+                out[i * br + j] = sum;
+            }
         }
     }
     out

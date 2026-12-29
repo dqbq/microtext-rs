@@ -607,6 +607,22 @@ impl Model {
         std::fs::write(path, buf)
     }
 
+    /// Average weights of same-shape models (federated shard merge).
+    pub fn average(models: &[Model]) -> Option<Model> {
+        let first = models.first()?;
+        if models.iter().any(|m| m.params.len() != first.params.len()) {
+            return None;
+        }
+        let mut out = Model::new(first.config.clone(), 0);
+        for (idx, param) in out.params.iter_mut().enumerate() {
+            for (slot, value) in param.data.iter_mut().enumerate() {
+                let sum: f32 = models.iter().map(|m| m.params[idx].data[slot]).sum();
+                *value = sum / models.len() as f32;
+            }
+        }
+        Some(out)
+    }
+
     /// Load a model saved by [`Model::save`], validating every shape.
     pub fn load(path: &Path) -> io::Result<Self> {
         let bytes = std::fs::read(path)?;
