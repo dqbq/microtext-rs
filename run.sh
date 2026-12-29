@@ -76,3 +76,4 @@ cc -O2 -std=c11 -Wall -Wextra -o path_canon_data03 path_canon_data03.c && ./path
 cc -O2 -std=c11 -Wall -Wextra -o near_duplicate_data05 near_duplicate_data05.c && ./near_duplicate_data05
 cc -O2 -std=c11 -Wall -Wextra -o verdict_class_ceng09 verdict_class_ceng09.c && ./verdict_class_ceng09
 cc -O2 -std=c11 -Wall -Wextra -o lang_script_check_data08 lang_script_check_data08.c && ./lang_script_check_data08
+cc -O2 -std=c11 -Wall -Wextra -o permutation_duplicate_data07 permutation_duplicate_data07.c && ./permutation_duplicate_data07
