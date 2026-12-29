@@ -176,8 +176,10 @@ nonnegative convex weights summing to 1, no shared-map restriction.
 Then every causal `F_i` is representable, and
 
 ```
-r_min^struct(F_i) = 0                          if F_i = 0,
-                  = 1                          if F_i nonzero constant,
+r_min^struct(F_i) = 1                          if F_i = 0 or nonzero constant
+                                               (normalized HOS-A needs an
+                                               active {i} structure; no
+                                               null-representation convention),
                   = max_{T ∈ supp_int(F_i)} |T ∪ {i}|   otherwise.
 ```
 
@@ -192,6 +194,32 @@ contains `i`, so structural order `≥ |T ∪ {i}|`. ∎
 **Gap characterization.** `r_min^struct - ord_causal ∈ {0, 1}`:
 gap 0 iff some maximum-order interaction component contains `i`;
 gap 1 iff every maximum-order component excludes `i` (copy-neighbour:
-ord 1, structural 2), and for nonzero constants (ord 0, structural
-1). Equality question answered exactly for HOS-A. Next classes
+ord 1, structural 2), and for zero/nonzero-constant functions
+(ord 0, structural 1). Maximum-order support membership is
+basepoint-independent even though lower-order support changes.
+Scope: arbitrary maps, no sharing, no norm bound, no dependence or
+anchoring requirement, no structure budget — baseline theorem, not
+an F1-F4/B1/B2 result. Equality question answered exactly for HOS-A. Next classes
 HOS-B1/B2 and F1-F4 will move both existence and gap.
+
+## 10. HOS-B2 minimum structural order theorem
+
+HOS-B2: structures contain `i`, every map anchored at `i`
+(`Φ_S = 0` when `x_i = a_i`), arbitrary otherwise, convex weights.
+
+**Theorem.** `F_i` is HOS-B2 representable iff its basepoint slice
+vanishes: `F_i(x_1,...,x_{i-1}, a_i) = 0` for all history. When
+representable and nonzero, `r_min^struct = ord_causal(F_i)` (gap 0);
+zero function has structural order 1 (active `{i}` zero map), gap 1.
+
+Proof. Necessity: every term vanishes at `x_i=a_i`, hence so does any
+weighted sum. Sufficiency: slice vanishing plus anchored uniqueness
+forces `f_T = 0` for all `T ∌ i` (their sum is the slice) and
+`f_∅ = F_i(a) = 0`; remaining components `f_T`, `i ∈ T`, are
+themselves anchored at `i`, giving a B2 representation at structural
+order `max|T| = ord_causal`. Lower bound is the general
+`ord_causal ≤ r_min` argument. ∎
+
+Contrast HOS-A: B2 trades universal representability for exact
+order equality on its representable class. Copy-neighbour and
+nonzero constants are not representable (slice nonzero).
