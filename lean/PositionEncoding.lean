@@ -12,11 +12,8 @@ theorem half_two_mul (v : Rat) : (1 : Rat) / 2 * (2 * v) = v := by
   rw [← Rat.mul_assoc, Rat.div_mul_cancel (by decide : (2 : Rat) ≠ 0),
     Rat.one_mul]
 
-theorem position_encoding_prefix0 (v0 : Rat) :
-    (1 : Rat) / 1 * B0 v0 0 = v0 := by
+theorem position_encoding_prefix0 (v0 : Rat) : B0 v0 0 = v0 := by
   simp only [B0, if_true]
-  have h1 : (1 : Rat) / 1 = 1 := by decide
-  rw [h1, Rat.one_mul]
 
 theorem position_encoding_prefix_succ (vi vim1 : Rat) (i : Nat) :
     (1 : Rat) / 2 * B0 vi (i + 1) + (1 : Rat) / 2 * B1 vim1 i
