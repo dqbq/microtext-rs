@@ -80,3 +80,4 @@ cc -O2 -std=c11 -Wall -Wextra -o permutation_duplicate_data07 permutation_duplic
 cc -O2 -std=c11 -Wall -Wextra -o target_leakage_data10 target_leakage_data10.c && ./target_leakage_data10
 cc -O2 -std=c11 -Wall -Wextra -o interval_cover_ceng10 interval_cover_ceng10.c && ./interval_cover_ceng10
 cc -O2 -std=c11 -Wall -Wextra -o waiver_scope_ceng01 waiver_scope_ceng01.c && ./waiver_scope_ceng01
+cc -O2 -std=c11 -Wall -Wextra -o claim_boundary_audit06 claim_boundary_audit06.c && ./claim_boundary_audit06
