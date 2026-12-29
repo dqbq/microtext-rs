@@ -42,7 +42,12 @@ jobs:
         with: { name: corpus-val, path: /tmp }
       - name: Train shard ${{ matrix.shard }}
         run: |
+          ./target/release/microtext curriculum --out /tmp/curriculum.txt --lines 20000
           time ./target/release/microtext train --size 10m \
+            --data /tmp/curriculum.txt \
+            --steps 100 --batch ${{ inputs.batch }} \
+            --lr 0.001 --seed 42 --log-every 50 --out /tmp/init.bin
+          time ./target/release/microtext train --size 10m --init /tmp/init.bin \
             --data /tmp/shard-${{ matrix.shard }} --val /tmp/val.txt \
             --steps ${{ inputs.steps }} --batch ${{ inputs.batch }} \
             --lr 0.001 --seed 42 --log-every 50 \

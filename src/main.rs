@@ -166,6 +166,15 @@ fn average(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+fn curriculum(args: &[String]) -> Result<(), String> {
+    let out = flag(args, "--out").unwrap_or_else(|| "curriculum.txt".into());
+    let lines: usize = parse(args, "--lines", 20000)?;
+    let text = microtext::curriculum::generate(lines);
+    std::fs::write(&out, &text).map_err(|e| e.to_string())?;
+    println!("curriculum: {} bytes -> {out}", text.len());
+    Ok(())
+}
+
 fn train(args: &[String]) -> Result<(), String> {
     let data_path = flag(args, "--data").unwrap_or_else(|| "data/sample-bn-en.txt".into());
     let steps: usize = parse(args, "--steps", 2000)?;
@@ -276,6 +285,7 @@ fn run() -> Result<(), String> {
         Some("extract") => extract(&args[1..]),
         Some("dump-extract") => dump_extract(),
         Some("average") => average(&args[1..]),
+        Some("curriculum") => curriculum(&args[1..]),
         Some("train") => train(&args[1..]),
         Some("generate") => generate(&args[1..]),
         Some("-h" | "--help" | "help") | None => {
