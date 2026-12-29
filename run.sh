@@ -71,3 +71,4 @@ cc -O2 -std=c11 -Wall -Wextra -o manifest_row_shape_data02 manifest_row_shape_da
 cc -O2 -std=c11 -Wall -Wextra -o manifest_dup_data01 manifest_dup_data01.c && ./manifest_dup_data01
 cc -O2 -std=c11 -Wall -Wextra -o split_range_policy_data04 split_range_policy_data04.c && ./split_range_policy_data04
 cc -O2 -std=c11 -Wall -Wextra -o retry_budget_ceng08 retry_budget_ceng08.c && ./retry_budget_ceng08
+cc -O2 -std=c11 -Wall -Wextra -o canonical_byte_form_data06 canonical_byte_form_data06.c && ./canonical_byte_form_data06
