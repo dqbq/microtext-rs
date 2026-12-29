@@ -18,21 +18,29 @@ theorem regimeKappa_mono {R S : Nat} (h : R <= S) :
     regimeKappa R <= regimeKappa S := by
   simp [regimeKappa, Nat.mul_le_mul_left 2 h]
 
-/-- Unrestricted structures over `n` free slots (subsets): 2^n. -/
-def fullStructures (n : Nat) : Nat := 2 ^ n
+/-- Unrestricted structures over `n` free slots (subsets): 2^n.
+    Recursive definition so core Lean needs no `pow_succ` (Mathlib name). -/
+def fullStructures : Nat -> Nat
+  | 0 => 1
+  | n + 1 => 2 * fullStructures n
 
 theorem fullStructures_zero : fullStructures 0 = 1 := rfl
 
 theorem fullStructures_succ (n : Nat) :
-    fullStructures (n + 1) = 2 * fullStructures n := by
-  simp [fullStructures, pow_succ]
+    fullStructures (n + 1) = 2 * fullStructures n := rfl
+
+theorem fullStructures_pos : (n : Nat) -> 0 < fullStructures n
+  | 0 => by decide
+  | n + 1 => by
+      have h := fullStructures_pos n
+      show 0 < 2 * fullStructures n
+      omega
 
 /-- Adding a free slot strictly increases unrestricted structure count. -/
 theorem fullStructures_strictMono (n : Nat) :
     fullStructures n < fullStructures (n + 1) := by
   rw [fullStructures_succ]
-  have h : 0 < fullStructures n := by
-    simp [fullStructures]
+  have h : 0 < fullStructures n := fullStructures_pos n
   omega
 
 #check regimeKappa_succ
