@@ -61,3 +61,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean07PositionBlindDomainScope.lean
           ~/.elan/bin/lean lean/Theorem01PackagedBlindHypothesis.lean
           ~/.elan/bin/lean lean/Lean02PackagedBlindDomain.lean
+          ~/.elan/bin/lean lean/Theorem10BlindFamilyWitness.lean
