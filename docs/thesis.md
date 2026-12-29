@@ -65,6 +65,22 @@ higher-order dependencies. The real, testable question is:
 If the answer turns out negative, we still gain new mathematical
 knowledge. That is research.
 
+## Current phase: Chapter 1 — Mathematical Verification
+
+No new architecture or Rust implementation until: definitions and
+A1–A6 consistency checked, Theorem 1 assumptions/proof audited, each
+axiom removed in search of counterexamples, second theorem candidate
+formed, and literature relation verified. Theorem 1 status:
+**PROVISIONALLY VERIFIED — REQUIRES INDEPENDENT REVIEW**, not
+"proven original contribution". Mathematical validity, literature
+novelty, and practical significance are separate claims.
+
+Experiment reports separate: (1) empirical performance
+(loss/perplexity), (2) resource efficiency (parameters, training
+compute, inference cost), (3) structural evidence (which higher-order
+dependencies help or hurt). Good Wikipedia results do not prove a
+theorem; a true theorem does not guarantee practical advantage.
+
 ## Proving ground
 
 Bangla conjuncts (যুক্তাক্ষর), byte-level encoding, morphological
