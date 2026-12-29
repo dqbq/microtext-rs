@@ -67,3 +67,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean01ActiveOffsetMonotonicity.lean
           ~/.elan/bin/lean lean/Theorem02AffinePackagedInstance.lean
           ~/.elan/bin/lean lean/Theorem05ActiveOffsetScaling.lean
+          ~/.elan/bin/lean lean/Lean08AgreementForcingBoundary.lean
