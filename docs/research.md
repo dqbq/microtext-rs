@@ -119,3 +119,26 @@ Next candidates, in order, each behind the same experiment protocol:
 | --- | --- | --- | --- |
 | 2026-12-29 | 10k baseline, 20,000 steps | 10,016 params, starter corpus | val_loss 1.99 → 1.73; English word shapes, Bangla bytes broken (40-byte context ≈ 13 Bangla chars) |
 | 2026-12-29 | 100k vs 100k-exp (Experiment 1) | 100,672 params each, 2,500 steps, batch 4, peak lr 0.003, starter corpus (13.8 KB train) | Best val_loss: baseline 1.688 @1,250 steps, experimental 1.686 @1,000 steps — a tie within noise. Both then overfit: final val_loss 2.21 / 2.24 while train loss fell to 0.76. Experimental took 8m36s vs baseline 5m34s (looped depth costs compute). Samples show Bangla word shapes and sentence punctuation, still gibberish. **Conclusion: inconclusive on architecture; data is the bottleneck** (13.8 KB vs ~2 MB needed at this size). Next: best-val checkpointing, then real data at scale, then re-run the comparison with multiple seeds. |
+
+### Experiment 2 — Wikipedia bn+en, 100K baseline vs experimental (2026-12-29)
+
+Both runs GREEN, 6,000 steps, batch 4, lr 0.003, best checkpoint at
+final step for both (still improving, undertrained). Corpus fetch was
+not identical between runs (bn identical 3,205,767 bytes; en fetch
+differed), so this is not a perfectly controlled comparison:
+
+- Baseline (run 52480669370, 11m24s): corpus 4,966,968 bytes, kept
+  8,472 lines (duplicates 136, too short 6,832, quality 1,713), train
+  4,366,534 / val 494,698 bytes. Train loss 5.5871 -> 1.9819,
+  best val_loss **1.4239** at step 6000.
+- Experimental looped/local-global (run 52480675437, 20m28s): corpus
+  5,811,287 bytes, kept 10,760 lines (duplicates 172, too short 8,738,
+  quality 2,086), train 5,130,060 / val 565,034 bytes. Train loss
+  5.7426 -> 1.9380, best val_loss **1.5659** at step 6000.
+
+Empirical: baseline better val_loss despite smaller corpus.
+Resource: same 100,672 params; experimental ~1.8x wall time.
+Structural: no evidence looped/local-global helps at this scale;
+samples both Bangla/English word-shape gibberish. Conclusion: C-003
+still unestablished; next controlled run must pin identical corpus
+and train longer. Wikipedia results do not prove any theorem.

@@ -1,6 +1,6 @@
 # HOS — Higher-Order Sequence Algebra
 
-## Formalization v0.7 — four amendments (specification, no code)
+## Formalization v0.8 — A2-A6 consistency (specification, no code)
 
 **FORMALIZATION UNDER REVIEW** — not frozen, not verified.
 
@@ -93,13 +93,25 @@ assumed), on a domain containing a grid
   are included, and the admissible parameterization of interaction maps
   and aggregation weights is such that the identity map and a specified
   conventional linear aggregation class are representable. Specified
-  class: window linear aggregations `y_i = Σ_{j∈W_i} A_ij x_j` with
-  arbitrary real `A_ij`. Representability holds under explicit
+  class, **compatible with A2 sharing (Path A)**: relative-offset-tied
+  window linear aggregations `y_i = Σ_{j∈W_i} A_{i-j} x_j`, i.e.
+  coefficients depend only on offset `δ = i-j`, not on absolute
+  position. Arbitrary position-dependent `A_ij` is **not** claimed:
+  under A2, `Φ_(j,i) = Φ_δ` is shared across positions with the same
+  offset, so representable coefficients must factor as
+  `A_{i,i-δ} = α_{i,δ} B_δ` with shared `B_δ` and nonnegative weights
+  summing to 1 — arbitrary matrices admit no such factorization in
+  general (counterexample: same offset, coefficients 1 and 2 at two
+  positions with incompatible remaining weights). Weight-map
+  compatibility condition: the admissible `α_{i,S}` rule and shared
+  `Φ` must jointly realize the tied class; position-dependent `α`
+  may modulate but not break the factorization. Representability
+  holds under explicit
   conditions: fixed weights with `α_S ≥ α_min > 0` on the relevant
   order-1/order-2 structures, and admissible `Φ_S` including linear
-  maps of norm up to `max‖A_ij‖/α_min`, giving
-  `‖Φ_(j,i)‖ ≤ (sup‖A_ij‖/α_min)·B` on `‖x‖ ≤ B` (signed scale lives inside
-  `Φ_S`, e.g. `Φ_(j,i)(x_j,x_i) = A_ij x_j / α_(j,i)`; identity via
+  maps of norm up to `max_δ‖A_δ‖/α_min`, giving
+  `‖Φ_δ‖ ≤ (sup_δ‖A_δ‖/α_min)·B` on `‖x‖ ≤ B` (signed scale lives inside
+  `Φ_S`, e.g. `Φ_δ(x_j,x_i) = A_δ x_j / α_δ` for offset-tied weights `α_δ`; identity via
   `Φ_{i} = x_i/α_{i}`, other terms zero). If some `α_S = 0`, weights
   are input-dependent, or `Φ` is norm-bounded by `M`, representability
   is restricted accordingly (e.g. `|A_ij| ≲ α_(j,i) M / B` on
@@ -107,7 +119,7 @@ assumed), on a domain containing a grid
   **Algebraic vs uniformly bounded representability are distinct.**
   Algebraic: for each finite operator, admissible maps exist as above.
   Uniformly bounded (A3-compatible): additionally requires
-  `sup_{n,i,j} ‖A_ij‖ < ∞` (operator norm; `A_ij` may be a matrix) (else no uniform `M` exists) and uniformly
+  `sup_δ ‖A_δ‖ < ∞` (operator norm; `A_δ` may be a matrix) (else no uniform `M` exists) and uniformly
   bounded structure-family size, since `α_S ≥ α_min > 0` with
   `Σα_S = 1` forces `|H_i| ≤ 1/α_min`. A6 claims the former in
   general and the latter only under those uniform bounds.
@@ -155,7 +167,10 @@ affine subspaces `A^{-1}(y)` of dimension `(m-1)d`.
 Corollaries and variants:
 
 - Magnitude/opposition information inside the kernel is unrecoverable
-  from `y_i` alone, however bounded the output is.
+  from `y_i` alone, however bounded the output is. This is
+  interaction-configuration information loss; whether it is
+  task-relevant loss depends on the task — kernel differences may be
+  irrelevant for a given label.
 - Softmax weights add a second loss: `softmax(z + c·1) = softmax(z)`,
   so absolute logit offset is unrecoverable from the weights. Calling
   that offset "evidence strength" requires logit calibration and is
@@ -248,7 +263,9 @@ Input-dependent weights: split
 First sum bounded by `kL‖X-X'‖_seq` as above; second by
 `M‖α_i(X)-α_i(X')‖_1 ≤ M·L_α‖X-X'‖_seq` using A3. ∎
 
-**Audit notes.** Finite `H_i` alone is not enough: uniform constants,
+**Audit notes.** Telescoping intermediates must stay in A4's domain;
+the sup-norm ball `‖X‖_seq ≤ B` guarantees this (no convexity of a
+general domain is assumed). Finite `H_i` alone is not enough: uniform constants,
 weight index alignment between the two inputs, and a common admissible
 input domain are all required. Without uniformity (iv), no `n`-independent constant
 follows. Without same index set (ii) — e.g. structure family depending
@@ -303,7 +320,11 @@ order-dependent cost `C_Φ(r,d)`; forward cost is
 C_HOS = n · Σ_{r=1}^{min(k,w)} C(w-1, r-1) · C_Φ(r,d)
 ```
 
-plus, accounted separately: weight generation/normalization cost,
+This `n·(...)` form is an interior-position upper-bound estimate, not
+exact total cost. Exact total (uniform per-order cost) is
+`C_HOS,total = Σ_{i=1}^n Σ_{r=1}^{min(k,i)} C(min(w-1,i-1), r-1)·C_Φ(r,d)`;
+structure-specific map costs require the finer sum over structures.
+Plus, accounted separately: weight generation/normalization cost,
 aggregation cost, backward-pass cost, and memory traffic /
 intermediate storage. A single "forward+backward factor" is shorthand,
 not a rigorous complexity statement. Fair comparison with local
@@ -438,7 +459,7 @@ counterexample instance before it is used in any proof.
 | A3 boundedness | Product interactions grow like `B^r`; other unbounded interactions may behave differently. |
 | A4 Lipschitz | Discontinuous interactions *can* cause training instability; discontinuity alone does not make all training unstable. |
 | A5a normalization | Output scale *can* grow with the number of structures, depending on aggregation rule and term count. |
-| A6 identity inclusion | If defined as pure order-≥3, copy/simple aggregation is not representable (vanishes when any factor is zero). |
+| A6 representational availability | Identity and the specified offset-tied linear aggregation class are not guaranteed representable. Note: structure order is not interaction order — an order-2 map `Φ_(j,i)(x_j,x_i)=x_j` copies while ignoring an argument; zero-factor vanishing holds for product interactions, not arbitrary `Φ_S`. |
 
 ## 11. Proof obligations before implementation
 
