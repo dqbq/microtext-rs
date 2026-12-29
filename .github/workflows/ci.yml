@@ -60,3 +60,11 @@ jobs:
           ./target/release/microtext prepare --out-dir /tmp/prepared
           ./target/release/microtext train --size 10k --batch 1 --lr 0.01 --data /tmp/prepared/train.txt --val /tmp/prepared/val.txt --steps 50 --log-every 25 --out /tmp/model.bin
           ./target/release/microtext generate --model /tmp/model.bin --prompt "ছোট মডেল" --tokens 32 --temperature 0
+
+  optimizer-experiment:
+    name: Optimizer experiment (C11)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh experiments/optimizer/run.sh
