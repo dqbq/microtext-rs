@@ -142,3 +142,12 @@ Structural: no evidence looped/local-global helps at this scale;
 samples both Bangla/English word-shape gibberish. Conclusion: C-003
 still unestablished; next controlled run must pin identical corpus
 and train longer. Wikipedia results do not prove any theorem.
+
+## Experiment 3 (2026-12-29, framework controlled)
+Identical corpus proven by manifest hashes
+(train ddfd0f7dcce30ee1, val b0025a30761adc0a), wiki bn+en incl.
+Nazrul topics, 10,000 steps batch 4 lr 0.003, both 100,672 params.
+Baseline best val_loss 1.4288; experimental (looped local/global)
+1.4355. Both best at final step (undertrained). Verdict: baseline
+marginally better, exp ~1.5x slower; no evidence looped/local-global
+helps at 100K. C-003 still unestablished.
