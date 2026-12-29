@@ -1,0 +1,22 @@
+the small model learns to write small text.
+the small model reads one byte and guesses the next byte.
+a tiny model cannot know the world, but it can learn the shape of words.
+the cat sits on the mat. the dog runs in the field.
+the sun rises in the east and sets in the west.
+rain falls on the roof, and the river carries the rain to the sea.
+the farmer plants rice in the wet field and waits for the green.
+a good tool is simple, fast, and honest about what it cannot do.
+the small model learns to write small text.
+first the model is tiny, then the model grows, then the model speaks.
+every big model was once a small model that refused to stop learning.
+the quick brown fox jumps over the lazy dog.
+pack my box with five dozen liquor jugs.
+how vexingly quick daft zebras jump.
+the small model reads one byte and guesses the next byte.
+আমি বাংলায় লিখতে ভালোবাসি।
+ছোট মডেল ধীরে ধীরে শেখে, তারপর বড় হয়।
+the river is wide, the boat is small, the sky is full of clouds.
+she sells sea shells by the sea shore.
+the small model learns to write small text.
+train the model, test the model, read what the model writes.
+loss goes down, words come out, and the tiny machine keeps learning.

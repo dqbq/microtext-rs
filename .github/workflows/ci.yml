@@ -1,0 +1,58 @@
+name: CI
+
+# Optimized for speed, nothing reruns without need:
+# - docs-only pushes skip CI entirely (paths-ignore)
+# - a newer push cancels the older run (concurrency)
+# - ONE job, so checkout/toolchain/cache happen once, not per check
+# - clippy and tests share the release profile and the rust-cache
+# - zero dependencies, so there is nothing to download or rebuild
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "LICENSE"
+      - ".gitignore"
+  pull_request:
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "LICENSE"
+      - ".gitignore"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Clippy (release, shares artifacts with tests)
+        run: cargo clippy --locked --release --all-targets -- -D warnings
+      - name: Tests (gradient check, causality, training, save/load)
+        run: cargo test --locked --release
+      - name: Smoke (info + short train + generate, reuses build)
+        run: |
+          cargo build --locked --release
+          ./target/release/microtext info
+          ./target/release/microtext train --steps 50 --log-every 25 --out /tmp/model.bin
+          ./target/release/microtext generate --model /tmp/model.bin --prompt "the small model" --tokens 32 --temperature 0

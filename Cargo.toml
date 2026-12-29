@@ -1,0 +1,17 @@
+[package]
+name = "microtext"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "A text-to-text transformer built from scratch in Rust. Zero dependencies. First milestone: 10K parameters."
+license = "MIT"
+repository = "https://github.com/dqbq/microtext-rs"
+
+# Zero dependencies on purpose: the autodiff tape, optimizer, RNG and
+# tokenizer are all written by hand in this repo.
+
+[profile.release]
+opt-level = 3
+debug = false
+# No LTO / codegen-units=1: they slow CI compiles for negligible gain
+# at this model size. Revisit when the model grows.

@@ -1,0 +1,84 @@
+# MicroText-RS
+
+A text-to-text model built **from scratch in Rust**. Zero dependencies:
+the autodiff tape, Adam optimizer, RNG, and tokenizer are all hand-written
+in this repo. No ML framework, no crates, nothing hidden.
+
+**First milestone: a 10K-parameter model** that trains and generates text.
+
+## The 10K model (exactly 10,016 parameters)
+
+Byte-level decoder-only transformer. The vocabulary is the 256 possible
+bytes, so any UTF-8 text works — English, Bangla, code — with no tokenizer
+training. The embedding is factorized (`256 x 8`, then `8 x 32`, tied with
+the output head) so the parameter budget goes to the transformer instead of
+being eaten by a `256 x 32` table.
+
+| Piece | Shape | Parameters |
+| --- | --- | ---: |
+| Token embedding A | 256 x 8 | 2,048 |
+| Embedding projection B | 8 x 32 | 256 |
+| Position embedding | 40 x 32 | 1,280 |
+| Attention (Q, K, V, O + biases) | 4 x (32 x 32 + 32) | 4,224 |
+| MLP (fc + proj + biases) | 2 x (32 x 32 + 32) | 2,112 |
+| RMSNorm gains (x3) | 3 x 32 | 96 |
+| **Total** | | **10,016** |
+
+Config: `d_model=32`, 1 layer, single-head causal attention, context 40
+bytes, MLP hidden 32, tanh activation, pre-norm RMSNorm, Adam with
+global-norm gradient clipping.
+
+Honest limit: 10K parameters learn the *shape* of text — letter patterns,
+common words, repeated phrases. It is a proof of the full pipeline
+(forward, backward, optimizer, sampling, save/load), not intelligence.
+Scaling is a config change, not a rewrite.
+
+## Use
+
+```sh
+cargo run --release -- info
+cargo run --release -- train --steps 2000 --out model.bin
+cargo run --release -- generate --model model.bin --prompt "the small model" --tokens 128
+cargo run --release -- train --data your-text.txt --steps 5000 --lr 0.01
+```
+
+`generate` without `--model` uses a fresh untrained model (gibberish, as
+expected). Temperature `0` is greedy; higher is wilder. Same seed, same
+output, on every machine.
+
+## How it is built
+
+- `src/tape.rs` — reverse-mode autodiff over dense `f32` matrices:
+  embedding gather, matmul, RMSNorm, causal softmax, cross-entropy.
+  Every backward pass is hand-derived.
+- `src/model.rs` — config, parameter layout, forward pass, Adam,
+  training loop, sampling, binary save/load with shape validation.
+- `src/rng.rs` — SplitMix64 + Box-Muller gaussians. Deterministic.
+- `src/main.rs` — the CLI. Argument parsing by hand, like everything else.
+
+Tests prove the parts that matter: analytic gradients match numeric
+gradients, attention is causal (future bytes cannot leak into earlier
+positions), training actually reduces loss, save/load round-trips, and the
+parameter count is exactly 10,016.
+
+## CI: fast, nothing reruns without need
+
+One job, one checkout, one toolchain, one cache:
+
+- Docs-only pushes skip CI (`paths-ignore`)
+- A newer push cancels the older run (`concurrency`)
+- Clippy and tests share the release profile and the `rust-cache`
+- Zero dependencies, so nothing downloads or rebuilds
+- Smoke step reuses the test build: `info` + short train + generate
+
+## Roadmap
+
+1. **10K** (this): full pipeline proven end to end
+2. 100K: multi-head attention, batched windows, perplexity eval
+3. 1M: BPE tokenizer option, checkpoint resume, LR schedule
+4. 10M+: mmap dataset, parallel matmul, f16 weights
+5. Keep going: same code paths, bigger config, measured at every step
+
+## License
+
+MIT
