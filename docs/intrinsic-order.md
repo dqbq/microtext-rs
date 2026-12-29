@@ -223,3 +223,37 @@ order `max|T| = ord_causal`. Lower bound is the general
 Contrast HOS-A: B2 trades universal representability for exact
 order equality on its representable class. Copy-neighbour and
 nonzero constants are not representable (slice nonzero).
+
+**Anchor dependence.** HOS-B2 representability depends on the anchor
+`a_i`: condition is slice vanishing at that anchor (e.g.
+`F_i = x_i - c` representable iff `a_i = c`). Causal order's value is
+basepoint-independent; B2 class membership need not be; equality of
+orders holds conditionally on representability at the specified
+anchor. Assumptions: finite structures, arbitrary maps, no sharing,
+no norm bound, free convex weights, anchor fixed throughout.
+
+## 11. HOS-B1 minimum structural order theorem
+
+HOS-B1: structures contain `i`, every map essentially depends on
+`x_i`. Assumptions: `|X_i| ≥ 2` (else no map can depend on `x_i` and
+no admissible representation exists at all), representation terms may
+repeat a structure with different maps, arbitrary maps, convex
+weights, no sharing/norm bound.
+
+**Theorem.** Under these assumptions every causal `F_i` is HOS-B1
+representable and `r_min^struct` equals the HOS-A formula:
+1 for zero/nonzero-constant, else `max_{T∈supp_int} |T ∪ {i}|`.
+Gap vs `ord_causal` is again in `{0,1}` with HOS-A's characterization.
+
+Proof. Lower bound: B1 terms are HOS-A terms. Construction: take
+HOS-A anchored embedding; replace each term `N·f_T` on structure
+`T∪{i}` by a cancelling pair `N·f_T + g(x_i)`, `N·f_T - g(x_i)`
+with equal weights and fixed nonconstant `g`; each map essentially
+depends on `x_i` (variation in `x_i` is `±g`), sum unchanged.
+Constants/zero: pair `c±g` on `{i}`. ∎
+
+Caveats: without repeated structures the construction can fail
+(`i=1`, only structure `{1}`, constant `F` impossible in B1).
+Cancellation is exactly why anchored-component arguments do not
+directly characterize B1; essential dependence is a per-term
+property, not preserved under summation.
