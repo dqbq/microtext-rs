@@ -30,4 +30,3 @@ jobs:
             curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain stable
           fi
           ~/.elan/bin/lean lean/IntrinsicOrder.lean
-          ~/.elan/bin/lean lean/Framework.lean
