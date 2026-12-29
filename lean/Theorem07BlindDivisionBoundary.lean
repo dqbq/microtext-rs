@@ -132,11 +132,9 @@ theorem th07_recovery_of_div_const
     Th07PositionBlind B := by
   intro i j x
   have hij := h i j x
-  have e1 : B i x = (B i x / c) * c := by
-    rw [Rat.div_mul_cancel hc]
-  have e2 : B j x = (B j x / c) * c := by
-    rw [Rat.div_mul_cancel hc]
-  rw [e1, e2, hij]
+  have e1 : (B i x / c) * c = B i x := by grind
+  have e2 : (B j x / c) * c = B j x := by grind
+  rw [← e1, ← e2, hij]
 
 /- (6b) The c != 0 side condition in (6a) is load-bearing: at
     c = 0 the quotient of the non-blind marker is the blind zero
