@@ -26,12 +26,14 @@ differing from `a`; standard Möbius inversion on the subset lattice.
 No continuity, measurability, or finiteness of `X_j` needed; `n`
 finite. Vector-valued: componentwise.
 
-**Definition.** `ord_int^a(F) = max{|S| : f_S not identically 0}`
-(0 if `F` constant... precisely `f_∅ = F(a)` may be nonzero; order 0
-means no nonempty component). Basepoint dependence: the *support* `{S : f_S ≠ 0}` does depend on `a`
-(e.g. `F(x,y)=xy`: support `{{1,2}}` at basepoint `(0,0)`, but
-`{{1},{2},{1,2}}` at `(1,1)`). Support changes; maximum order does
-not. The
+**Definition.** `ord_int^a(F) = max({|S| : S≠∅, f_S ≢ 0} ∪ {0})`.
+Zero function and nonzero constants have order 0; single-variable
+functions order 1. Basepoint dependence: interaction support
+`supp_int^a(F) = {S ≠ ∅ : f_S ≢ 0}` (constant component excluded;
+full component support would add `∅` when `F(a)≠0`) does depend on
+`a` (e.g. `F(x,y)=xy`: `{{1,2}}` at `(0,0)`, but
+`{{1},{2},{1,2}}` at `(1,1)`, full support there also containing
+`∅` since `f_∅=1`). Support changes; maximum order does not. The
 maximum order is basepoint-independent: if all `|S|>k` components
 vanish for one basepoint, `F` is a sum of `≤k`-variable terms, hence
 all mixed differences of order `>k` vanish for every basepoint.
@@ -50,8 +52,12 @@ Under product measure `μ`, ANOVA components `f_U^ANOVA` (Section 9,
 hos.md) give `ord_ANOVA^μ(F) = max{|U| : f_U ≠ 0 in L^2(μ)}`.
 Assume `F ∈ L^2(μ)`, `μ` product probability measure (ANOVA is not
 defined for arbitrary `F`; anchored decomposition needs no such
-assumption). If `ord_int ≤ k` pointwise then `ord_ANOVA^μ ≤ k`
-(lower-order sum). `F` as `L^2` element is an a.e. equivalence class,
+assumption). Theorem form (Option B): if `F` has an `L^2(μ)`-valid
+decomposition into summands each depending on at most `k`
+coordinates, then `ord_ANOVA^μ(F) ≤ k`. Sufficient condition
+(Option A): anchored components measurable and in `L^2(μ)` with
+`ord_int ≤ k` — pointwise anchored decomposition alone does not
+guarantee measurable/square-integrable fixed-coordinate sections. `F` as `L^2` element is an a.e. equivalence class,
 not a pointwise function. Converse fails pointwise: `F = 1{x1=x2}` on
 `[0,1]^2` with Lebesgue product measure has all ANOVA components 0
 a.e. (`ord_ANOVA=0`) but mixed differences are nonzero
@@ -90,8 +96,12 @@ distinguished. **HOS-A:** structures contain `i`, maps may ignore
 `x_i` — copy-neighbour `F_i = x_j` (`j≠i`) is representable at
 structural order 2 via `S=(j,i)`, `Φ_S(x_j,x_i)=x_j`, `α=1`:
 intrinsic order 1, representation order 2, a gap example, not
-impossibility. **HOS-B:** maps must genuinely depend on / be anchored
-at coordinate `i` — copy-neighbour may fail there. Constant term:
+impossibility. **HOS-B1:** each interaction map genuinely (essentially) depends on
+coordinate `i`. **HOS-B2:** each map anchored at `i`:
+`Φ_S(X_S)=0` whenever `x_i = a_i`. B1 ≠ B2: a nonconstant map
+depending on `x_i` can satisfy B1 without B2; constant maps satisfy
+neither as nontrivial structures. Copy-neighbour may fail under
+both. Constant term:
 `F_i = c` is HOS-representable by a constant map; `E[F]=0` is only
 the canonical ANOVA formulation's restriction (mean component
 excluded), not a general HOS admissibility condition. Convex
@@ -141,7 +151,7 @@ each depend on at most `r` coordinates: `F ∈ R_r` implies
 `ord_causal(F) ≤ r`, hence `ord_causal(F) ≤ r_min^R(F)` when an
 admissible representation exists, with separate
 `status_R(F) ∈ {representable, not representable}`. Classes to
-formalize separately: HOS-A, HOS-B, convex shared-map F1-F4,
+formalize separately: HOS-A, HOS-B1, HOS-B2, convex shared-map F1-F4,
 unrestricted anchored decomposition (baseline). For each: existence,
 minimum structural order, gap vs intrinsic order, equality
 conditions, boundary/normalization effects. Central question:
