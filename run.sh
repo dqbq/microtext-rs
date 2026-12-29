@@ -1,5 +1,19 @@
 #!/bin/sh
-# Fast test harness. Mechanism under test: none yet (audit dropped
-# ASIO/ARP/ACD as prior). Next invention lands here as single-file C.
 set -eu
-echo "harness OK: awaiting new-principle invention"
+time cc -O2 -std=c11 -Wall -Wextra -o teamchat teamchat.c -lsqlite3
+rm -f /tmp/teamchat-test.db
+export TEAMCHAT_DB=/tmp/teamchat-test.db
+./teamchat init
+./teamchat agent brainGAS coordinator
+./teamchat agent prover mathematics
+./teamchat agent auditor literature-audit
+./teamchat room agi-lab "revolutionary invention: theorem-first"
+./teamchat assign agi-lab prover "deepen F4 nonlinear extension"
+./teamchat assign agi-lab auditor "audit every new formula, prior means drop"
+./teamchat post agi-lab prover "F4 boundary debt is |A1|/3, proof sketch ready"
+./teamchat post agi-lab auditor "checked: debt bound open, principle prior, keep theorem only"
+./teamchat read agi-lab
+./teamchat tasks agi-lab
+./teamchat evolve agi-lab
+./teamchat rooms
+echo OK
