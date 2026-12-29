@@ -1,6 +1,6 @@
 # HOS — Higher-Order Sequence Algebra
 
-## Formalization v0.4 — Mathematical Correction and Boundary Audit (specification, no code)
+## Formalization v0.5 — Canonical Representation Criterion (specification, no code)
 
 **FORMALIZATION UNDER REVIEW** — not frozen, not verified.
 
@@ -103,6 +103,13 @@ assumed), on a domain containing a grid
   are input-dependent, or `Φ` is norm-bounded by `M`, representability
   is restricted accordingly (e.g. `|A_ij| ≲ α_(j,i) M / B` on
   `‖x‖ ≤ B`) and must be re-derived, not assumed.
+  **Algebraic vs uniformly bounded representability are distinct.**
+  Algebraic: for each finite operator, admissible maps exist as above.
+  Uniformly bounded (A3-compatible): additionally requires
+  `sup_{n,i,j} |A_ij| < ∞` (else no uniform `M` exists) and uniformly
+  bounded structure-family size, since `α_S ≥ α_min > 0` with
+  `Σα_S = 1` forces `|H_i| ≤ 1/α_min`. A6 claims the former in
+  general and the latter only under those uniform bounds.
 
 ## 4. Separation proposition (Theorem 1 as corollary)
 
@@ -223,7 +230,9 @@ Input-dependent weights: split
 First sum bounded by `kL‖X-X'‖_seq` as above; second by
 `M‖α_i(X)-α_i(X')‖_1 ≤ M·L_α‖X-X'‖_seq` using A3. ∎
 
-**Audit notes.** Without uniformity (iv), no `n`-independent constant
+**Audit notes.** Finite `H_i` alone is not enough: uniform constants,
+weight index alignment between the two inputs, and a common admissible
+input domain are all required. Without uniformity (iv), no `n`-independent constant
 follows. Without same index set (ii) — e.g. structure family depending
 on input — the proof breaks at the first line. The `M·L_α` term
 requires the stated uniform `L_1` weight bound; softmax weights do not
@@ -324,23 +333,48 @@ or enlarging the family beyond `i`-structures. Input-dependent weights
 break the setup entirely: `α_S(X)Φ_S(X_S)` is not a function of `X_S`
 alone.
 
-**Existence characterization (sufficient and necessary, sketch).**
-Let `F(X_W)` be the output as a function of window variables, with
-full ANOVA decomposition over all subsets of `W` under product `μ`
-(components via Möbius inversion of conditional expectations). A
-canonical HOS decomposition using only structures containing `i`
-exists **iff** every ANOVA component indexed by a subset not
-containing `i` vanishes a.e. (the copy-neighbour counterexample is
-exactly a nonzero `{j}` component). Enlarging the family to all
-subsets of `W` restores existence but abandons the `i`-structure
-definition. Two research questions stay separate: (1) which sequence
-operators admit a canonical decomposition — characterized above at
-the function level, open at the architecture level; (2) uniqueness
-for those that do — proven above conditional on existence. Without
-existence, canonical representation is not a universal property of
-the HOS framework. Choice of `μ`, boundary structures, and admissible
-function space remain open; uniqueness is not claimed from full
-support alone.
+**Theorem (Canonical HOS Representation Criterion).** Fix a window
+`W`, position `i ∈ W`, a product measure `μ` on `X_W`, and a fixed
+finite admissible structure family `H_i`. Let `F ∈ L^2(μ)` be a
+square-integrable causal output function of `X_W`, with full ANOVA
+decomposition `F = Σ_{U⊆W} f_U(X_U)` (including the constant term
+`f_∅`), each `f_U` satisfying hierarchical orthogonality
+`E_μ[f_U | X_T] = 0` for all `T ⊊ U`. Then:
+
+```
+F admits a canonical HOS decomposition over H_i
+    ⟺  f_U = 0 a.e. for every U ∉ H_i,
+```
+
+and when it exists the decomposition is unique `μ`-almost everywhere,
+with `Φ_S = f_S` for `S ∈ H_i`.
+
+**Proof.** ANOVA components are pairwise orthogonal in `L^2(μ)` by the
+independence argument above (for `U ≠ V`, some coordinate lies in one
+and not the other), so the full ANOVA decomposition is unique a.e.
+(⇒) If `F = Σ_{S∈H_i} Φ_S` with hierarchical orthogonality, extending
+by `Φ_U = 0` for `U ∉ H_i` yields an ANOVA decomposition of `F`; by
+uniqueness `f_U = Φ_U` on `H_i` and `f_U = 0` off it. (⇐) If
+`f_U = 0` for all `U ∉ H_i`, then `F = Σ_{S∈H_i} f_S` a.e. and the
+`f_S` satisfy hierarchical orthogonality, giving a canonical HOS
+decomposition; uniqueness follows from the conditional uniqueness
+proposition. ∎
+
+**Boundary reading.** The condition `U ∉ H_i` covers three distinct
+exclusions: subsets not containing `i`; subsets containing `i` but
+exceeding the order limit `k` (e.g. `W={1,2,3,4}`, `i=4`, `k=2`:
+`{1,2,4}` contains `i` yet is inadmissible); and subsets containing
+`i` within order but absent from the family for other reasons
+(window shape, offset pattern). Vanishing of non-`i` components alone
+is **not** sufficient. The constant term requires `∅ ∈ H_i` or
+`E_μ[F] = 0`. Equality is `L^2`/a.e.; pointwise-everywhere versions
+need extra regularity (e.g. continuity plus full support). This
+theorem is the Chapter 1 boundary: it says exactly which sequence
+operators admit canonical HOS representation and which do not.
+Existence at the architecture level — which trained operators land
+inside the boundary — remains open, as do choice of `μ`, boundary
+structures, and admissible function space. Uniqueness is not claimed
+from full support alone.
 
 ## 10. Failure modes when an axiom is absent
 
