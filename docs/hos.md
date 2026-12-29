@@ -1,6 +1,6 @@
 # HOS — Higher-Order Sequence Algebra
 
-## Formalization v1.1 — weight model classes F1/F2/F3 (specification, no code)
+## Formalization v1.2 — specification corrections (specification, no code)
 
 **FORMALIZATION UNDER REVIEW** — not frozen, not verified.
 
@@ -117,10 +117,12 @@ assumed), on a domain containing a grid
   order-1/order-2 structures, and admissible `Φ_S` including linear
   maps of norm up to `max_δ‖A_δ‖/α_min`, giving
   `‖Φ_δ‖ ≤ (sup_δ‖A_δ‖/α_min)·B` on `‖x‖ ≤ B` (signed scale lives inside
-  `Φ_S`, e.g. `Φ_δ(x_j,x_i) = A_δ x_j / α_δ` for offset-tied weights `α_δ`; identity via shared `B_0 = I/α_0` with position-independent `α_0` (padding: `α_0=1/w`, `B_0=wI`), other terms zero). If some `α_S = 0`, weights
-  are input-dependent, or `Φ` is norm-bounded by `M`, representability
-  is restricted accordingly (e.g. `|A_ij| ≲ α_(j,i) M / B` on
-  `‖x‖ ≤ B`) and must be re-derived, not assumed.
+  `Φ_S`, e.g. `Φ_δ(x_j,x_i) = A_δ x_j / α_δ` for offset-tied weights `α_δ`; identity via F3 padding construction: `α_0=1/w`, shared `B_0=wI`, other terms zero (not an F1 construction)). Separate restrictions, not one condition: if a required structure
+has zero weight, its map cannot contribute at that position (fixed
+or input-dependent weights alike); input-dependent weights are a
+different weight model (F2-style analysis); if maps are uniformly
+norm-bounded, coefficient representability must satisfy
+`‖A_δ‖ ≤ α_{i,δ}·M/B` (from `‖B_δ‖ ≤ M/B`).
   **Algebraic vs uniformly bounded representability are distinct.**
   Algebraic: for each finite operator, admissible maps exist as above.
   Uniformly bounded (A3-compatible): additionally requires
@@ -137,17 +139,23 @@ not a substitute for the theorem.
 
 **Setup.** Tied linear operator `y_i = Σ_{δ∈D_i} A_δ x_{i-δ}`,
 `D_i = {0,...,min(w-1,i-1)}`, shared maps `Φ_δ = B_δ x_{i-δ}`,
-weights `α_{i,δ} > 0`. Support `P = {δ : A_δ ≠ 0}`, zero offsets
+weights `α_{i,δ} ≥ 0` in general (hence `>0` on support offsets), scalar weights, shared `B_δ` at every applicable position. Support `P = {δ : A_δ ≠ 0}`, zero offsets
 `Z = {δ : A_δ = 0}`.
 
 **Weight model classes** (each result below names its class):
-**F1** fixed per-offset weights (same slot weight every position);
-**F2** position-dependent weights (rigidity on nonzero offsets,
-flexibility on zero offsets); **F3** fixed padded slots (`w` slots
-every position, missing slots null). The boundary theorem is an F2
-theorem; padding is an F3 construction; F1 full-slot weights obey
-`Σ_{δ<w} α_δ = 1`, `A_δ = α_δ B_δ`, consistent with padding but not
-equivalent to F2. "Fixed weights" elsewhere means F1/F3 unless stated.
+**F1** fixed weights on **available slots only**:
+`α_{i,δ}=α_δ` for `δ∈D_i`, `Σ_{δ∈D_i} α_δ = 1` each position.
+Boundary degeneracy: `i=1` forces `α_0=1`, then `i=2` forces
+`α_1=0`, inductively all later slot weights zero — F1 cannot
+represent general tied operators with nonzero later offsets.
+**F2** position-dependent weights, sum 1 on each `D_i`, rigidity on
+nonzero offsets, flexibility on zero offsets. **F3** fixed weights
+on **padded slots**: full slot set `D={0,...,w-1}` every position,
+`Σ_{δ<w} α_δ = 1`, missing slots null. F1 ≠ F3 (missing slots exist
+only in F3). Fixed unnormalized base weights renormalized per
+position, `α_{i,δ}=q_δ/Σ_{η∈D_i}q_η`, is a distinct class (effective
+weights position-dependent), not F1. The boundary theorem is F2;
+padding is F3.
 
 **Lemma (weight rigidity).** For `δ ∈ P`, `A_δ = α_{i,δ} B_δ` with
 shared `B_δ ≠ 0` forces `α_{i,δ} = c_δ` constant across applicable
@@ -170,6 +178,10 @@ only in this case. `A_0 = 0` lets offset 0 supply mass: e.g. `w=2`,
 All-zero operator: any positive weights, all `B_δ=0`. Mixed zero
 offsets: feasibility is exactly the two displayed conditions.
 
+**Absorber definition.** An absorber is a zero-output normalization
+component: `Φ_abs,i ≡ 0`, weight `β_i`; it takes normalization mass
+and adds nothing to the target operator. A learned nonzero map is
+not an absorber — it changes the representability equation.
 **Theorem (with absorbers, F2).** Residual `r_i = 1 - s_i ≥ 0`
 required. Allocation: if `Z∩D_i = ∅`, absorber weight `β_i = r_i`
 forced; if zero offsets exist with nonnegative weights,
@@ -190,9 +202,9 @@ avoids this by normalizing slot weights to 1.)
 
 **Uniformity cost.** Padding establishes algebraic representability
 for every finite tied operator with fixed finite window width.
-Uniform A3-compatible representability additionally requires a
-uniform bound on window width, or a weight rule giving a uniform
-positive lower bound on required slot weights: with `α_δ=1/w`,
+Uniform A3-compatible representability requires the ratio condition
+`sup_δ ‖A_δ‖/α_δ < ∞` (sufficient: `sup‖A_δ‖<∞` and
+`inf α_δ > 0`). With `α_δ=1/w`,
 `‖B_δ‖ = w‖A_δ‖` and `M ≤ wB·sup_δ‖A_δ‖`, which is not
 length-independent if `w` grows with `n`. Representability does not
 imply uniform stability.
@@ -346,7 +358,9 @@ Input-dependent weights: split
 First sum bounded by `kL‖X-X'‖_seq` as above; second by
 `M‖α_i(X)-α_i(X')‖_1 ≤ M·L_α‖X-X'‖_seq` using A3. ∎
 
-**Audit notes.** Telescoping intermediates must stay in A4's domain;
+**Scope.** This is stability of the HOS aggregation form, not
+training dynamics, gradient-descent convergence, or learned-parameter
+stability. **Audit notes.** Telescoping intermediates must stay in A4's domain;
 the sup-norm ball `‖X‖_seq ≤ B` guarantees this (no convexity of a
 general domain is assumed). Finite `H_i` alone is not enough: uniform constants,
 weight index alignment between the two inputs, and a common admissible
