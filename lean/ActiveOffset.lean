@@ -1,4 +1,4 @@
-/-- Active offsets: the definition behind the F4 boundary cases.
+/- Active offsets: the definition behind the F4 boundary cases.
 
     Small-case verification of the scalar rigidity theorem showed
     both hypotheses are load-bearing: a slot with `q_d = 0` is
@@ -20,35 +20,35 @@
 
     Core Lean only (no Mathlib); rationals stand in for reals. -/
 
-/-- A target is essentially dependent when it is not identically
+/- A target is essentially dependent when it is not identically
     zero: some input makes it nonzero, so a shared map serving it
     is genuinely constrained. -/
 def EssentiallyDependent (A : Rat → Rat) : Prop :=
   ∃ x, A x ≠ 0
 
-/-- An offset slot is active when its weight is positive and its
+/- An offset slot is active when its weight is positive and its
     target is essentially dependent. Both conjuncts are required;
     dropping either one admits the boundary constructions. -/
 def ActiveOffset (q : Rat) (A : Rat → Rat) : Prop :=
   0 < q ∧ EssentiallyDependent A
 
-/-- Active implies positive weight (first conjunct, named). -/
+/- Active implies positive weight (first conjunct, named). -/
 theorem activeOffset_q_pos {q : Rat} {A : Rat → Rat}
     (h : ActiveOffset q A) : 0 < q :=
   h.1
 
-/-- Active implies essentially dependent (second conjunct, named). -/
+/- Active implies essentially dependent (second conjunct, named). -/
 theorem activeOffset_essentiallyDependent {q : Rat} {A : Rat → Rat}
     (h : ActiveOffset q A) : EssentiallyDependent A :=
   h.2
 
-/-- Active implies nonzero weight, the form denominator-clearing
+/- Active implies nonzero weight, the form denominator-clearing
     steps in the rigidity proof consume. -/
 theorem activeOffset_q_ne_zero {q : Rat} {A : Rat → Rat}
     (h : ActiveOffset q A) : q ≠ 0 :=
   Rat.ne_of_gt h.1
 
-/-- Boundary case 1 (definition level): a `q = 0` slot is not
+/- Boundary case 1 (definition level): a `q = 0` slot is not
     active, whatever its target. Counting it as active would make
     the `|P| ≤ 1` statement false, since `b = A` then serves both
     prefixes with no rigidity. -/
@@ -58,14 +58,14 @@ theorem not_activeOffset_of_q_eq_zero (A : Rat → Rat) :
   have hq : (0 : Rat) < 0 := h.1
   grind
 
-/-- Boundary case 2 (definition level): a target that is not
+/- Boundary case 2 (definition level): a target that is not
     essentially dependent is not active, whatever its weight. -/
 theorem not_activeOffset_of_not_essentiallyDependent
     (q : Rat) {A : Rat → Rat} (hA : ¬ EssentiallyDependent A) :
     ¬ ActiveOffset q A :=
   fun h => hA h.2
 
-/-- Boundary case 2, concrete form: the identically zero target
+/- Boundary case 2, concrete form: the identically zero target
     (scalar `A = 0`) is never active; the zero map serves it. -/
 theorem not_activeOffset_zero_target (q : Rat) :
     ¬ ActiveOffset q (fun _ => 0) := by
@@ -73,7 +73,7 @@ theorem not_activeOffset_zero_target (q : Rat) :
   obtain ⟨x, hx⟩ := h.2
   exact hx rfl
 
-/-- Non-dependence means identically zero, pointwise. This is the
+/- Non-dependence means identically zero, pointwise. This is the
     exact negation the general statement needs: no hidden witness. -/
 theorem not_essentiallyDependent_iff (A : Rat → Rat) :
     ¬ EssentiallyDependent A ↔ ∀ x, A x = 0 := by
@@ -86,7 +86,7 @@ theorem not_essentiallyDependent_iff (A : Rat → Rat) :
     obtain ⟨x, hx⟩ := hdep
     exact hx (h x)
 
-/-- Scalar bridge: for a constant target, essential dependence is
+/- Scalar bridge: for a constant target, essential dependence is
     exactly `A ≠ 0`, the `hA` hypothesis of the scalar rigidity
     theorem. The general definition therefore specialises to the
     proved scalar case with no gap. -/
@@ -99,7 +99,7 @@ theorem essentiallyDependent_const_iff (A : Rat) :
   · intro hA
     exact ⟨0, hA⟩
 
-/-- Scalar bridge, packaged: a constant target is active exactly
+/- Scalar bridge, packaged: a constant target is active exactly
     when `0 < q` and `A ≠ 0` — the two explicit hypotheses of
     `f4_rigidity_scalar`, neither droppable. -/
 theorem activeOffset_const_iff (q A : Rat) :
