@@ -96,7 +96,20 @@ theorem lean02_zero_q_no_information (b A : Rat) :
     active offsets q1 is a real degree of freedom. -/
 theorem lean02_two_offset_not_gauge :
     (1 : Rat) * ((2 * 1) / (2 * 1 + 1)) ≠
-      (1 : Rat) * ((1 : Rat) / (1 + 1)) := by decide
+      (1 : Rat) * ((1 : Rat) / (1 + 1)) := by
+  intro h
+  -- `decide` cannot reduce Rat division in core Lean, so
+  -- clear denominators instead: equality would give
+  -- 2 = 3 * (1 / (1 + 1)) together with (1 / (1 + 1)) * 2 = 1,
+  -- a linear contradiction in the atom 1 / (1 + 1).
+  have hd : (1 : Rat) / (1 + 1) * (1 + 1) = 1 :=
+    Rat.div_mul_cancel (by decide)
+  have h3 : ((1 : Rat) * ((2 * 1) / (2 * 1 + 1))) * (2 * 1 + 1)
+      = ((1 : Rat) * ((1 : Rat) / (1 + 1))) * (2 * 1 + 1) :=
+    congrArg (fun x => x * (2 * 1 + 1)) h
+  rw [Rat.mul_assoc,
+    Rat.div_mul_cancel (by decide : (2 * 1 + 1 : Rat) ≠ 0)] at h3
+  grind
 
 /-- Slot accounting corollary: R gauge-fixed one-offset
     regimes store R amplitudes, at most the charged 2R
