@@ -38,4 +38,5 @@ jobs:
           fi
           ~/.elan/bin/lean lean/IntrinsicOrder.lean
           ~/.elan/bin/lean lean/F4Rigidity.lean
+          ~/.elan/bin/lean lean/PositionEncoding.lean
           ~/.elan/bin/lean lean/F4Boundary.lean
