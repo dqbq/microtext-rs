@@ -110,6 +110,7 @@ theorem th05_blind_comp_witness :
     omega
   · intro h
     obtain ⟨i, hi⟩ := h 2
+    change i % 2 = 2 at hi
     have hlt : i % 2 < 2 := Nat.mod_lt i (by decide)
     omega
   · intro h
