@@ -48,8 +48,11 @@ only where a coordinate is 0). Detector claims must state grid.
 
 Under product measure `μ`, ANOVA components `f_U^ANOVA` (Section 9,
 hos.md) give `ord_ANOVA^μ(F) = max{|U| : f_U ≠ 0 in L^2(μ)}`.
-If `ord_int ≤ k` pointwise then `ord_ANOVA^μ ≤ k` for every `μ`
-(lower-order sum). Converse fails pointwise: `F = 1{x1=x2}` on
+Assume `F ∈ L^2(μ)`, `μ` product probability measure (ANOVA is not
+defined for arbitrary `F`; anchored decomposition needs no such
+assumption). If `ord_int ≤ k` pointwise then `ord_ANOVA^μ ≤ k`
+(lower-order sum). `F` as `L^2` element is an a.e. equivalence class,
+not a pointwise function. Converse fails pointwise: `F = 1{x1=x2}` on
 `[0,1]^2` with Lebesgue product measure has all ANOVA components 0
 a.e. (`ord_ANOVA=0`) but mixed differences are nonzero
 (`ord_int=2`). ANOVA order is measure- and representative-dependent;
@@ -64,8 +67,11 @@ decomposition exact and finite. For a fixed byte-window input,
 evaluating it requires `2^n` subset terms. Determining whether each
 interaction component is identically zero over the full byte domain
 may require examining up to `Σ_S 256^|S| = 257^n` input-subset
-combinations by exhaustive enumeration — an upper bound, not an
-optimal algorithm. Mathematical definition and efficient computation
+component-input pairs by exhaustive enumeration. Naively evaluating
+every finite difference by its defining sum costs up to
+`Σ_S 256^|S| 2^|S| = 513^n` arithmetic operations. Neither `257^n`
+nor `513^n` is an optimal complexity result; shared evaluations may
+do better. Mathematical definition and efficient computation
 are different things; efficient detection is a separate problem
 (Phase 4).
 
@@ -79,10 +85,18 @@ implies each term's variable dependence is bounded by its declared
 order. Equality holds for unrestricted anchored decomposition.
 Admissibility constraints can raise the minimum or make representation
 impossible (recorded as admissibility failure, a separate status —
-not minimum order = infinity): causal structures must contain output position `i`
-(copy-neighbour `x_j`, `j≠i`: intrinsic order 1, no canonical HOS
-representation), convex weights with sharing (A6 boundary theorem),
-constant term (`E[F]=0` requirement). The gap between intrinsic
+not minimum order = infinity). Two admissibility models must be
+distinguished. **HOS-A:** structures contain `i`, maps may ignore
+`x_i` — copy-neighbour `F_i = x_j` (`j≠i`) is representable at
+structural order 2 via `S=(j,i)`, `Φ_S(x_j,x_i)=x_j`, `α=1`:
+intrinsic order 1, representation order 2, a gap example, not
+impossibility. **HOS-B:** maps must genuinely depend on / be anchored
+at coordinate `i` — copy-neighbour may fail there. Constant term:
+`F_i = c` is HOS-representable by a constant map; `E[F]=0` is only
+the canonical ANOVA formulation's restriction (mean component
+excluded), not a general HOS admissibility condition. Convex
+sharing constraints (A6 boundary theorem, classes F1-F4) also move
+minimum order. The gap between intrinsic
 order and admissible representation order is a research object, not
 an oversight.
 
@@ -119,3 +133,18 @@ history length, and admissible perturbation structure — is an open
 question, not claimed. Next: relation between `ord_causal` and
 minimum admissible representation order under HOS admissibility
 (structures containing `i`, convex sharing, padding classes F1-F4).
+
+## 8. Minimum admissible representation order (setup)
+
+For representation class `R` with `R_r` = representations whose terms
+each depend on at most `r` coordinates: `F ∈ R_r` implies
+`ord_causal(F) ≤ r`, hence `ord_causal(F) ≤ r_min^R(F)` when an
+admissible representation exists, with separate
+`status_R(F) ∈ {representable, not representable}`. Classes to
+formalize separately: HOS-A, HOS-B, convex shared-map F1-F4,
+unrestricted anchored decomposition (baseline). For each: existence,
+minimum structural order, gap vs intrinsic order, equality
+conditions, boundary/normalization effects. Central question:
+**when does intrinsic interaction order equal minimum causal
+representation order, and what is the algebraic cause of the gap
+when not?** Research question, not yet a theorem.

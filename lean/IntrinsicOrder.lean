@@ -35,6 +35,7 @@ theorem mixedDiff_additive (f g : Int → Int) (a b x y : Int) :
 theorem mixedDiff_product (a b x y : Int) :
     mixedDiff (fun u v => u * v) a b x y = (x - a) * (y - b) := by
   unfold mixedDiff
+  dsimp only
   rw [Int.mul_sub, Int.sub_mul, Int.sub_mul]
   omega
 
@@ -45,9 +46,11 @@ theorem product_not_additive :
   have h1 := mixedDiff_additive f g 0 0 1 1
   have h2 : mixedDiff (fun u v => u * v) 0 0 1 1 = 1 := by
     rw [mixedDiff_product]
+    decide
   have h3 : mixedDiff (fun u v => u * v) 0 0 1 1
       = mixedDiff (fun u v => f u + g v) 0 0 1 1 := by
     unfold mixedDiff
+    dsimp only
     rw [hfg, hfg, hfg, hfg]
   omega
 
@@ -69,4 +72,4 @@ theorem support_depends_on_basepoint :
 theorem weight_rigidity (A α α' B : Int) (hB : B ≠ 0)
     (h : A = α * B) (h' : A = α' * B) : α = α' := by
   have : α * B = α' * B := by omega
-  exact Int.mul_right_cancel hB this
+  exact mul_right_cancel₀ hB this
