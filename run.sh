@@ -49,3 +49,6 @@ cc -O2 -std=c11 -Wall -Wextra -o perf_regime_sum_ceng08 perf_regime_sum_ceng08.c
 ./perf_regime_sum_ceng08
 cc -O2 -std=c11 -Wall -Wextra -o overlap_factor_check_data03 overlap_factor_check_data03.c
 ./overlap_factor_check_data03
+cc -O2 -std=c11 -Wall -Wextra -o perf_data_dependent_ceng09 perf_data_dependent_ceng09.c
+./perf_data_dependent_ceng09 123456789 1024 200
+./perf_data_dependent_ceng09 987654321 1024 200
