@@ -186,6 +186,24 @@ fn eval(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+fn quantize(args: &[String]) -> Result<(), String> {
+    let model_path = flag(args, "--model").ok_or("quantize needs --model")?;
+    let out = flag(args, "--out").ok_or("quantize needs --out")?;
+    let bits: u32 = parse(args, "--bits", 4)?;
+    let model = Model::load(std::path::Path::new(&model_path))
+        .map_err(|e| format!("cannot load {model_path}: {e}"))?;
+    model
+        .save_quantized(std::path::Path::new(&out), bits)
+        .map_err(|e| e.to_string())?;
+    let before = std::fs::metadata(&model_path).map(|m| m.len()).unwrap_or(0);
+    let after = std::fs::metadata(&out).map(|m| m.len()).unwrap_or(0);
+    println!(
+        "quantized {bits}-bit: {before} -> {after} bytes ({:.1}x smaller)",
+        before as f64 / after.max(1) as f64
+    );
+    Ok(())
+}
+
 fn train(args: &[String]) -> Result<(), String> {
     let data_path = flag(args, "--data").unwrap_or_else(|| "data/sample-bn-en.txt".into());
     let steps: usize = parse(args, "--steps", 2000)?;
@@ -298,6 +316,7 @@ fn run() -> Result<(), String> {
         Some("average") => average(&args[1..]),
         Some("curriculum") => curriculum(&args[1..]),
         Some("eval") => eval(&args[1..]),
+        Some("quantize") => quantize(&args[1..]),
         Some("train") => train(&args[1..]),
         Some("generate") => generate(&args[1..]),
         Some("-h" | "--help" | "help") | None => {

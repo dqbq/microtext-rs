@@ -607,6 +607,51 @@ impl Model {
         std::fs::write(path, buf)
     }
 
+    /// Save quantized: per-tensor symmetric int8 (bits=8) or int4
+    /// packed two-per-byte (bits=4). Small file, same intelligence
+    /// as far as dequantized weights preserve it; measure with eval.
+    pub fn save_quantized(&self, path: &Path, bits: u32) -> io::Result<()> {
+        let mut buf: Vec<u8> = Vec::new();
+        buf.extend_from_slice(b"MTQ1");
+        buf.extend_from_slice(&bits.to_le_bytes());
+        let c = &self.config;
+        for value in [
+            c.vocab,
+            c.embed_rank,
+            c.d_model,
+            c.n_layer,
+            c.n_head,
+            c.context,
+            c.mlp_hidden,
+            c.n_loop,
+            c.local_window,
+        ] {
+            buf.extend_from_slice(&(value as u32).to_le_bytes());
+        }
+        buf.extend_from_slice(&(self.params.len() as u32).to_le_bytes());
+        let qmax = if bits == 4 { 7.0f32 } else { 127.0 };
+        for param in &self.params {
+            buf.extend_from_slice(&(param.rows as u32).to_le_bytes());
+            buf.extend_from_slice(&(param.cols as u32).to_le_bytes());
+            let max = param.data.iter().fold(0.0f32, |a, &v| a.max(v.abs()));
+            let scale = if max > 0.0 { max / qmax } else { 1.0 };
+            buf.extend_from_slice(&scale.to_le_bytes());
+            if bits == 4 {
+                for pair in param.data.chunks(2) {
+                    let q = |v: f32| ((v / scale).round().clamp(-7.0, 7.0) as i32 + 8) as u8;
+                    let lo = q(pair[0]);
+                    let hi = if pair.len() > 1 { q(pair[1]) } else { 8 };
+                    buf.push(lo | (hi << 4));
+                }
+            } else {
+                for &v in &param.data {
+                    buf.push((v / scale).round().clamp(-127.0, 127.0) as i8 as u8);
+                }
+            }
+        }
+        std::fs::write(path, buf)
+    }
+
     /// Average weights of same-shape models (federated shard merge).
     pub fn average(models: &[Model]) -> Option<Model> {
         let first = models.first()?;
@@ -630,7 +675,11 @@ impl Model {
             bytes: &bytes,
             pos: 0,
         };
-        if cursor.take(4)? != b"MTXT" {
+        let magic = cursor.take(4)?.to_vec();
+        if magic == b"MTQ1" {
+            return Self::load_quantized(&bytes);
+        }
+        if magic != b"MTXT" {
             return Err(invalid("bad magic, not a microtext model"));
         }
         let version = cursor.u32()?;
@@ -695,6 +744,57 @@ impl Model {
         }
         if cursor.pos != bytes.len() {
             return Err(invalid("trailing bytes in model file"));
+        }
+        Ok(model)
+    }
+}
+
+impl Model {
+    fn load_quantized(bytes: &[u8]) -> io::Result<Self> {
+        let mut cursor = Cursor { bytes, pos: 4 };
+        let bits = cursor.u32()?;
+        if bits != 4 && bits != 8 {
+            return Err(invalid("unsupported quantization bits"));
+        }
+        let mut fields = [0usize; 9];
+        for f in fields.iter_mut() {
+            *f = cursor.u32()? as usize;
+        }
+        let config = Config {
+            vocab: fields[0],
+            embed_rank: fields[1],
+            d_model: fields[2],
+            n_layer: fields[3],
+            n_head: fields[4],
+            context: fields[5],
+            mlp_hidden: fields[6],
+            n_loop: fields[7],
+            local_window: fields[8],
+        };
+        let mut model = Model::new(config, 0);
+        if cursor.u32()? as usize != model.params.len() {
+            return Err(invalid("parameter count does not match config"));
+        }
+        for param in model.params.iter_mut() {
+            let rows = cursor.u32()? as usize;
+            let cols = cursor.u32()? as usize;
+            if rows != param.rows || cols != param.cols {
+                return Err(invalid("parameter shape does not match config"));
+            }
+            let scale = cursor.f32()?;
+            if bits == 4 {
+                let packed = cursor.take(param.data.len().div_ceil(2))?.to_vec();
+                for (i, value) in param.data.iter_mut().enumerate() {
+                    let byte = packed[i / 2];
+                    let q = if i % 2 == 0 { byte & 0x0f } else { byte >> 4 };
+                    *value = (q as i32 - 8) as f32 * scale;
+                }
+            } else {
+                let raw = cursor.take(param.data.len())?.to_vec();
+                for (value, &b) in param.data.iter_mut().zip(&raw) {
+                    *value = b as i8 as f32 * scale;
+                }
+            }
         }
         Ok(model)
     }
