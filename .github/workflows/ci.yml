@@ -59,3 +59,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean05ThreeOffsetSignScope.lean
           ~/.elan/bin/lean lean/Lean06ActiveOffsetBoundary.lean
           ~/.elan/bin/lean lean/Lean07PositionBlindDomainScope.lean
+          ~/.elan/bin/lean lean/Theorem01PackagedBlindHypothesis.lean
