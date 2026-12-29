@@ -131,7 +131,7 @@ theorem th07_recovery_of_div_const
     (h : Th07PositionBlind (fun i x => B i x / c)) :
     Th07PositionBlind B := by
   intro i j x
-  have hij := h i j x
+  have hij : B i x / c = B j x / c := h i j x
   have e1 : (B i x / c) * c = B i x := by grind
   have e2 : (B j x / c) * c = B j x := by grind
   rw [← e1, ← e2, hij]
