@@ -28,10 +28,10 @@ finite. Vector-valued: componentwise.
 
 **Definition.** `ord_int^a(F) = max{|S| : f_S not identically 0}`
 (0 if `F` constant... precisely `f_∅ = F(a)` may be nonzero; order 0
-means no nonempty component). Basepoint dependence: the *support*
-`{S : f_S ≠ 0}` can depend on `a` in pathological cases? For
-polynomials and finite domains with generic basepoint it is stable;
-characterizing basepoint dependence is an audit obligation. The
+means no nonempty component). Basepoint dependence: the *support* `{S : f_S ≠ 0}` does depend on `a`
+(e.g. `F(x,y)=xy`: support `{{1,2}}` at basepoint `(0,0)`, but
+`{{1},{2},{1,2}}` at `(1,1)`). Support changes; maximum order does
+not. The
 maximum order is basepoint-independent: if all `|S|>k` components
 vanish for one basepoint, `F` is a sum of `≤k`-variable terms, hence
 all mixed differences of order `>k` vanish for every basepoint.
@@ -60,10 +60,14 @@ measure, a.e. = everywhere and the orders coincide in maximum
 ## 4. Discrete byte domain
 
 Alphabet size 256, window `n`, basepoint e.g. zero byte: anchored
-decomposition exact, finite, computable by Möbius inversion over
-`2^n` subsets. Intrinsic order of a byte-window operator is
-well-defined representation-independently. Cost of computing it for
-learned operators is a separate question (Phase 4).
+decomposition exact and finite. For a fixed byte-window input,
+evaluating it requires `2^n` subset terms. Determining whether each
+interaction component is identically zero over the full byte domain
+may require examining up to `Σ_S 256^|S| = 257^n` input-subset
+combinations by exhaustive enumeration — an upper bound, not an
+optimal algorithm. Mathematical definition and efficient computation
+are different things; efficient detection is a separate problem
+(Phase 4).
 
 ## 5. Relation to minimum representation order
 
@@ -74,7 +78,8 @@ admissible representation order `≥ ord_int(F)` whenever admissibility
 implies each term's variable dependence is bounded by its declared
 order. Equality holds for unrestricted anchored decomposition.
 Admissibility constraints can raise the minimum or make representation
-impossible: causal structures must contain output position `i`
+impossible (recorded as admissibility failure, a separate status —
+not minimum order = infinity): causal structures must contain output position `i`
 (copy-neighbour `x_j`, `j≠i`: intrinsic order 1, no canonical HOS
 representation), convex weights with sharing (A6 boundary theorem),
 constant term (`E[F]=0` requirement). The gap between intrinsic
@@ -93,7 +98,24 @@ literature: Boolean/Fourier degree, circuit complexity).
 2. Restricted-grid detector failure modes and sampling guarantees.
 3. Measure dependence: which `μ` make ANOVA order intrinsic for
    byte data (full support finite case settled above).
-4. Vector-valued: componentwise max vs joint detectors.
+4. Vector-valued settled: `f_S ≢ 0` iff some component `f_{S,q} ≢ 0`;
+   `ord_int(F) = max_q ord_int(F_q)`. No separate detector needed.
 5. Literature: Boolean interaction degree, Fourier degree, tensor
    rank, functional ANOVA interaction order — what is already known
    under other names.
+
+## 7. Causal interaction order (formal definition, novelty open)
+
+For output position `i`, `F_i : X_1 × ... × X_i → R^d`, define
+
+```
+ord_causal(F_i) = max{|S| : S ⊆ {1..i}, Δ_S^a F_i not identically 0}.
+```
+
+This is intrinsic order restricted to causal history. Whether it is
+a genuinely new mathematical object beyond ordinary function
+interaction order — or acquires extra structure from output position,
+history length, and admissible perturbation structure — is an open
+question, not claimed. Next: relation between `ord_causal` and
+minimum admissible representation order under HOS admissibility
+(structures containing `i`, convex sharing, padding classes F1-F4).
