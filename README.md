@@ -6,6 +6,16 @@ in this repo. No ML framework, no crates, nothing hidden.
 
 **First milestone: a 10K-parameter model** that trains and generates text.
 
+## The scratch rule
+
+Everything from scratch. No crates, no ML framework, no pretrained
+weights, no borrowed tokenizer — only the Rust standard library and code
+written in this repo. Future pieces (multi-head attention, BPE, batching,
+parallel matmul, f16 weights, checkpointing) will also be hand-written
+here. If a dependency is ever proposed, the answer is no: write it
+ourselves or do without it. `Cargo.toml` has no `[dependencies]` section
+and it stays that way.
+
 ## The 10K model (exactly 10,016 parameters)
 
 Byte-level decoder-only transformer. The vocabulary is the 256 possible
