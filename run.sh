@@ -91,3 +91,4 @@ cc -O2 -std=c11 -Wall -Wextra -o digit_script_gate_data11 digit_script_gate_data
 cc -O2 -std=c11 -Wall -Wextra -o registry_coverage_audit02 registry_coverage_audit02.c && ./registry_coverage_audit02
 cc -O2 -std=c11 -Wall -Wextra -o escape_guard_ceng02 escape_guard_ceng02.c && ./escape_guard_ceng02
 cc -O2 -std=c11 -Wall -Wextra -o fencing_epoch_ceng07 fencing_epoch_ceng07.c && ./fencing_epoch_ceng07
+cc -O2 -std=c11 -Wall -Wextra -o terminal_punct_gate_data07 terminal_punct_gate_data07.c && ./terminal_punct_gate_data07
