@@ -6,6 +6,10 @@ Every paper read gets one decision: **ADOPT** (directly usable),
 **ADAPT** (modified to our framework), or **REJECT** (insufficient,
 irrelevant, or wrongly supported).
 
+Per-claim novelty verdicts (Condition 8) live in
+[novelty-registry.md](novelty-registry.md): one row per claim, OPEN
+is not proof of novelty, broad novelty claims are not allowed.
+
 | Claim ID | Mathematical statement | Existing evidence | Proof status | Counterexamples | Experiment | Dependencies |
 | --- | --- | --- | --- | --- | --- | --- |
 | C-001 | Multi-layer attention can represent higher-order dependencies by composing pairwise operations with nonlinearities; "attention is only pairwise" is false as a blanket claim. | Standard architecture analysis; researcher's correction 2026-12-29 | Proven (by construction, known) | None known | Synthetic product task with 2-layer attention at small width | — |
