@@ -130,17 +130,19 @@ theorem lean09det_singleton_nonzero_minimal {a : Rat}
   · exact hsub x
   · intro hx
     rw [hx]
-    by_contra hnot
-    have heq := hdet (fun _ _ => 0) (fun _ x => x)
-      (Or.inl rfl) (Or.inr rfl) (by
-        intro y hy
-        exfalso
-        apply hnot
-        have hy1 := hsub y hy
-        rw [hy1] at hy
-        exact hy)
-    have h1 := congrFun (congrFun heq 0) 1
-    grind
+    rcases Classical.em (T a) with hTa | hnot
+    · exact hTa
+    · exfalso
+      have heq := hdet (fun _ _ => 0) (fun _ x => x)
+        (Or.inl rfl) (Or.inr rfl) (by
+          intro y hy
+          exfalso
+          apply hnot
+          have hy1 := hsub y hy
+          rw [hy1] at hy
+          exact hy)
+      have h1 := congrFun (congrFun heq 0) 1
+      grind
 
 /- Intersection does NOT preserve determining, even packaged:
     {1} and {2} each determine {0, id}, but their intersection
