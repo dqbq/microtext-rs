@@ -72,8 +72,11 @@ measure, a.e. = everywhere and the orders coincide in maximum
 ## 4. Discrete byte domain
 
 Alphabet size 256, window `n`, basepoint e.g. zero byte: anchored
-decomposition exact and finite. For a fixed byte-window input,
-evaluating it requires `2^n` subset terms. Determining whether each
+decomposition exact and finite. Evaluating a single mixed-difference
+component `Δ_S^a F(x_S)` requires `2^|S|` summands, at most `2^n`.
+Naively evaluating all anchored components at a fixed input requires
+`Σ_S 2^|S| = 3^n` function evaluations, before shared-evaluation or
+transform methods. (Evaluating `F` itself needs one call.) Determining whether each
 interaction component is identically zero over the full byte domain
 may require examining up to `Σ_S 256^|S| = 257^n` input-subset
 component-input pairs by exhaustive enumeration. Naively evaluating
