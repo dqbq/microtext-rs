@@ -474,6 +474,11 @@ impl Tape {
 
 /// `a (ar x ac) @ b (ac x bc) -> ar x bc`
 fn matmul(a: &[f32], ar: usize, ac: usize, b: &[f32], bc: usize) -> Vec<f32> {
+    if ar * ac * bc >= 1 << 19 {
+        if let Some(out) = crate::gpu::try_matmul(a, b, ar, bc, ac) {
+            return out;
+        }
+    }
     let mut out = vec![0.0; ar * bc];
     for i in 0..ar {
         for k in 0..ac {
@@ -493,6 +498,17 @@ fn matmul(a: &[f32], ar: usize, ac: usize, b: &[f32], bc: usize) -> Vec<f32> {
 
 /// `a (ar x ac) @ b^T (ac x br) -> ar x br`, where `b` is stored `br x ac`.
 fn matmul_bt(a: &[f32], ar: usize, ac: usize, b: &[f32], br: usize) -> Vec<f32> {
+    if ar * ac * br >= 1 << 19 {
+        let mut bt = vec![0.0; ac * br];
+        for j in 0..br {
+            for k in 0..ac {
+                bt[k * br + j] = b[j * ac + k];
+            }
+        }
+        if let Some(out) = crate::gpu::try_matmul(a, &bt, ar, br, ac) {
+            return out;
+        }
+    }
     let mut out = vec![0.0; ar * br];
     for i in 0..ar {
         for j in 0..br {
@@ -508,6 +524,17 @@ fn matmul_bt(a: &[f32], ar: usize, ac: usize, b: &[f32], br: usize) -> Vec<f32> 
 
 /// `a^T (ac x ar) @ b (ar x bc) -> ac x bc`
 fn matmul_tb(a: &[f32], ar: usize, ac: usize, b: &[f32], bc: usize) -> Vec<f32> {
+    if ar * ac * bc >= 1 << 19 {
+        let mut at = vec![0.0; ac * ar];
+        for i in 0..ar {
+            for k in 0..ac {
+                at[k * ar + i] = a[i * ac + k];
+            }
+        }
+        if let Some(out) = crate::gpu::try_matmul(&at, b, ac, bc, ar) {
+            return out;
+        }
+    }
     let mut out = vec![0.0; ac * bc];
     for i in 0..ar {
         for k in 0..ac {

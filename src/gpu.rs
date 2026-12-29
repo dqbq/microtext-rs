@@ -261,3 +261,111 @@ pub fn gpu_test() -> Result<String, String> {
     Ok(format!(
         "GPU matmul {m}x{k}x{n} x{iters}: {secs:.3}s, {gflops:.1} GFLOPS, max |gpu-cpu| = {max_diff:.2e}"))
 }
+
+/// Cached GPU context for training dispatch. Single-threaded use.
+static GPU: std::sync::OnceLock<Option<(Cuda, usize)>> = std::sync::OnceLock::new();
+
+fn gpu_ctx() -> Option<&'static (Cuda, usize)> {
+    GPU.get_or_init(|| {
+        if std::env::var("MICROTEXT_GPU")
+            .map(|v| v == "0")
+            .unwrap_or(false)
+        {
+            return None;
+        }
+        let cu = load().ok()?;
+        unsafe {
+            if (cu.init)(0) != 0 {
+                return None;
+            }
+            let mut dev: i32 = 0;
+            if (cu.device_get)(&mut dev, 0) != 0 {
+                return None;
+            }
+            let mut ctx: *mut c_void = std::ptr::null_mut();
+            if (cu.ctx_create)(&mut ctx, 0, dev) != 0 {
+                return None;
+            }
+            let ptx = CString::new(PTX).unwrap();
+            let mut module: *mut c_void = std::ptr::null_mut();
+            if (cu.module_load)(&mut module, ptx.as_ptr() as *const c_void) != 0 {
+                return None;
+            }
+            let fname = CString::new("matmul").unwrap();
+            let mut func: *mut c_void = std::ptr::null_mut();
+            if (cu.module_fn)(&mut func, module, fname.as_ptr()) != 0 {
+                return None;
+            }
+            Some((cu, func as usize))
+        }
+    })
+    .as_ref()
+}
+
+/// Try GPU matmul; None means fall back to CPU.
+pub fn try_matmul(a: &[f32], b: &[f32], m: usize, n: usize, k: usize) -> Option<Vec<f32>> {
+    let (cu, func) = gpu_ctx()?;
+    let func = *func as *mut c_void;
+    unsafe {
+        let (mut da, mut db, mut dc) = (0u64, 0u64, 0u64);
+        if (cu.mem_alloc)(&mut da, m * k * 4) != 0 {
+            return None;
+        }
+        if (cu.mem_alloc)(&mut db, k * n * 4) != 0 {
+            (cu.mem_free)(da);
+            return None;
+        }
+        if (cu.mem_alloc)(&mut dc, m * n * 4) != 0 {
+            (cu.mem_free)(da);
+            (cu.mem_free)(db);
+            return None;
+        }
+        let ok = (cu.h2d)(da, a.as_ptr() as *const c_void, m * k * 4) == 0
+            && (cu.h2d)(db, b.as_ptr() as *const c_void, k * n * 4) == 0;
+        if !ok {
+            (cu.mem_free)(da);
+            (cu.mem_free)(db);
+            (cu.mem_free)(dc);
+            return None;
+        }
+        let (mu, nu, ku) = (m as u32, n as u32, k as u32);
+        let mut params: [*mut c_void; 6] = [
+            &mut da as *mut u64 as *mut c_void,
+            &mut db as *mut u64 as *mut c_void,
+            &mut dc as *mut u64 as *mut c_void,
+            &mu as *const u32 as *mut c_void,
+            &nu as *const u32 as *mut c_void,
+            &ku as *const u32 as *mut c_void,
+        ];
+        let launched = (cu.launch)(
+            func,
+            n.div_ceil(16) as u32,
+            m.div_ceil(16) as u32,
+            1,
+            16,
+            16,
+            1,
+            0,
+            std::ptr::null_mut(),
+            params.as_mut_ptr(),
+            std::ptr::null_mut(),
+        ) == 0
+            && (cu.sync)() == 0;
+        if !launched {
+            (cu.mem_free)(da);
+            (cu.mem_free)(db);
+            (cu.mem_free)(dc);
+            return None;
+        }
+        let mut c = vec![0f32; m * n];
+        let got = (cu.d2h)(c.as_mut_ptr() as *mut c_void, dc, m * n * 4) == 0;
+        (cu.mem_free)(da);
+        (cu.mem_free)(db);
+        (cu.mem_free)(dc);
+        if got {
+            Some(c)
+        } else {
+            None
+        }
+    }
+}
