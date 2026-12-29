@@ -98,7 +98,7 @@ theorem th09_sign_square_blind :
   intro i j x
   show (th09Sign i x) ^ 2 = (th09Sign j x) ^ 2
   unfold th09Sign
-  by_cases hi : i = 0 <;> by_cases hj : j = 0 <;> simp [hi, hj]
+  by_cases hi : i = 0 <;> by_cases hj : j = 0 <;> simp [hi, hj] <;> grind
 
 /- (6) Packaged recovery failure at power 2. -/
 theorem th09_recovery_fails_at_square :
@@ -112,7 +112,7 @@ theorem th09_one_pow_position_blind :
     Th09PositionBlind (fun i _x => (1 : Rat) ^ i) := by
   intro i j x
   show (1 : Rat) ^ i = (1 : Rat) ^ j
-  grind
+  simp
 
 #check @th09_pow_const_blind
 #check @th09_pow_blind_exponent_blind
