@@ -74,3 +74,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem07BlindDivisionBoundary.lean
           ~/.elan/bin/lean lean/Lean10AffineDetermining.lean
           ~/.elan/bin/lean lean/Lean03KappaRepresentation.lean
+          ~/.elan/bin/lean lean/Lean04CancellationBoundary.lean
