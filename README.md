@@ -118,6 +118,9 @@ One job, one checkout, one toolchain, one cache:
 - Clippy and tests share the release profile and the `rust-cache`
 - Zero dependencies, so nothing downloads or rebuilds
 - Smoke step reuses the test build: `info` + short train + generate
+- Long training is a separate manual workflow (`Train`, workflow_dispatch
+  only): it trains, prints generated samples, and uploads `model.bin` as
+  an artifact. It never runs on push, so CI stays fast.
 
 ## Roadmap
 

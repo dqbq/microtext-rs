@@ -1,0 +1,69 @@
+name: Train
+
+# Manual only: long training runs here, never on push, so normal CI
+# stays fast. Trains the 10K model on the Bangla+English starter corpus,
+# prints generated samples, and uploads model.bin as an artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: Training steps
+        default: "20000"
+        required: true
+      lr:
+        description: Learning rate
+        default: "0.01"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: train
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  STEPS: ${{ inputs.steps }}
+  LR: ${{ inputs.lr }}
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
+      - name: Build
+        run: cargo build --locked --release
+      - name: Prepare Bangla+English data
+        run: ./target/release/microtext prepare --out-dir /tmp/prepared
+      - name: Train
+        run: |
+          case "$STEPS" in (*[!0-9]*|'') echo "steps must be a number"; exit 1;; esac
+          case "$LR" in (*[!0-9.]*|'') echo "lr must be a number"; exit 1;; esac
+          ./target/release/microtext train \
+            --data /tmp/prepared/train.txt \
+            --val /tmp/prepared/val.txt \
+            --steps "$STEPS" --lr "$LR" --log-every 1000 \
+            --out model.bin
+      - name: Generate samples
+        run: |
+          for prompt in "ছোট মডেল" "আমি বাংলায়" "The small model" "আজকের দিন" "We will build"; do
+            echo "=== SAMPLE prompt: $prompt ==="
+            ./target/release/microtext generate --model model.bin \
+              --prompt "$prompt" --tokens 120 --temperature 0.7 --seed 42
+          done
+          echo "=== SAMPLE greedy prompt: ছোট মডেল ==="
+          ./target/release/microtext generate --model model.bin \
+            --prompt "ছোট মডেল" --tokens 120 --temperature 0 --seed 42
+      - name: Upload trained model
+        uses: actions/upload-artifact@v4
+        with:
+          name: microtext-10k-model
+          path: model.bin
+          retention-days: 30
