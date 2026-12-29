@@ -28,3 +28,12 @@
    analysis, is gradient-checked, and must win a controlled experiment
    (equal params/data/steps/seed, held-out val_loss) or be recorded as
    a negative result. See `docs/research.md`.
+8. **Nothing anyone made before may be used (user condition,
+   2026-12-29: "sorto rakho ja bad porbe ta bad deo" — keep the
+   condition, drop whatever falls under it).** Every mechanism,
+   architecture, algorithm, formula, and dataset in the model must be
+   our own invention. Prior mechanisms may be studied only to know
+   what to avoid and to prove difference; never adopted, adapted, or
+   renamed. Violations are listed in docs/originality.md and dropped
+   or replaced by our own inventions. Toolchain/infrastructure
+   (compiler, CI, OS, GPU driver) is not part of the model.
