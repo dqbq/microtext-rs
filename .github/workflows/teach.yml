@@ -2,7 +2,9 @@ name: Best shard teaches (round 2)
 on:
   workflow_dispatch:
     inputs:
-      run_id: { description: "sharded training run id", required: true }
+      run_id: { description: "run holding shard models", required: true }
+      corpus_run_id: { description: "run holding corpus (default same)", default: "" }
+      pattern: { description: "model artifact pattern", default: "model-shard-*" }
       steps: { description: "steps per shard round 2", default: "300" }
       batch: { description: "batch", default: "2" }
 jobs:
@@ -15,9 +17,9 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - run: cargo build --locked --release
       - uses: actions/download-artifact@v4
-        with: { pattern: model-shard-*, path: /tmp/models, merge-multiple: true, run-id: "${{ inputs.run_id }}", github-token: "${{ secrets.GITHUB_TOKEN }}" }
+        with: { pattern: "${{ inputs.pattern }}", path: /tmp/models, merge-multiple: true, run-id: "${{ inputs.run_id }}", github-token: "${{ secrets.GITHUB_TOKEN }}" }
       - uses: actions/download-artifact@v4
-        with: { name: corpus-val, path: /tmp, run-id: "${{ inputs.run_id }}", github-token: "${{ secrets.GITHUB_TOKEN }}" }
+        with: { name: corpus-val, path: /tmp, run-id: "${{ inputs.corpus_run_id || inputs.run_id }}", github-token: "${{ secrets.GITHUB_TOKEN }}" }
       - name: Pick best shard as teacher
         run: |
           best=""; best_loss=999
@@ -45,9 +47,9 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: teacher, path: /tmp }
       - uses: actions/download-artifact@v4
-        with: { name: corpus-shards, path: /tmp, run-id: "${{ inputs.run_id }}", github-token: "${{ secrets.GITHUB_TOKEN }}" }
+        with: { name: corpus-shards, path: /tmp, run-id: "${{ inputs.corpus_run_id || inputs.run_id }}", github-token: "${{ secrets.GITHUB_TOKEN }}" }
       - uses: actions/download-artifact@v4
-        with: { name: corpus-val, path: /tmp, run-id: "${{ inputs.run_id }}", github-token: "${{ secrets.GITHUB_TOKEN }}" }
+        with: { name: corpus-val, path: /tmp, run-id: "${{ inputs.corpus_run_id || inputs.run_id }}", github-token: "${{ secrets.GITHUB_TOKEN }}" }
       - name: Learn from teacher, shard ${{ matrix.shard }}
         run: |
           time ./target/release/microtext train --size 10m --init /tmp/teacher.bin \
@@ -72,7 +74,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { pattern: model2-shard-*, path: /tmp/models, merge-multiple: true }
       - uses: actions/download-artifact@v4
-        with: { name: corpus-val, path: /tmp, run-id: "${{ inputs.run_id }}", github-token: "${{ secrets.GITHUB_TOKEN }}" }
+        with: { name: corpus-val, path: /tmp, run-id: "${{ inputs.corpus_run_id || inputs.run_id }}", github-token: "${{ secrets.GITHUB_TOKEN }}" }
       - name: Average, eval, sample
         run: |
           ./target/release/microtext average --out /tmp/model-10m.bin /tmp/models/*.bin
