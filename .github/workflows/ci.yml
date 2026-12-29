@@ -56,3 +56,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean10KernelParametrisation.lean
           ~/.elan/bin/lean lean/Lean03ActiveKernelBoundary.lean
           ~/.elan/bin/lean lean/Lean04ThreeOffsetKernel.lean
+          ~/.elan/bin/lean lean/Lean05ThreeOffsetSignScope.lean
