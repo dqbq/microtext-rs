@@ -60,3 +60,5 @@ cc -O2 -std=c11 -Wall -Wextra -o overlap_norm_data06 overlap_norm_data06.c
 cc -O2 -std=c11 -Wall -Wextra -o utf8_strict_ceng05 utf8_strict_ceng05.c
 ./utf8_strict_ceng05
 cc -O2 -std=c11 -Wall -Wextra -o stable_id_check_ceng03 stable_id_check_ceng03.c && ./stable_id_check_ceng03
+cc -O2 -std=c11 -Wall -Wextra -o overflow_guard_ceng04 overflow_guard_ceng04.c
+./overflow_guard_ceng04
