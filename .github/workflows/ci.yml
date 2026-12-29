@@ -69,3 +69,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem05ActiveOffsetScaling.lean
           ~/.elan/bin/lean lean/Lean08AgreementForcingBoundary.lean
           ~/.elan/bin/lean lean/Theorem04AdmissionConjunct.lean
+          ~/.elan/bin/lean lean/Theorem06BlindOperationBoundary.lean
