@@ -71,3 +71,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem04AdmissionConjunct.lean
           ~/.elan/bin/lean lean/Theorem06BlindOperationBoundary.lean
           ~/.elan/bin/lean lean/Lean09DeterminingSetStructure.lean
+          ~/.elan/bin/lean lean/Theorem07BlindDivisionBoundary.lean
