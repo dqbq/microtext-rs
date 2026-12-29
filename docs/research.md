@@ -1,0 +1,76 @@
+# Architecture research: not the way everyone does it
+
+MicroText is built from scratch, and it will not just clone the standard
+transformer recipe at bigger sizes. This file records what we studied,
+what we are trying ourselves, and how every idea must prove itself:
+**same parameter budget, same data, same steps, held-out `val_loss`
+decides.** An idea that loses is removed, however fashionable it is.
+
+## What the field is trying (surveyed 2026-12-29)
+
+- **RWKV** — linear attention with per-channel time decay; trains in
+  parallel like a transformer, infers like an RNN with constant memory.
+  Lesson: decay/gating can replace pairwise attention for much of the
+  sequence mixing. <https://aclanthology.org/anthology-files/anthology-files/anthology-files/pdf/findings/2023.findings-emnlp.936.pdf>
+- **Mamba (selective SSM)** — a fixed-size recurrent state where each
+  input token decides what to write and what to forget (input-dependent
+  Δ, B, C). Linear time, no KV cache. Lesson: selectivity — the data
+  itself controls memory. <https://arxiv.org/abs/2312.00752>
+- **Byte Latent Transformer (BLT)** — tokenizer-free byte model that
+  groups bytes into dynamically sized patches by next-byte entropy,
+  spending compute where the data is complex. Lesson: our byte-level
+  choice is sound; patching is a scaling axis for later, especially for
+  Bangla where one character is 3 bytes.
+  <https://arxiv.org/html/2412.09871>
+- **Titans** — a neural long-term memory whose weights update at test
+  time by gradient descent on an associative key-value loss, gated by a
+  surprise metric, beside short-term attention. Lesson: memory can be a
+  learned, writable module, not just a cache.
+  <https://aiwiki.ai/wiki/titans_architecture>
+
+We read these for mechanisms, not code. Everything in this repo is
+hand-written; no implementation is copied.
+
+## What we are trying ourselves
+
+Already in the model, deliberately non-standard at this size:
+
+1. **Factorized tied embedding** — `256 x rank` then `rank x d_model`,
+   tied with the output head, so parameters go to reasoning, not tables.
+2. **Looped shared layers** (`100k-exp`) — the layer stack runs twice
+   with the same weights: effective depth 4 at the parameter cost of 2.
+   Depth without parameters.
+3. **Mixed local/global heads** (`100k-exp`) — half the heads attend
+   only to the last 48 bytes (byte spelling, Bangla conjuncts), half
+   attend globally (sentence meaning). Different heads, different jobs.
+4. **Byte-level Bangla+English from day one** — no tokenizer, no vocab
+   bias toward English.
+
+Next candidates, in order, each behind the same experiment protocol:
+
+5. **Gated decay mixing** — an RWKV/Mamba-inspired linear-time mixer
+   beside or instead of some attention heads, hand-derived backward.
+6. **Entropy patching** — BLT-inspired dynamic byte patches once the
+   model is big enough that per-byte compute hurts.
+7. **Surprise memory** — a Titans-inspired writable associative memory
+   for long context, if context becomes the bottleneck.
+8. **Product-key memory / mixture-of-experts** — capacity without
+   proportional compute, if data outgrows parameters.
+
+## Experiment protocol
+
+- Compare at equal parameters, equal data, equal optimizer steps,
+  equal seed. Report train loss, held-out `val_loss`, wall time, and
+  generated samples in Bangla and English.
+- The baseline is always the plain preset (`100k`); the challenger is
+  `100k-exp` or its successor. Winner becomes the default; loser is
+  documented here with its numbers and removed or kept behind a flag.
+- Small data lies: conclusions from the 16 KB starter corpus are
+  provisional until real Bangla+English data arrives.
+
+## Experiment log
+
+| Date | Comparison | Budget | Result |
+| --- | --- | --- | --- |
+| 2026-12-29 | 10k baseline, 20,000 steps | 10,016 params, starter corpus | val_loss 1.99 → 1.73; English word shapes, Bangla bytes broken (40-byte context ≈ 13 Bangla chars) |
+| 2026-12-29 | 100k vs 100k-exp | 100,672 params each, same steps/data/seed | pending first run |

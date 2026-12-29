@@ -17,8 +17,15 @@ pub struct Config {
     pub embed_rank: usize,
     pub d_model: usize,
     pub n_layer: usize,
+    pub n_head: usize,
     pub context: usize,
     pub mlp_hidden: usize,
+    /// How many times the layer stack is looped with shared weights.
+    /// Depth without parameters: effective layers = n_layer * n_loop.
+    pub n_loop: usize,
+    /// If > 0, odd-numbered heads attend only to the last this many
+    /// bytes (local heads), even heads stay global.
+    pub local_window: usize,
 }
 
 impl Config {
@@ -29,8 +36,41 @@ impl Config {
             embed_rank: 8,
             d_model: 32,
             n_layer: 1,
+            n_head: 1,
             context: 40,
             mlp_hidden: 32,
+            n_loop: 1,
+            local_window: 0,
+        }
+    }
+
+    /// The second milestone: exactly 100,672 parameters.
+    /// Wider, deeper, multi-head, and a 192-byte context — about 64 Bangla
+    /// characters visible at once instead of 13.
+    pub fn small_100k() -> Self {
+        Self {
+            vocab: 256,
+            embed_rank: 16,
+            d_model: 64,
+            n_layer: 2,
+            n_head: 4,
+            context: 192,
+            mlp_hidden: 192,
+            n_loop: 1,
+            local_window: 0,
+        }
+    }
+
+    /// Experimental 100K: same 100,672 parameters as `small_100k`, but
+    /// the 2-layer stack is looped twice with shared weights (effective
+    /// depth 4) and half the heads are local (48-byte window) while half
+    /// stay global. Our own twist, measured against the baseline at the
+    /// same parameter, data, and step budget. See docs/research.md.
+    pub fn small_100k_experimental() -> Self {
+        Self {
+            n_loop: 2,
+            local_window: 48,
+            ..Self::small_100k()
         }
     }
 
@@ -120,6 +160,13 @@ pub struct Model {
 
 impl Model {
     pub fn new(config: Config, seed: u64) -> Self {
+        assert!(config.n_head > 0, "need at least one attention head");
+        assert!(config.n_loop > 0, "need at least one layer loop");
+        assert_eq!(
+            config.d_model % config.n_head,
+            0,
+            "d_model must divide evenly into heads"
+        );
         let mut rng = Rng::new(seed);
         let mut params: Vec<Param> = Vec::new();
         let push = |params: &mut Vec<Param>, param: Param| -> usize {
@@ -143,9 +190,16 @@ impl Model {
                 &mut rng,
             ),
         );
+        let embed_std = 0.05 * (32.0 / d as f32).sqrt();
         let embed_proj_b = push(
             &mut params,
-            Param::gaussian("embed_proj_b".into(), config.embed_rank, d, 0.05, &mut rng),
+            Param::gaussian(
+                "embed_proj_b".into(),
+                config.embed_rank,
+                d,
+                embed_std,
+                &mut rng,
+            ),
         );
         let pos_embed = push(
             &mut params,
@@ -243,31 +297,53 @@ impl Model {
         let pos = tape.embedding(leaves[layout.pos_embed], &positions);
         let mut x = tape.add(emb, pos);
 
-        for layer in &layout.layers {
-            // Causal self-attention (single head at this size).
-            let normed = tape.rms_norm(x, leaves[layer.attn_norm]);
-            let q0 = tape.matmul(normed, leaves[layer.wq]);
-            let q = tape.add_bias(q0, leaves[layer.bq]);
-            let k0 = tape.matmul(normed, leaves[layer.wk]);
-            let k = tape.add_bias(k0, leaves[layer.bk]);
-            let v0 = tape.matmul(normed, leaves[layer.wv]);
-            let v = tape.add_bias(v0, leaves[layer.bv]);
-            let scores0 = tape.matmul_bt(q, k);
-            let scores = tape.scale(scores0, 1.0 / (d as f32).sqrt());
-            let attn = tape.softmax_causal(scores);
-            let attended = tape.matmul(attn, v);
-            let attn_out0 = tape.matmul(attended, leaves[layer.wo]);
-            let attn_out = tape.add_bias(attn_out0, leaves[layer.bo]);
-            x = tape.add(x, attn_out);
+        let head_dim = d / self.config.n_head;
+        // Looped shared layers: same weights, applied n_loop times.
+        for _ in 0..self.config.n_loop {
+            for layer in &layout.layers {
+                // Multi-head causal self-attention: each head attends over its
+                // own slice of q/k/v, head outputs are concatenated back.
+                let normed = tape.rms_norm(x, leaves[layer.attn_norm]);
+                let q0 = tape.matmul(normed, leaves[layer.wq]);
+                let q = tape.add_bias(q0, leaves[layer.bq]);
+                let k0 = tape.matmul(normed, leaves[layer.wk]);
+                let k = tape.add_bias(k0, leaves[layer.bk]);
+                let v0 = tape.matmul(normed, leaves[layer.wv]);
+                let v = tape.add_bias(v0, leaves[layer.bv]);
+                let mut head_outs = Vec::with_capacity(self.config.n_head);
+                for head in 0..self.config.n_head {
+                    let start = head * head_dim;
+                    let q_h = tape.slice_cols(q, start, head_dim);
+                    let k_h = tape.slice_cols(k, start, head_dim);
+                    let v_h = tape.slice_cols(v, start, head_dim);
+                    let scores0 = tape.matmul_bt(q_h, k_h);
+                    let scores = tape.scale(scores0, 1.0 / (head_dim as f32).sqrt());
+                    // Odd heads are local when local_window is set.
+                    let attn = if self.config.local_window > 0 && head % 2 == 1 {
+                        tape.softmax_causal_window(scores, self.config.local_window)
+                    } else {
+                        tape.softmax_causal(scores)
+                    };
+                    head_outs.push(tape.matmul(attn, v_h));
+                }
+                let attended = if head_outs.len() == 1 {
+                    head_outs[0]
+                } else {
+                    tape.concat_cols(&head_outs)
+                };
+                let attn_out0 = tape.matmul(attended, leaves[layer.wo]);
+                let attn_out = tape.add_bias(attn_out0, leaves[layer.bo]);
+                x = tape.add(x, attn_out);
 
-            // MLP with tanh.
-            let normed = tape.rms_norm(x, leaves[layer.mlp_norm]);
-            let hidden0 = tape.matmul(normed, leaves[layer.fc]);
-            let hidden1 = tape.add_bias(hidden0, leaves[layer.bfc]);
-            let hidden = tape.tanh(hidden1);
-            let mlp_out0 = tape.matmul(hidden, leaves[layer.proj]);
-            let mlp_out = tape.add_bias(mlp_out0, leaves[layer.bproj]);
-            x = tape.add(x, mlp_out);
+                // MLP with SiLU.
+                let normed = tape.rms_norm(x, leaves[layer.mlp_norm]);
+                let hidden0 = tape.matmul(normed, leaves[layer.fc]);
+                let hidden1 = tape.add_bias(hidden0, leaves[layer.bfc]);
+                let hidden = tape.silu(hidden1);
+                let mlp_out0 = tape.matmul(hidden, leaves[layer.proj]);
+                let mlp_out = tape.add_bias(mlp_out0, leaves[layer.bproj]);
+                x = tape.add(x, mlp_out);
+            }
         }
 
         let normed = tape.rms_norm(x, leaves[layout.final_norm]);
@@ -314,8 +390,41 @@ impl Model {
 
     /// One Adam step on one window. Returns the loss before the update.
     pub fn train_step(&mut self, inputs: &[u8], targets: &[u8], lr: f32) -> f32 {
-        let (loss, mut grads) = self.loss_and_grads(inputs, targets);
+        let (loss, grads) = self.loss_and_grads(inputs, targets);
+        self.adam_update(grads, lr);
+        loss
+    }
 
+    /// One Adam step on a batch of windows: gradients are averaged over
+    /// the batch (gradient accumulation, from scratch). Returns mean loss.
+    pub fn train_batch(&mut self, windows: &[(&[u8], &[u8])], lr: f32) -> f32 {
+        assert!(!windows.is_empty(), "batch must not be empty");
+        let mut total_loss = 0.0;
+        let mut accum: Option<Vec<Vec<f32>>> = None;
+        for &(inputs, targets) in windows {
+            let (loss, grads) = self.loss_and_grads(inputs, targets);
+            total_loss += loss;
+            match &mut accum {
+                None => accum = Some(grads),
+                Some(accum) => {
+                    for (acc, grad) in accum.iter_mut().zip(&grads) {
+                        for (a, g) in acc.iter_mut().zip(grad) {
+                            *a += g;
+                        }
+                    }
+                }
+            }
+        }
+        let mut grads = accum.expect("batch checked non-empty");
+        let scale = 1.0 / windows.len() as f32;
+        for grad in grads.iter_mut().flat_map(|g| g.iter_mut()) {
+            *grad *= scale;
+        }
+        self.adam_update(grads, lr);
+        total_loss / windows.len() as f32
+    }
+
+    fn adam_update(&mut self, mut grads: Vec<Vec<f32>>, lr: f32) {
         // Global-norm gradient clipping at 1.0.
         let norm: f32 = grads
             .iter()
@@ -342,22 +451,25 @@ impl Model {
                 param.data[i] -= lr * m_hat / (v_hat.sqrt() + eps);
             }
         }
-        loss
     }
 
-    /// Train on raw bytes with random context windows.
+    /// Train on raw bytes with random context windows, `batch` windows
+    /// per optimizer step.
     /// Returns `(first_loss, last_loss)`; `on_log(step, loss)` fires at
     /// step 1, every `log_every` steps, and the final step.
+    #[allow(clippy::too_many_arguments)]
     pub fn train_on(
         &mut self,
         data: &[u8],
         steps: usize,
+        batch: usize,
         lr: f32,
         seed: u64,
         log_every: usize,
         on_log: &mut dyn FnMut(usize, f32),
     ) -> (f32, f32) {
         assert!(!data.is_empty(), "training data is empty");
+        assert!(batch > 0, "batch must be at least 1");
         let context = self.config.context;
         let mut corpus = data.to_vec();
         while corpus.len() < context + 2 {
@@ -367,10 +479,16 @@ impl Model {
         let mut first = 0.0;
         let mut last = 0.0;
         for step in 1..=steps {
-            let offset = rng.below(corpus.len() - context);
-            let inputs = &corpus[offset..offset + context];
-            let targets = &corpus[offset + 1..offset + context + 1];
-            last = self.train_step(inputs, targets, lr);
+            let windows: Vec<(&[u8], &[u8])> = (0..batch)
+                .map(|_| {
+                    let offset = rng.below(corpus.len() - context);
+                    (
+                        &corpus[offset..offset + context],
+                        &corpus[offset + 1..offset + context + 1],
+                    )
+                })
+                .collect();
+            last = self.train_batch(&windows, lr);
             if step == 1 {
                 first = last;
             }
@@ -433,15 +551,18 @@ impl Model {
     pub fn save(&self, path: &Path) -> io::Result<()> {
         let mut buf: Vec<u8> = Vec::new();
         buf.extend_from_slice(b"MTXT");
-        buf.extend_from_slice(&1u32.to_le_bytes());
+        buf.extend_from_slice(&3u32.to_le_bytes());
         let c = &self.config;
         for value in [
             c.vocab,
             c.embed_rank,
             c.d_model,
             c.n_layer,
+            c.n_head,
             c.context,
             c.mlp_hidden,
+            c.n_loop,
+            c.local_window,
         ] {
             buf.extend_from_slice(&(value as u32).to_le_bytes());
         }
@@ -466,23 +587,48 @@ impl Model {
         if cursor.take(4)? != b"MTXT" {
             return Err(invalid("bad magic, not a microtext model"));
         }
-        if cursor.u32()? != 1 {
+        let version = cursor.u32()?;
+        if !(1..=3).contains(&version) {
             return Err(invalid("unsupported model version"));
         }
+        let vocab = cursor.u32()? as usize;
+        let embed_rank = cursor.u32()? as usize;
+        let d_model = cursor.u32()? as usize;
+        let n_layer = cursor.u32()? as usize;
+        // Version 1 files predate multi-head attention: single head.
+        let n_head = if version >= 2 {
+            cursor.u32()? as usize
+        } else {
+            1
+        };
+        let context = cursor.u32()? as usize;
+        let mlp_hidden = cursor.u32()? as usize;
+        // Version 3 adds looped layers and local heads.
+        let (n_loop, local_window) = if version >= 3 {
+            (cursor.u32()? as usize, cursor.u32()? as usize)
+        } else {
+            (1, 0)
+        };
         let config = Config {
-            vocab: cursor.u32()? as usize,
-            embed_rank: cursor.u32()? as usize,
-            d_model: cursor.u32()? as usize,
-            n_layer: cursor.u32()? as usize,
-            context: cursor.u32()? as usize,
-            mlp_hidden: cursor.u32()? as usize,
+            vocab,
+            embed_rank,
+            d_model,
+            n_layer,
+            n_head,
+            context,
+            mlp_hidden,
+            n_loop,
+            local_window,
         };
         if config.vocab == 0
             || config.embed_rank == 0
             || config.d_model == 0
             || config.n_layer == 0
+            || config.n_head == 0
+            || config.d_model % config.n_head != 0
             || config.context == 0
             || config.mlp_hidden == 0
+            || config.n_loop == 0
             || config.vocab > 256
         {
             return Err(invalid("implausible config in model file"));
@@ -506,6 +652,21 @@ impl Model {
         }
         Ok(model)
     }
+}
+
+/// Learning-rate schedule: linear warmup, then cosine decay to 10% of
+/// peak. `step` is 0-based within a run of `total` steps.
+pub fn lr_at(step: usize, total: usize, peak: f32) -> f32 {
+    if total == 0 {
+        return peak;
+    }
+    let warmup = (total / 10).clamp(1, 100);
+    if step < warmup {
+        return peak * (step + 1) as f32 / warmup as f32;
+    }
+    let progress = (step - warmup) as f32 / (total - warmup).max(1) as f32;
+    let progress = progress.min(1.0);
+    peak * (0.1 + 0.45 * (1.0 + (std::f32::consts::PI * progress).cos()))
 }
 
 fn argmax(row: &[f32]) -> usize {
@@ -578,14 +739,59 @@ mod tests {
     }
 
     #[test]
+    fn small_config_is_100k_parameters() {
+        let config = Config::small_100k();
+        let model = Model::new(config, 42);
+        assert_eq!(config.param_count(), 100_672);
+        assert_eq!(model.param_count(), 100_672);
+        assert!((95_000..=105_000).contains(&model.param_count()));
+    }
+
+    #[test]
+    fn experimental_100k_same_params_more_depth() {
+        let baseline = Config::small_100k();
+        let experimental = Config::small_100k_experimental();
+        assert_eq!(experimental.param_count(), baseline.param_count());
+        assert_eq!(experimental.n_layer * experimental.n_loop, 4);
+        let model = Model::new(experimental, 9);
+        assert_eq!(model.param_count(), 100_672);
+        let loss = model.loss(b"the small model learns", b"he small model learns ");
+        assert!(loss.is_finite() && loss > 0.0, "experimental loss {loss}");
+    }
+
+    #[test]
+    fn hundred_k_forward_and_batch_step() {
+        let mut model = Model::new(Config::small_100k(), 3);
+        let text = "ছোট মডেল ধীরে ধীরে শেখে। The small model learns. ".repeat(4);
+        let bytes = text.as_bytes();
+        let loss = model.train_batch(&[(&bytes[..192], &bytes[1..193])], 0.001);
+        assert!(loss.is_finite() && loss > 0.0, "100k loss {loss}");
+        let out = model.generate("ছোট মডেল".as_bytes(), 8, 0.0, 1);
+        assert_eq!(out.len(), "ছোট মডেল".len() + 8);
+    }
+
+    #[test]
+    fn lr_schedule_warms_up_and_decays() {
+        let peak = 0.01;
+        assert!(lr_at(0, 1000, peak) < peak);
+        assert!((lr_at(99, 1000, peak) - peak).abs() < 1e-6);
+        assert!(lr_at(500, 1000, peak) < peak);
+        assert!(lr_at(999, 1000, peak) < peak * 0.2);
+        assert!(lr_at(999, 1000, peak) > 0.0);
+    }
+
+    #[test]
     fn param_formula_matches_built_model() {
         let config = Config {
             vocab: 64,
             embed_rank: 4,
             d_model: 16,
             n_layer: 3,
+            n_head: 4,
             context: 24,
             mlp_hidden: 40,
+            n_loop: 2,
+            local_window: 8,
         };
         let model = Model::new(config, 1);
         assert_eq!(config.param_count(), model.param_count());
@@ -598,8 +804,11 @@ mod tests {
             embed_rank: 4,
             d_model: 8,
             n_layer: 2,
+            n_head: 2,
             context: 6,
             mlp_hidden: 12,
+            n_loop: 2,
+            local_window: 3,
         };
         let mut model = Model::new(config, 7);
         let inputs = [1u8, 5, 3, 9, 2, 7];
@@ -646,7 +855,7 @@ mod tests {
     fn training_reduces_loss() {
         let mut model = Model::new(Config::tiny_10k(), 7);
         let corpus = b"the small model learns to write small text. ".repeat(20);
-        let (first, last) = model.train_on(&corpus, 300, 0.01, 11, 0, &mut |_, _| {});
+        let (first, last) = model.train_on(&corpus, 300, 1, 0.01, 11, 0, &mut |_, _| {});
         assert!(
             last < first * 0.75,
             "loss did not drop enough: first {first} last {last}"

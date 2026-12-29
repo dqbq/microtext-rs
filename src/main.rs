@@ -5,14 +5,15 @@ use std::path::Path;
 use std::process::ExitCode;
 
 const USAGE: &str = "\
-microtext — text-to-text transformer from scratch (10K parameters)
+microtext — text-to-text model from scratch (10K and 100K presets)
 
 USAGE:
-  microtext info     [--model model.bin]
+  microtext info     [--size 10k|100k|100k-exp] [--model model.bin]
   microtext prepare  [--in data/sample-bn-en.txt] [--out-dir data/prepared]
                      [--val-percent 10]
-  microtext train    [--data data/sample-bn-en.txt] [--val data/prepared/val.txt]
-                     [--steps 2000] [--lr 0.01] [--seed 42]
+  microtext train    [--size 100k] [--data data/sample-bn-en.txt]
+                     [--val data/prepared/val.txt] [--steps 2000]
+                     [--batch 4] [--lr 0.003] [--seed 42]
                      [--log-every 100] [--out model.bin]
   microtext generate [--model model.bin] [--prompt \"ছোট মডেল\"]
                      [--tokens 128] [--temperature 0.8] [--seed 42]
@@ -33,22 +34,42 @@ fn parse<T: std::str::FromStr>(args: &[String], name: &str, default: T) -> Resul
     }
 }
 
+fn config_for_size(args: &[String]) -> Result<Config, String> {
+    match flag(args, "--size").as_deref() {
+        None | Some("100k") => Ok(Config::small_100k()),
+        Some("10k") => Ok(Config::tiny_10k()),
+        Some("100k-exp") => Ok(Config::small_100k_experimental()),
+        Some(other) => Err(format!(
+            "unknown --size {other}; use 10k, 100k, or 100k-exp"
+        )),
+    }
+}
+
 fn load_or_new(args: &[String]) -> Result<Model, String> {
     match flag(args, "--model") {
         Some(path) => {
             Model::load(Path::new(&path)).map_err(|e| format!("cannot load model {path}: {e}"))
         }
-        None => Ok(Model::new(Config::tiny_10k(), 42)),
+        None => Ok(Model::new(config_for_size(args)?, 42)),
     }
 }
 
 fn info(args: &[String]) -> Result<(), String> {
     let model = load_or_new(args)?;
     let c = &model.config;
-    println!("microtext tiny-10k");
+    println!("microtext {} parameters", model.param_count());
     println!(
-        "vocab={} (bytes) embed_rank={} d_model={} layers={} context={} mlp_hidden={}",
-        c.vocab, c.embed_rank, c.d_model, c.n_layer, c.context, c.mlp_hidden
+        "vocab={} (bytes) embed_rank={} d_model={} layers={} heads={} loops={} \
+         local_window={} context={} mlp_hidden={}",
+        c.vocab,
+        c.embed_rank,
+        c.d_model,
+        c.n_layer,
+        c.n_head,
+        c.n_loop,
+        c.local_window,
+        c.context,
+        c.mlp_hidden
     );
     for (name, count) in model.param_breakdown() {
         println!("  {name:<24} {count:>6}");
@@ -91,7 +112,8 @@ fn prepare(args: &[String]) -> Result<(), String> {
 fn train(args: &[String]) -> Result<(), String> {
     let data_path = flag(args, "--data").unwrap_or_else(|| "data/sample-bn-en.txt".into());
     let steps: usize = parse(args, "--steps", 2000)?;
-    let lr: f32 = parse(args, "--lr", 0.01)?;
+    let batch: usize = parse(args, "--batch", 4)?;
+    let lr: f32 = parse(args, "--lr", 0.003)?;
     let seed: u64 = parse(args, "--seed", 42)?;
     let log_every: usize = parse(args, "--log-every", 100)?;
     let out = flag(args, "--out").unwrap_or_else(|| "model.bin".into());
@@ -104,9 +126,9 @@ fn train(args: &[String]) -> Result<(), String> {
         ),
         None => None,
     };
-    let mut model = Model::new(Config::tiny_10k(), seed);
+    let mut model = Model::new(config_for_size(args)?, seed);
     println!(
-        "training {} parameters on {} bytes, {steps} steps, lr {lr}",
+        "training {} parameters on {} bytes, {steps} steps, batch {batch}, peak lr {lr}",
         model.param_count(),
         data.len()
     );
@@ -117,8 +139,16 @@ fn train(args: &[String]) -> Result<(), String> {
     let mut last = 0.0;
     while done < steps {
         let this = chunk.min(steps - done);
-        let (chunk_first, chunk_last) =
-            model.train_on(&data, this, lr, seed + done as u64, 0, &mut |_, _| {});
+        let chunk_lr = microtext::model::lr_at(done, steps, lr);
+        let (chunk_first, chunk_last) = model.train_on(
+            &data,
+            this,
+            batch,
+            chunk_lr,
+            seed + done as u64,
+            0,
+            &mut |_, _| {},
+        );
         if done == 0 {
             first = chunk_first;
         }

@@ -1,37 +1,49 @@
 name: Train
 
 # Manual only: long training runs here, never on push, so normal CI
-# stays fast. Trains the 10K model on the Bangla+English starter corpus,
+# stays fast. Trains a preset on the Bangla+English starter corpus,
 # prints generated samples, and uploads model.bin as an artifact.
+# Different sizes run in parallel so baseline vs experimental can be
+# compared at the same budget (see docs/research.md).
 on:
   workflow_dispatch:
     inputs:
+      size:
+        description: "Preset: 10k, 100k, or 100k-exp"
+        default: "100k"
+        required: true
       steps:
         description: Training steps
-        default: "20000"
+        default: "2500"
+        required: true
+      batch:
+        description: Windows per step
+        default: "4"
         required: true
       lr:
-        description: Learning rate
-        default: "0.01"
+        description: Peak learning rate
+        default: "0.003"
         required: true
 
 permissions:
   contents: read
 
 concurrency:
-  group: train
+  group: train-${{ inputs.size }}
   cancel-in-progress: false
 
 env:
   CARGO_TERM_COLOR: always
   CARGO_INCREMENTAL: "0"
+  SIZE: ${{ inputs.size }}
   STEPS: ${{ inputs.steps }}
+  BATCH: ${{ inputs.batch }}
   LR: ${{ inputs.lr }}
 
 jobs:
   train:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -44,26 +56,29 @@ jobs:
         run: ./target/release/microtext prepare --out-dir /tmp/prepared
       - name: Train
         run: |
+          case "$SIZE" in (10k|100k|100k-exp) ;; (*) echo "unknown size"; exit 1;; esac
           case "$STEPS" in (*[!0-9]*|'') echo "steps must be a number"; exit 1;; esac
+          case "$BATCH" in (*[!0-9]*|'') echo "batch must be a number"; exit 1;; esac
           case "$LR" in (*[!0-9.]*|'') echo "lr must be a number"; exit 1;; esac
           ./target/release/microtext train \
+            --size "$SIZE" \
             --data /tmp/prepared/train.txt \
             --val /tmp/prepared/val.txt \
-            --steps "$STEPS" --lr "$LR" --log-every 1000 \
+            --steps "$STEPS" --batch "$BATCH" --lr "$LR" --log-every 250 \
             --out model.bin
       - name: Generate samples
         run: |
           for prompt in "ছোট মডেল" "আমি বাংলায়" "The small model" "আজকের দিন" "We will build"; do
             echo "=== SAMPLE prompt: $prompt ==="
             ./target/release/microtext generate --model model.bin \
-              --prompt "$prompt" --tokens 120 --temperature 0.7 --seed 42
+              --prompt "$prompt" --tokens 160 --temperature 0.7 --seed 42
           done
           echo "=== SAMPLE greedy prompt: ছোট মডেল ==="
           ./target/release/microtext generate --model model.bin \
-            --prompt "ছোট মডেল" --tokens 120 --temperature 0 --seed 42
+            --prompt "ছোট মডেল" --tokens 160 --temperature 0 --seed 42
       - name: Upload trained model
         uses: actions/upload-artifact@v4
         with:
-          name: microtext-10k-model
+          name: microtext-${{ inputs.size }}-model
           path: model.bin
           retention-days: 30

@@ -3,9 +3,9 @@
 //! Zero dependencies. The autodiff tape, Adam optimizer, RNG and
 //! byte-level tokenizer are all hand-written in this crate.
 //!
-//! First milestone: a 10,016-parameter model that trains and generates.
-//! The config scales from there (more layers, wider `d_model`, longer
-//! context) without changing the code paths.
+//! Milestones: 10,016-parameter and 100,672-parameter presets, plus an
+//! experimental 100K variant (looped shared layers, mixed local/global
+//! heads) measured against the plain baseline. See `docs/research.md`.
 
 pub mod data;
 pub mod model;

@@ -4,7 +4,9 @@ A text-to-text model built **from scratch in Rust**. Zero dependencies:
 the autodiff tape, Adam optimizer, RNG, and tokenizer are all hand-written
 in this repo. No ML framework, no crates, nothing hidden.
 
-**First milestone: a 10K-parameter model** that trains and generates text.
+Milestones: **10K** done, **100K** now — with our own experimental
+variant measured against the plain baseline. We do not do it the way
+everyone does it; see [docs/research.md](docs/research.md).
 
 ## The scratch rule
 
@@ -35,20 +37,36 @@ being eaten by a `256 x 32` table.
 | **Total** | | **10,016** |
 
 Config: `d_model=32`, 1 layer, single-head causal attention, context 40
-bytes, MLP hidden 32, tanh activation, pre-norm RMSNorm, Adam with
+bytes, MLP hidden 32, SiLU activation, pre-norm RMSNorm, Adam with
 global-norm gradient clipping.
 
 Honest limit: 10K parameters learn the *shape* of text — letter patterns,
 common words, repeated phrases. It is a proof of the full pipeline
 (forward, backward, optimizer, sampling, save/load), not intelligence.
-Scaling is a config change, not a rewrite.
+
+## The 100K models (exactly 100,672 parameters each)
+
+Two presets, same parameter budget, measured against each other:
+
+- **`100k` baseline** — `d_model=64`, 2 layers, 4 attention heads,
+  context 192 bytes (~64 Bangla characters), MLP hidden 192, factorized
+  embedding rank 16, batch training with gradient accumulation,
+  warmup + cosine learning-rate schedule.
+- **`100k-exp` experimental** — same parameters, our own twist: the
+  2-layer stack is **looped twice with shared weights** (effective depth
+  4, depth without parameters) and **half the heads are local**
+  (48-byte window for spelling) while half stay global (meaning).
+
+Which one wins is decided by held-out `val_loss` at equal parameters,
+data, steps, and seed — not by fashion. Protocol and research notes:
+[docs/research.md](docs/research.md).
 
 ## Use
 
 ```sh
-cargo run --release -- info
+cargo run --release -- info --size 100k-exp
 cargo run --release -- prepare
-cargo run --release -- train --data data/prepared/train.txt --val data/prepared/val.txt --steps 2000 --out model.bin
+cargo run --release -- train --size 100k-exp --data data/prepared/train.txt --val data/prepared/val.txt --steps 2500 --batch 4 --out model.bin
 cargo run --release -- generate --model model.bin --prompt "ছোট মডেল" --tokens 128
 ```
 
@@ -105,9 +123,10 @@ deduplicated text in the two languages we want the model to speak.
 - `src/main.rs` — the CLI. Argument parsing by hand, like everything else.
 
 Tests prove the parts that matter: analytic gradients match numeric
-gradients, attention is causal (future bytes cannot leak into earlier
-positions), training actually reduces loss, save/load round-trips, and the
-parameter count is exactly 10,016.
+gradients (including multi-head, looped layers, and local heads),
+attention is causal (future bytes cannot leak into earlier positions),
+training actually reduces loss, save/load round-trips, and the parameter
+counts are exactly 10,016 and 100,672.
 
 ## CI: fast, nothing reruns without need
 
@@ -124,11 +143,13 @@ One job, one checkout, one toolchain, one cache:
 
 ## Roadmap
 
-1. **10K** (this): full pipeline proven end to end
-2. 100K: multi-head attention, batched windows, perplexity eval
-3. 1M: BPE tokenizer option, checkpoint resume, LR schedule
-4. 10M+: mmap dataset, parallel matmul, f16 weights
-5. Keep going: same code paths, bigger config, measured at every step
+1. **10K** (done): full pipeline proven end to end
+2. **100K** (now): multi-head attention, batching, LR schedule, and our
+   experimental looped/local-head variant vs the plain baseline
+3. Real Bangla+English data at scale (open license, local)
+4. 1M: gated decay mixing experiment, checkpoint resume, byte patching
+5. 10M+: parallel matmul, f16 weights, surprise memory experiment
+6. Keep going: measured at every step, our own way
 
 ## License
 

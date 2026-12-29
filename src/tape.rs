@@ -7,16 +7,42 @@
 #[derive(Clone)]
 enum Op {
     Leaf,
-    Embedding { w: usize, ids: Vec<usize> },
+    Embedding {
+        w: usize,
+        ids: Vec<usize>,
+    },
     Add(usize, usize),
-    AddBias { x: usize, b: usize },
-    RmsNorm { x: usize, g: usize },
+    AddBias {
+        x: usize,
+        b: usize,
+    },
+    RmsNorm {
+        x: usize,
+        g: usize,
+    },
     MatMul(usize, usize),
     MatMulBt(usize, usize),
-    Scale { x: usize, s: f32 },
+    Scale {
+        x: usize,
+        s: f32,
+    },
     Tanh(usize),
+    Silu(usize),
+    SliceCols {
+        x: usize,
+        start: usize,
+        width: usize,
+    },
+    ConcatCols(Vec<usize>),
     SoftmaxCausal(usize),
-    CrossEntropy { logits: usize, targets: Vec<usize> },
+    SoftmaxCausalWindow {
+        x: usize,
+        window: usize,
+    },
+    CrossEntropy {
+        logits: usize,
+        targets: Vec<usize>,
+    },
 }
 
 struct Node {
@@ -156,6 +182,49 @@ impl Tape {
         self.push(rows, cols, out, Op::Tanh(x))
     }
 
+    /// SiLU activation: `x * sigmoid(x)`.
+    pub fn silu(&mut self, x: usize) -> usize {
+        let (rows, cols) = self.shape(x);
+        let out: Vec<f32> = self.nodes[x]
+            .data
+            .iter()
+            .map(|v| v / (1.0 + (-v).exp()))
+            .collect();
+        self.push(rows, cols, out, Op::Silu(x))
+    }
+
+    /// Columns `start..start + width` of `x` (one attention head's slice).
+    pub fn slice_cols(&mut self, x: usize, start: usize, width: usize) -> usize {
+        let (rows, cols) = self.shape(x);
+        assert!(start + width <= cols, "slice_cols out of range");
+        let mut out = vec![0.0; rows * width];
+        for r in 0..rows {
+            let src = &self.nodes[x].data[r * cols + start..r * cols + start + width];
+            out[r * width..(r + 1) * width].copy_from_slice(src);
+        }
+        self.push(rows, width, out, Op::SliceCols { x, start, width })
+    }
+
+    /// Join matrices side by side; all must have the same row count.
+    pub fn concat_cols(&mut self, parts: &[usize]) -> usize {
+        assert!(!parts.is_empty(), "concat_cols needs at least one part");
+        let rows = self.nodes[parts[0]].rows;
+        let total_cols: usize = parts.iter().map(|&p| self.nodes[p].cols).sum();
+        let mut out = vec![0.0; rows * total_cols];
+        let mut offset = 0;
+        for &part in parts {
+            let (part_rows, part_cols) = self.shape(part);
+            assert_eq!(part_rows, rows, "concat_cols row mismatch");
+            for r in 0..rows {
+                let src = &self.nodes[part].data[r * part_cols..(r + 1) * part_cols];
+                let dst = r * total_cols + offset;
+                out[dst..dst + part_cols].copy_from_slice(src);
+            }
+            offset += part_cols;
+        }
+        self.push(rows, total_cols, out, Op::ConcatCols(parts.to_vec()))
+    }
+
     /// Row-wise softmax with a causal mask: row `i` only sees `j <= i`.
     pub fn softmax_causal(&mut self, x: usize) -> usize {
         let (rows, cols) = self.shape(x);
@@ -175,6 +244,30 @@ impl Tape {
             }
         }
         self.push(rows, cols, out, Op::SoftmaxCausal(x))
+    }
+
+    /// Causal softmax restricted to the last `window` positions: row `i`
+    /// only sees `j` in `[i + 1 - window, i]`. A local attention head.
+    pub fn softmax_causal_window(&mut self, x: usize, window: usize) -> usize {
+        let (rows, cols) = self.shape(x);
+        assert_eq!(rows, cols, "softmax_causal_window needs a square matrix");
+        assert!(window > 0, "window must be at least 1");
+        let mut out = vec![0.0; rows * cols];
+        for i in 0..rows {
+            let start = (i + 1).saturating_sub(window);
+            let row = &self.nodes[x].data[i * cols + start..i * cols + i + 1];
+            let max = row.iter().copied().fold(f32::NEG_INFINITY, f32::max);
+            let mut sum = 0.0;
+            for (offset, &value) in row.iter().enumerate() {
+                let e = (value - max).exp();
+                out[i * cols + start + offset] = e;
+                sum += e;
+            }
+            for j in start..=i {
+                out[i * cols + j] /= sum;
+            }
+        }
+        self.push(rows, cols, out, Op::SoftmaxCausalWindow { x, window })
     }
 
     /// Mean cross-entropy of `logits (t x vocab)` against `targets[t]`.
@@ -292,6 +385,42 @@ impl Tape {
                         .collect();
                     self.accum(x, &dx);
                 }
+                Op::Silu(x) => {
+                    let dx: Vec<f32> = dout
+                        .iter()
+                        .zip(&self.nodes[x].data)
+                        .map(|(d, v)| {
+                            let sigmoid = 1.0 / (1.0 + (-v).exp());
+                            d * sigmoid * (1.0 + v * (1.0 - sigmoid))
+                        })
+                        .collect();
+                    self.accum(x, &dx);
+                }
+                Op::SliceCols { x, start, width } => {
+                    let (rows, cols) = self.shape(x);
+                    let mut dx = vec![0.0; rows * cols];
+                    for r in 0..rows {
+                        for c in 0..width {
+                            dx[r * cols + start + c] += dout[r * width + c];
+                        }
+                    }
+                    self.accum(x, &dx);
+                }
+                Op::ConcatCols(parts) => {
+                    let (rows, total_cols) = self.shape(i);
+                    let mut offset = 0;
+                    for part in parts {
+                        let part_cols = self.nodes[part].cols;
+                        let mut dpart = vec![0.0; rows * part_cols];
+                        for r in 0..rows {
+                            for c in 0..part_cols {
+                                dpart[r * part_cols + c] = dout[r * total_cols + offset + c];
+                            }
+                        }
+                        self.accum(part, &dpart);
+                        offset += part_cols;
+                    }
+                }
                 Op::SoftmaxCausal(x) => {
                     let (rows, cols) = self.shape(x);
                     let y = self.nodes[i].data.clone();
@@ -302,6 +431,22 @@ impl Tape {
                             dot += dout[r * cols + c] * y[r * cols + c];
                         }
                         for c in 0..=r {
+                            dx[r * cols + c] = y[r * cols + c] * (dout[r * cols + c] - dot);
+                        }
+                    }
+                    self.accum(x, &dx);
+                }
+                Op::SoftmaxCausalWindow { x, window } => {
+                    let (rows, cols) = self.shape(x);
+                    let y = self.nodes[i].data.clone();
+                    let mut dx = vec![0.0; rows * cols];
+                    for r in 0..rows {
+                        let start = (r + 1).saturating_sub(window);
+                        let mut dot = 0.0;
+                        for c in start..=r {
+                            dot += dout[r * cols + c] * y[r * cols + c];
+                        }
+                        for c in start..=r {
                             dx[r * cols + c] = y[r * cols + c] * (dout[r * cols + c] - dot);
                         }
                     }
@@ -336,8 +481,10 @@ fn matmul(a: &[f32], ar: usize, ac: usize, b: &[f32], bc: usize) -> Vec<f32> {
             if aik == 0.0 {
                 continue;
             }
-            for j in 0..bc {
-                out[i * bc + j] += aik * b[k * bc + j];
+            let out_row = &mut out[i * bc..(i + 1) * bc];
+            let b_row = &b[k * bc..(k + 1) * bc];
+            for (o, bv) in out_row.iter_mut().zip(b_row) {
+                *o += aik * bv;
             }
         }
     }
@@ -368,8 +515,10 @@ fn matmul_tb(a: &[f32], ar: usize, ac: usize, b: &[f32], bc: usize) -> Vec<f32> 
             if aik == 0.0 {
                 continue;
             }
-            for j in 0..bc {
-                out[k * bc + j] += aik * b[i * bc + j];
+            let out_row = &mut out[k * bc..(k + 1) * bc];
+            let b_row = &b[i * bc..(i + 1) * bc];
+            for (o, bv) in out_row.iter_mut().zip(b_row) {
+                *o += aik * bv;
             }
         }
     }
