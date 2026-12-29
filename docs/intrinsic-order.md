@@ -61,8 +61,11 @@ guarantee measurable/square-integrable fixed-coordinate sections. `F` as `L^2` e
 not a pointwise function. Converse fails pointwise: `F = 1{x1=x2}` on
 `[0,1]^2` with Lebesgue product measure has all ANOVA components 0
 a.e. (`ord_ANOVA=0`) but mixed differences are nonzero
-(`ord_int=2`). ANOVA order is measure- and representative-dependent;
-intrinsic order here is pointwise. On finite domains with full-support
+(`ord_int=2`). ANOVA order is measure-dependent and invariant under changes of
+representative on null sets (it depends on the `L^2(μ)` equivalence
+class). Pointwise intrinsic order, in contrast, may change under
+such modifications: `F=0` and `G=1{x=y}` share an equivalence class
+and ANOVA order 0, but intrinsic orders 0 and 2. On finite domains with full-support
 measure, a.e. = everywhere and the orders coincide in maximum
 (components differ: anchored vs orthogonal).
 
@@ -235,7 +238,8 @@ no norm bound, free convex weights, anchor fixed throughout.
 ## 11. HOS-B1 minimum structural order theorem
 
 HOS-B1: structures contain `i`, every map essentially depends on
-`x_i`. Assumptions: `|X_i| ≥ 2` (else no map can depend on `x_i` and
+`x_i`, meaning some fixed other coordinates and `u≠v` in `X_i` give
+different map values. Assumptions: `|X_i| ≥ 2` (else no map can depend on `x_i` and
 no admissible representation exists at all), representation terms may
 repeat a structure with different maps, arbitrary maps, convex
 weights, no sharing/norm bound.
@@ -245,7 +249,8 @@ representable and `r_min^struct` equals the HOS-A formula:
 1 for zero/nonzero-constant, else `max_{T∈supp_int} |T ∪ {i}|`.
 Gap vs `ord_causal` is again in `{0,1}` with HOS-A's characterization.
 
-Proof. Lower bound: B1 terms are HOS-A terms. Construction: `M` anchored components, structures `S_T = T∪{i}`,
+Proof. Lower bound: B1 terms are HOS-A terms. Construction: `M = |P([i])| = 2^i` anchored components (zero
+components included in the count), structures `S_T = T∪{i}`,
 pairs `Φ_T^± = M·f_T ± λh(x_i)` with weights `1/(2M)` each, `h`
 nonconstant (exists since `|X_i|≥2`). A fixed `h` does not suffice:
 if `i∈T`, `f_T` may already contain `h(x_i)` and one side can lose
@@ -262,3 +267,13 @@ Caveats: without repeated structures the construction can fail
 Cancellation is exactly why anchored-component arguments do not
 directly characterize B1; essential dependence is a per-term
 property, not preserved under summation.
+
+## 12. Phase 1 baseline (frozen)
+
+HOS-A: universal representability, possible order gap.
+HOS-B1: universal representability (cancellation), same order
+formula as A. HOS-B2: restricted representability, zero gap for
+nonzero outputs. This document is the corrected Phase 1 baseline.
+Next: F1-F4 shared-map/normalization theorems (cancellation may not
+transfer), then literature audit against classical decomposition and
+constrained representation theory. No novelty claimed.
