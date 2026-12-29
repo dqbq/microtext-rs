@@ -14,12 +14,14 @@ on:
       - "docs/**"
       - "LICENSE"
       - ".gitignore"
+      - "data/topics-*.txt"
   pull_request:
     paths-ignore:
       - "**.md"
       - "docs/**"
       - "LICENSE"
       - ".gitignore"
+      - "data/topics-*.txt"
 
 permissions:
   contents: read
