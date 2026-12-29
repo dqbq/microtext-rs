@@ -45,3 +45,5 @@ cc -O2 -std=c11 -Wall -Wextra -o signed_q_ceng02 signed_q_ceng02.c
 ./signed_q_ceng02
 cc -O2 -std=c11 -Wall -Wextra -o perf_two_offset_ceng07 perf_two_offset_ceng07.c
 ./perf_two_offset_ceng07
+cc -O2 -std=c11 -Wall -Wextra -o perf_regime_sum_ceng08 perf_regime_sum_ceng08.c
+./perf_regime_sum_ceng08
