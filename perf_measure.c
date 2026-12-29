@@ -9,6 +9,7 @@
  * kappa, debt, state_bits are printed separately, never merged.
  * Synthetic only: no model, operator, or AGI claim.
  */
+#define _POSIX_C_SOURCE 199309L
 #include <stdio.h>
 #include <time.h>
 
