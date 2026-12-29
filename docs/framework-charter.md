@@ -1,6 +1,8 @@
 # Framework charter (user target, 2026-12-29)
 
-Target: build OUR framework, OUR formula set, prove it, test it.
+TARGET LOCKED (2026-12-29): revolutionary invention — making an AGI.
+Build OUR framework, OUR formula set, prove it, test it. Audit
+ everything we have: if anyone thought of it before, drop it too.
 Condition 8 stands: nothing anyone made before may be used in the
 model. Small file, ultimate intelligence.
 
