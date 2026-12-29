@@ -101,7 +101,14 @@ static unsigned lang_script_check(const char *tag,
             continue;
         }
         i += used;
-        if (cp >= 0x0980 && cp <= 0x09FF) bengali++;
+        /* Danda U+0964/U+0965 is Bangla sentence punctuation
+         * despite living in the Devanagari block, and ZWNJ/ZWJ
+         * U+200C/U+200D join Bangla conjuncts: all neutral.
+         * (First CI run 52627562082 caught the danda case:
+         * every good bn row flagged MIXED.) */
+        if (cp == 0x0964 || cp == 0x0965 ||
+            cp == 0x200C || cp == 0x200D) { /* neutral */ }
+        else if (cp >= 0x0980 && cp <= 0x09FF) bengali++;
         else if ((cp >= 'A' && cp <= 'Z') || (cp >= 'a' && cp <= 'z'))
             ascii_letter++;
         else if (cp >= 0x80) other_nonascii++;
