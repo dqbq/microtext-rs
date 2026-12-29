@@ -57,3 +57,5 @@ cc -O2 -std=c11 -Wall -Wextra -o factor_tag_check_data08 factor_tag_check_data08
 ./factor_tag_check_data08
 cc -O2 -std=c11 -Wall -Wextra -o overlap_norm_data06 overlap_norm_data06.c
 ./overlap_norm_data06
+cc -O2 -std=c11 -Wall -Wextra -o utf8_strict_ceng05 utf8_strict_ceng05.c
+./utf8_strict_ceng05
