@@ -31,7 +31,6 @@ theorem finite_witness_rigidity (b A q Q1 Q2 : Rat)
   -- against A ≠ 0 and Q2 - Q1 > 0.
   have e3 : A * (Q2 - Q1) = 0 := by
     have h : A * Q1 = A * Q2 := e1.symm.trans e2
-    rw [Rat.mul_sub]
     grind
   have hdiff : Q2 - Q1 ≠ 0 := by grind
   cases Rat.mul_eq_zero.mp e3 with
