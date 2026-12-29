@@ -1,6 +1,6 @@
 # HOS — Higher-Order Sequence Algebra
 
-## Formalization v0.5 — Canonical Representation Criterion (specification, no code)
+## Formalization v0.6 — notation and domain corrections (specification, no code)
 
 **FORMALIZATION UNDER REVIEW** — not frozen, not verified.
 
@@ -97,7 +97,8 @@ assumed), on a domain containing a grid
   arbitrary real `A_ij`. Representability holds under explicit
   conditions: fixed weights with `α_S ≥ α_min > 0` on the relevant
   order-1/order-2 structures, and admissible `Φ_S` including linear
-  maps of norm up to `max|A_ij|/α_min` (signed scale lives inside
+  maps of norm up to `max‖A_ij‖/α_min`, giving
+  `‖Φ_(j,i)‖ ≤ (sup‖A_ij‖/α_min)·B` on `‖x‖ ≤ B` (signed scale lives inside
   `Φ_S`, e.g. `Φ_(j,i)(x_j,x_i) = A_ij x_j / α_(j,i)`; identity via
   `Φ_{i} = x_i/α_{i}`, other terms zero). If some `α_S = 0`, weights
   are input-dependent, or `Φ` is norm-bounded by `M`, representability
@@ -106,7 +107,7 @@ assumed), on a domain containing a grid
   **Algebraic vs uniformly bounded representability are distinct.**
   Algebraic: for each finite operator, admissible maps exist as above.
   Uniformly bounded (A3-compatible): additionally requires
-  `sup_{n,i,j} |A_ij| < ∞` (else no uniform `M` exists) and uniformly
+  `sup_{n,i,j} ‖A_ij‖ < ∞` (operator norm; `A_ij` may be a matrix) (else no uniform `M` exists) and uniformly
   bounded structure-family size, since `α_S ≥ α_min > 0` with
   `Σα_S = 1` forces `|H_i| ≤ 1/α_min`. A6 claims the former in
   general and the latter only under those uniform bounds.
@@ -155,17 +156,21 @@ Corollaries and variants:
 
 - Magnitude/opposition information inside the kernel is unrecoverable
   from `y_i` alone, however bounded the output is.
-- Softmax weights add a second loss: invariance to constant logit
-  shifts removes absolute evidence strength.
+- Softmax weights add a second loss: `softmax(z + c·1) = softmax(z)`,
+  so absolute logit offset is unrecoverable from the weights. Calling
+  that offset "evidence strength" requires logit calibration and is
+  not claimed here.
 - Input-dependent weights make `A` generally nonlinear; there is no
   kernel in the linear sense and fibers are arbitrary level sets, not
-  affine subspaces. Correct non-injectivity statement: **for
-  continuous input-dependent aggregation weights, the aggregation map
-  cannot be injective on an open subset of `(R^d)^m` when `m ≥ 2`**
-  (invariance of domain: no continuous injection from an open subset
-  of `R^{md}` into `R^d` for `md > d`). Without continuity, this
-  dimension argument does not apply and non-injectivity must not be
-  claimed from it.
+  affine subspaces. The domain must be fixed before any dimension
+  argument: if weights depend on the whole sequence `X`, the
+  aggregation map is not determined by the interaction tuple alone.
+  Correct statement: **fix all external context and suppose the
+  weights define a continuous function of the interaction tuple
+  `v ∈ (R^d)^m`; then `A : (R^d)^m → R^d` cannot be injective on any
+  nonempty open subset when `m ≥ 2`** (invariance of domain). Without
+  continuity, or without fixing external context, this argument does
+  not apply and non-injectivity must not be claimed from it.
 
 | Property | Fixed weights | Input-dependent weights |
 | --- | --- | --- |
@@ -199,10 +204,15 @@ magnitude/opposition is the label.
 ## 6. Stability proposition (complete proof, sufficient conditions)
 
 **Assumptions.** (i) Each `H_i` is finite. (ii) Weights for `X` and
-`X'` are defined on the **same** structure index set `H_i`.
-(iii) Order at most `k`. (iv) Per-argument Lipschitz constant `L` and
-bound `M` are **uniform over all `n`, `i`, `S`** (A3, A4).
-(v) Inputs lie in the bounded domain `‖X‖_seq, ‖X'‖_seq ≤ B`.
+`X'` are defined on the **same** structure index set `H_i` (index
+alignment). (iii) Order at most `k`. (iv) Per-argument Lipschitz
+constant `L` and bound `M` are **uniform over all `n`, `i`, `S`**
+(A3, A4). (v) `X, X'` lie in the same bounded admissible domain
+`‖X‖_seq, ‖X'‖_seq ≤ B` — this is bounded-domain Lipschitz stability,
+not global stability. (vi) For input-dependent weights, `L_α` is
+uniform over all `n, i`; softmax alone does not provide `L_α` — the
+logit function's Lipschitz constant and input dependence must be
+controlled.
 
 **Proposition.** Under A1–A5a and (i)–(v):
 
@@ -271,18 +281,23 @@ window `w`):
 N(w,k) = Σ_{r=1}^{min(k,w)} C(w-1, r-1),   total ≤ n·N(w,k) = O(n·w^{k-1}) for fixed k
 ```
 
-This is a **count**, not computational cost. Actual cost multiplies by
-per-structure cost `C_Φ(r, d)` (projections, product, normalization)
-and a backward-pass constant factor:
+This is a **count**, not computational cost: `O(n·w^{k-1})` is an
+interaction-count upper bound for fixed `k` and proves no
+computational advantage by itself. Order-`r` interaction maps have
+order-dependent cost `C_Φ(r,d)`; forward cost is
 
 ```
-FLOPs ≈ n · N(w,k) · C_Φ(k,d) · (forward+backward factor)
+C_HOS = n · Σ_{r=1}^{min(k,w)} C(w-1, r-1) · C_Φ(r,d)
 ```
 
-Fair comparison requires the same window and resource budget for the
-comparator: local attention costs `O(n·w·d + n·d^2)` per layer.
-Comparing local HOS only with full `O(n^2)` attention is not a fair
-efficiency claim.
+plus, accounted separately: weight generation/normalization cost,
+aggregation cost, backward-pass cost, and memory traffic /
+intermediate storage. A single "forward+backward factor" is shorthand,
+not a rigorous complexity statement. Fair comparison with local
+attention (`O(n·w·d + n·d^2)` per layer) must put projection cost,
+head count, activation width, backward pass, and memory traffic in
+the same accounting on both sides; comparing only with full `O(n^2)`
+attention is not a fair efficiency claim.
 
 ## 9. Canonical decomposition: uniqueness conditional on existence (R-010)
 
@@ -334,40 +349,53 @@ break the setup entirely: `α_S(X)Φ_S(X_S)` is not a function of `X_S`
 alone.
 
 **Theorem (Canonical HOS Representation Criterion).** Fix a window
-`W`, position `i ∈ W`, a product measure `μ` on `X_W`, and a fixed
-finite admissible structure family `H_i`. Let `F ∈ L^2(μ)` be a
-square-integrable causal output function of `X_W`, with full ANOVA
-decomposition `F = Σ_{U⊆W} f_U(X_U)` (including the constant term
-`f_∅`), each `f_U` satisfying hierarchical orthogonality
-`E_μ[f_U | X_T] = 0` for all `T ⊊ U`. Then:
+`W`, position `i ∈ W`, a product probability measure `μ` on `X_W`, and
+a fixed finite admissible structure family `H_i` of ordered tuples
+(Definition 1). Structures are ordered tuples; ANOVA components are
+indexed by subsets — the two are not type-identical. Define the
+admissible ANOVA subset family
 
 ```
-F admits a canonical HOS decomposition over H_i
-    ⟺  f_U = 0 a.e. for every U ∉ H_i,
+A_i = { S̲ : S ∈ H_i },   S̲ = underlying set of tuple S.
 ```
 
-and when it exists the decomposition is unique `μ`-almost everywhere,
-with `Φ_S = f_S` for `S ∈ H_i`.
+Let `F ∈ L^2(μ; R^d)` be a square-integrable causal output function
+of `X_W` (vector-valued `L^2`; conditional expectation componentwise;
+scalar case is `d = 1`), with full ANOVA decomposition
+`F = Σ_{U⊆W} f_U(X_U)` (including constant term `f_∅ = E_μ[F]`), each
+`f_U` satisfying hierarchical orthogonality `E_μ[f_U | X_T] = 0` for
+all `T ⊊ U`. Then `F = Σ_{S∈H_i} Φ_S(X_{S̲})` with each `Φ_S`
+satisfying hierarchical orthogonality holds if and only if
+
+```
+f_U = 0 μ-a.e. for every U ⊆ W with U ∉ A_i,
+```
+
+and then the representation is unique `μ`-almost everywhere, with
+`Φ_S = f_{S̲}` a.e.
 
 **Proof.** ANOVA components are pairwise orthogonal in `L^2(μ)` by the
 independence argument above (for `U ≠ V`, some coordinate lies in one
 and not the other), so the full ANOVA decomposition is unique a.e.
-(⇒) If `F = Σ_{S∈H_i} Φ_S` with hierarchical orthogonality, extending
-by `Φ_U = 0` for `U ∉ H_i` yields an ANOVA decomposition of `F`; by
-uniqueness `f_U = Φ_U` on `H_i` and `f_U = 0` off it. (⇐) If
-`f_U = 0` for all `U ∉ H_i`, then `F = Σ_{S∈H_i} f_S` a.e. and the
-`f_S` satisfy hierarchical orthogonality, giving a canonical HOS
-decomposition; uniqueness follows from the conditional uniqueness
-proposition. ∎
+(⇒) If `F = Σ_{S∈H_i} Φ_S(X_{S̲})` with hierarchical orthogonality,
+extending by zero on subsets outside `A_i` yields an ANOVA
+decomposition of `F`; by uniqueness `f_{S̲} = Φ_S` on `A_i` and
+`f_U = 0` off it. (⇐) If `f_U = 0` for all `U ∉ A_i`, then
+`F = Σ_{S∈H_i} f_{S̲}` a.e. and the components satisfy hierarchical
+orthogonality, giving a canonical HOS decomposition; uniqueness
+follows from the conditional uniqueness proposition. ∎
 
-**Boundary reading.** The condition `U ∉ H_i` covers three distinct
+**Boundary reading.** The condition `U ∉ A_i` covers three distinct
 exclusions: subsets not containing `i`; subsets containing `i` but
 exceeding the order limit `k` (e.g. `W={1,2,3,4}`, `i=4`, `k=2`:
 `{1,2,4}` contains `i` yet is inadmissible); and subsets containing
 `i` within order but absent from the family for other reasons
 (window shape, offset pattern). Vanishing of non-`i` components alone
-is **not** sufficient. The constant term requires `∅ ∈ H_i` or
-`E_μ[F] = 0`. Equality is `L^2`/a.e.; pointwise-everywhere versions
+is **not** sufficient. Constant term: every structure contains `i`
+(Definition 1), so `∅ ∉ A_i` necessarily; canonical representation
+therefore **requires `f_∅ = E_μ[F] = 0`**. Keeping a constant term
+would require changing Definition 1 to admit an empty structure — a
+formalism change, not a free option. Equality is `L^2`/a.e.; pointwise-everywhere versions
 need extra regularity (e.g. continuity plus full support). This
 theorem is the Chapter 1 boundary: it says exactly which sequence
 operators admit canonical HOS representation and which do not.
@@ -384,11 +412,11 @@ counterexample instance before it is used in any proof.
 | Axiom absent | Possible failure mode |
 | --- | --- |
 | A1 causality | Future-dependent operator: valid as a function, unsuitable for causal generation (train/test mismatch). |
-| A2 position-awareness (invariance instead) | If representation is truly permutation-invariant, anagram configurations in a window are indistinguishable at that structure; order information lost. |
+| A2 position-awareness (invariance instead) | If representation is truly permutation-invariant and no positional signal recovers order, anagram configurations may become indistinguishable at that structure. |
 | A2 parameter sharing | Parameters *may* grow with sequence length and length generalization *may* fail; not inevitable if another sharing scheme is used. |
 | A3 boundedness | Product interactions grow like `B^r`; other unbounded interactions may behave differently. |
 | A4 Lipschitz | Discontinuous interactions *can* cause training instability; discontinuity alone does not make all training unstable. |
-| A5a normalization | Output scale *can* grow with `|H_i|`, depending on aggregation rule and term count. |
+| A5a normalization | Output scale *can* grow with the number of structures, depending on aggregation rule and term count. |
 | A6 identity inclusion | If defined as pure order-≥3, copy/simple aggregation is not representable (vanishes when any factor is zero). |
 
 ## 11. Proof obligations before implementation
