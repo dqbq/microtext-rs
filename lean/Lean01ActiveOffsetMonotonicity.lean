@@ -96,7 +96,7 @@ theorem lean01_active_pair_iff {q q' : Rat} {A : Rat -> Rat} :
   · intro h
     exact ⟨h.1.1, h.2.1, h.1.2⟩
   · intro h
-    exact ⟨⟨h.1, h.3⟩, ⟨h.2.1, h.3⟩⟩
+    exact ⟨⟨h.1, h.2.2⟩, ⟨h.2.1, h.2.2⟩⟩
 
 /- Concrete witness: constant-1 target is active at q = 1,
     hence by monotonicity at q = 2, and q = 1/2 is a smaller
