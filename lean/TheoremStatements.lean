@@ -100,8 +100,8 @@ theorem one_active_offset_representable (A q : Rat)
     (hact : ActiveOffset q (fun _ => A)) :
     ∃ b, b * (q / q) = A := by
   refine ⟨A, ?_⟩
-  rw [Rat.div_self (Rat.ne_of_gt hact.1)]
-  grind
+  have hqne : q ≠ 0 := Rat.ne_of_gt hact.1
+  field_simp
 
 /- The bound stated as a Prop over two slots, so downstream
     statements cite one name instead of restating hypotheses. -/
