@@ -53,3 +53,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean01TwoOffset.lean
           ~/.elan/bin/lean lean/Lean08QWeightBoundary.lean
           ~/.elan/bin/lean lean/Lean09CancellationUniqueness.lean
+          ~/.elan/bin/lean lean/Lean10KernelParametrisation.lean
