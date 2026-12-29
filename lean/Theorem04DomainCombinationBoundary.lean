@@ -126,7 +126,7 @@ theorem union_admission_side_not_determined :
       (Union (fun B => B = fun _ x => x)
         (fun B => B = fun _ x => x + x))
       (fun _ x => x + x)
-    ∧ ¬ (fun B => B = fun _ x => x) (fun _ x => x + x) := by
+    ∧ ¬ ((fun _ x => x + x : Nat → Rat → Rat) = fun _ x => x) := by
   constructor
   · exact admitted_union_right singleton_id_packaged
       ⟨singleton_double_packaged, rfl⟩
@@ -198,11 +198,10 @@ theorem inter_admission_not_split :
         have hB'' : (B = (fun _ x => x) ∨ B = marker)
             ∧ (B = fun _ x => x) := hB
         obtain ⟨hB | hB, hB'⟩ := hB''
-        · rw [hB]
+        · subst hB
           intro i j x
           rfl
-        · rw [hB'] at hB
-          rw [hB]
+        · subst hB'
           intro i j x
           rfl
       · exact ⟨fun _ x => x, Or.inl rfl, rfl⟩
