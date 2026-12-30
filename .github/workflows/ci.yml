@@ -133,3 +133,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean19ReplicateBoundary.lean
           ~/.elan/bin/lean lean/Theorem28IntervalTouchingBoundary.lean
           ~/.elan/bin/lean lean/Theorem29SuccessorStepBoundary.lean
+          ~/.elan/bin/lean lean/Lean20RangeBoundary.lean

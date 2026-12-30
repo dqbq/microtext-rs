@@ -155,3 +155,4 @@ cc -O2 -std=c11 -Wall -Wextra -o replicate_witness_lean19 replicate_witness_lean
 cc -O2 -std=c11 -Wall -Wextra -o interval_touching_witness_theorem28 interval_touching_witness_theorem28.c && ./interval_touching_witness_theorem28
 cc -O2 -std=c11 -Wall -Wextra -o successor_step_witness_theorem29 successor_step_witness_theorem29.c && ./successor_step_witness_theorem29
 cc -O2 -std=c11 -Wall -Wextra -o percentage_wording_audit20 percentage_wording_audit20.c && ./percentage_wording_audit20
+cc -O2 -std=c11 -Wall -Wextra -o range_witness_lean20 range_witness_lean20.c && ./range_witness_lean20
