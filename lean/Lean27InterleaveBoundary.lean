@@ -100,7 +100,7 @@ theorem lean27LenInterleave (xs ys : List Nat) :
   induction xs generalizing ys with
   | nil =>
     rw [lean27InterleaveNilLeft]
-    rfl
+    simp [lean27Len]
   | cons x xs ih =>
     cases ys with
     | nil =>
