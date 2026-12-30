@@ -24,7 +24,7 @@
  *                      value replaced, entry promoted, size
  *                      unchanged, never an eviction),
  *                    3 inserted by evicting the LRU entry
- *                      (*evicted_key/*evicted_value set to the
+ *                      (evicted key/value out-params set to the
  *                      evicted pair; eviction is never silent),
  *                   -1 refused (NULL cache or evicted out-params,
  *                      or corrupted state; nothing mutated and
