@@ -101,7 +101,7 @@ theorem additive_bounded_iff_zero {f : Nat -> Nat} (h : Additive f) :
   · intro hb
     exact additive_bounded_eq_zero h hb
   · intro hz
-    exact ⟨0, fun n => by rw [hz n]⟩
+    exact ⟨0, fun n => by rw [hz n]; exact Nat.le_refl 0⟩
 
 /-- Sharpness, additivity alone: the identity is additive. -/
 theorem id_additive : Additive (fun n : Nat => n) :=
@@ -124,6 +124,7 @@ theorem id_not_blind : ¬ Blind (fun n : Nat => n) := by
 /-- Sharpness, additivity alone: doubling is additive. -/
 theorem doubling_additive : Additive (fun n : Nat => 2 * n) := by
   intro a b
+  show 2 * (a + b) = 2 * a + 2 * b
   omega
 
 /-- Sharpness, additivity alone: doubling is not bounded. -/
