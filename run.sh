@@ -153,3 +153,4 @@ cc -O2 -std=c11 -Wall -Wextra -o bounded_deque_ceng14 bounded_deque_ceng14.c && 
 cc -O2 -std=c11 -Wall -Wextra -o weekday_parity_gate_data14 weekday_parity_gate_data14.c && ./weekday_parity_gate_data14
 cc -O2 -std=c11 -Wall -Wextra -o replicate_witness_lean19 replicate_witness_lean19.c && ./replicate_witness_lean19
 cc -O2 -std=c11 -Wall -Wextra -o interval_touching_witness_theorem28 interval_touching_witness_theorem28.c && ./interval_touching_witness_theorem28
+cc -O2 -std=c11 -Wall -Wextra -o successor_step_witness_theorem29 successor_step_witness_theorem29.c && ./successor_step_witness_theorem29
