@@ -91,7 +91,8 @@ theorem lean11_rot_fixed_iff {α : Type} (p : α × α × α) :
     exact ⟨h1.symm, h2.symm⟩
   · intro h
     obtain ⟨a, b, c⟩ := p
-    obtain ⟨hab, hbc⟩ := h
+    have hab : a = b := h.1
+    have hbc : b = c := h.2
     subst hab
     subst hbc
     rfl
