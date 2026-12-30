@@ -106,7 +106,7 @@ theorem cong_powN {m a b : Nat} (h : Cong m a b) :
 theorem cong_mul_self_zero (m k : Nat) :
     Cong m (m * k) 0 := by
   show (m * k) % m = 0 % m
-  rw [Nat.mul_mod_left, Nat.zero_mod]
+  rw [Nat.mul_mod_right, Nat.zero_mod]
 
 /-- Adding any multiple of `m` changes nothing. -/
 theorem cong_add_mul_self (m a k : Nat) :
