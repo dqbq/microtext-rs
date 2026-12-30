@@ -243,3 +243,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem104DodecagonalPyramidalBoundary.lean
           ~/.elan/bin/lean lean/Theorem101CenteredIcosagonalBoundary.lean
           ~/.elan/bin/lean lean/Theorem103CenteredIcosihenagonalBoundary.lean
+          ~/.elan/bin/lean lean/Theorem105CenteredIcosikaidigonalBoundary.lean
