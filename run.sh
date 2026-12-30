@@ -254,5 +254,6 @@ cc -O2 -std=c11 -Wall -Wextra -o s10_upu_strict_ceng43 s10_upu_strict_ceng43.c &
 cc -O2 -std=c11 -Wall -Wextra -o properties_strict_data42 properties_strict_data42.c && ./properties_strict_data42
 cc -O2 -std=c11 -Wall -Wextra -o flawless_wording_audit51 flawless_wording_audit51.c && ./flawless_wording_audit51
 cc -O2 -std=c11 -Wall -Wextra -o isrc_strict_ceng44 isrc_strict_ceng44.c && ./isrc_strict_ceng44
+cc -O2 -std=c11 -Wall -Wextra -o iswc_strict_ceng45 iswc_strict_ceng45.c && ./iswc_strict_ceng45
 cc -O2 -std=c11 -Wall -Wextra -o mailmap_strict_data43 mailmap_strict_data43.c && ./mailmap_strict_data43
 cc -O2 -std=c11 -Wall -Wextra -o seamless_wording_audit52 seamless_wording_audit52.c && ./seamless_wording_audit52
