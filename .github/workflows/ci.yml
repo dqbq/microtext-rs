@@ -153,6 +153,7 @@ jobs:
           ~/.elan/bin/lean lean/Lean28IntersperseBoundary.lean
           ~/.elan/bin/lean lean/Lean29DedupBoundary.lean
           ~/.elan/bin/lean lean/Lean30RemoveFirstBoundary.lean
+          ~/.elan/bin/lean lean/Lean31InsertAtBoundary.lean
           ~/.elan/bin/lean lean/Theorem40FactorialBoundary.lean
           ~/.elan/bin/lean lean/Theorem41TriangularBoundary.lean
           ~/.elan/bin/lean lean/Theorem42SquareBoundary.lean
