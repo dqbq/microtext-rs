@@ -113,7 +113,8 @@ theorem lean29DedupPairSame (x : Nat) :
 theorem lean29DedupPairDistinct (x y : Nat)
     (h : x ≠ y) :
     lean29Dedup [x, y] = [x, y] := by
-  simp [lean29Dedup, lean29DedupFrom, lean29MemB, h]
+  have h' : y ≠ x := fun e => h e.symm
+  simp [lean29Dedup, lean29DedupFrom, lean29MemB, h']
 
 /- An entry already seen is dropped, whatever
     follows it. -/
@@ -136,11 +137,11 @@ theorem lean29MemFromDedupFrom (seen : List Nat)
     intro hy
     by_cases h : lean29MemB x seen = true
     · simp only [lean29DedupFrom, h, if_true] at hy
-      exact Or.inr (ih hy)
+      exact Or.inr (ih (seen := seen) hy)
     · simp only [lean29DedupFrom, h, if_false] at hy
       cases hy with
       | inl hy => exact Or.inl hy
-      | inr hy => exact Or.inr (ih hy)
+      | inr hy => exact Or.inr (ih (seen := x :: seen) hy)
 
 /- Every input member is either already seen or
     survives into the output: dedup loses no
@@ -160,12 +161,12 @@ theorem lean29MemToDedupFrom (seen : List Nat)
       | inl hy =>
         subst hy
         exact Or.inl ((lean29MemBIff y seen).mp h)
-      | inr hy => exact ih hy
+      | inr hy => exact ih (seen := seen) hy
     · simp only [lean29DedupFrom, h, if_false]
       cases hy with
       | inl hy => exact Or.inr (Or.inl hy)
       | inr hy =>
-        cases ih hy with
+        cases ih (seen := x :: seen) hy with
         | inl hy =>
           cases hy with
           | inl hy => exact Or.inr (Or.inl hy)
@@ -197,7 +198,8 @@ theorem lean29LenDedupFromLe (seen : List Nat)
       have hle := ih (seen := seen)
       simp only [lean29Len]
       omega
-    · simp only [lean29DedupFrom, h, if_false]
+    · simp only [lean29DedupFrom, h, Bool.false_eq_true,
+        if_false]
       have hle := ih (seen := x :: seen)
       simp only [lean29Len]
       omega
