@@ -144,6 +144,7 @@ theorem perrin_add_three_growth (n : Nat) :
   show perrin (n + 1) + 2 <= perrin (n + 1 + 3)
   rw [perrin_add_three (n + 1)]
   have h2 := two_le_perrin_add_two n
+  show perrin (n + 1) + 2 <= perrin (n + 2) + perrin (n + 1)
   omega
 
 /-- Unboundedness along indices `3 * (k + 1)`: each
