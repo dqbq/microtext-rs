@@ -85,7 +85,7 @@ theorem clamp_witnesses :
     clamp 10 20 21 = clamp 10 20 999 ∧
     clamp 10 20 0 = 10 ∧ clamp 10 20 999 = 20 ∧
     clamp 10 20 15 = 15 ∧ (0 : Nat) ≠ 9 ∧ (21 : Nat) ≠ 999 := by
-  unfold clamp; (try split) <;> (try split) <;> (try split) <;> (try split) <;> (try split) <;> (try split) <;> (try split) <;> (try split) <;> omega
+  decide
 
 /-- Non-injectivity in general form: any two values at or below
     `lo` are identified, and any two at or above `hi` are. -/
