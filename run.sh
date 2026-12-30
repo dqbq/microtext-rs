@@ -214,6 +214,7 @@ cc -O2 -std=c11 -Wall -Wextra -o isbn13_strict_ceng30 isbn13_strict_ceng30.c && 
 cc -O2 -std=c11 -Wall -Wextra -o metric_wording_audit36 metric_wording_audit36.c && ./metric_wording_audit36
 cc -O2 -std=c11 -Wall -Wextra -o tsv_field_count_strict_data30 tsv_field_count_strict_data30.c && ./tsv_field_count_strict_data30
 cc -O2 -std=c11 -Wall -Wextra -o luhn_strict_ceng31 luhn_strict_ceng31.c && ./luhn_strict_ceng31
+cc -O2 -std=c11 -Wall -Wextra -o iban_mod97_strict_ceng32 iban_mod97_strict_ceng32.c && ./iban_mod97_strict_ceng32
 cc -O2 -std=c11 -Wall -Wextra -o speedup_wording_audit37 speedup_wording_audit37.c && ./speedup_wording_audit37
 cc -O2 -std=c11 -Wall -Wextra -o csv_quoting_strict_data31 csv_quoting_strict_data31.c && ./csv_quoting_strict_data31
 cc -O2 -std=c11 -Wall -Wextra -o latency_wording_audit38 latency_wording_audit38.c && ./latency_wording_audit38
