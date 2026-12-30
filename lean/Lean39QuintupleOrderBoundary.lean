@@ -155,7 +155,7 @@ theorem lean39NeOfLt5 {a b : lean39Quint}
     (h : lean39Lt5 a b) : a ≠ b := by
   intro heq
   subst heq
-  exact lean39Lt5Irrefl b h
+  exact lean39Lt5Irrefl _ h
 
 /- The coordinate sum is strictly smaller under Lt5. -/
 theorem lean39Sum5LtOfLt5 {a b : lean39Quint}
