@@ -222,3 +222,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem88CenteredTridecagonalBoundary.lean
           ~/.elan/bin/lean lean/Theorem89CenteredTetradecagonalBoundary.lean
           ~/.elan/bin/lean lean/Theorem90SquarePyramidalBoundary.lean
+          ~/.elan/bin/lean lean/Theorem92CenteredPentadecagonalBoundary.lean
