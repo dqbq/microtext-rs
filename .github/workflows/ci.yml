@@ -118,3 +118,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean14MapBoundary.lean
           ~/.elan/bin/lean lean/Theorem19InvolutionBoundary.lean
           ~/.elan/bin/lean lean/Theorem18AntitoneBoundary.lean
+          ~/.elan/bin/lean lean/Theorem20MonotonePeriodicBoundary.lean

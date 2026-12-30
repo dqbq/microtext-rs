@@ -129,3 +129,4 @@ cc -O2 -std=c11 -Wall -Wextra -o antitone_witness_theorem18 antitone_witness_the
 cc -O2 -std=c11 -Wall -Wextra -o bounded_arena_ceng10 bounded_arena_ceng10.c && ./bounded_arena_ceng10
 cc -O2 -std=c11 -Wall -Wextra -o existence_construction_audit16 existence_construction_audit16.c && ./existence_construction_audit16
 cc -O2 -std=c11 -Wall -Wextra -o sentence_count_parity_gate_data10 sentence_count_parity_gate_data10.c && ./sentence_count_parity_gate_data10
+cc -O2 -std=c11 -Wall -Wextra -o monotone_periodic_witness_theorem20 monotone_periodic_witness_theorem20.c && ./monotone_periodic_witness_theorem20
