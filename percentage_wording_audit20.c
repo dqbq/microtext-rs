@@ -43,7 +43,7 @@
  * nearest bp"; ties at exactly half a bp are accepted either
  * way. Extra reported evidence never hurts (checked).
  * Exhaustive grid: 4 wordings x 5 old x 5 new x 9 claimed x
- * 7 num/den pairs x 8 evidence masks x novel (50400 rows)
+ * 7 num/den pairs x 8 evidence masks x novel (100800 rows)
  * against an oracle that restates the rules with an interval
  * form of the rounding check, plus hand-computed fixtures.
  * Distinct from audit-19 (statistical-significance language),
@@ -333,8 +333,8 @@ int main(void)
             }
         }
     }
-    if (rows != 50400) {
-        printf("FAIL row count %d want 50400\n", rows);
+    if (rows != 100800) {
+        printf("FAIL row count %d want 100800\n", rows);
         failures++;
     }
 
