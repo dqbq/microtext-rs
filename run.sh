@@ -159,3 +159,4 @@ cc -O2 -std=c11 -Wall -Wextra -o range_witness_lean20 range_witness_lean20.c && 
 cc -O2 -std=c11 -Wall -Wextra -o bounded_lru_ceng15 bounded_lru_ceng15.c && ./bounded_lru_ceng15
 cc -O2 -std=c11 -Wall -Wextra -o average_wording_audit21 average_wording_audit21.c && ./average_wording_audit21
 cc -O2 -std=c11 -Wall -Wextra -o clock_time_parity_gate_data15 clock_time_parity_gate_data15.c && ./clock_time_parity_gate_data15
+cc -O2 -std=c11 -Wall -Wextra -o exponential_cauchy_witness_theorem30 exponential_cauchy_witness_theorem30.c && ./exponential_cauchy_witness_theorem30
