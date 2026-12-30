@@ -299,3 +299,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem145CenteredTetracontaheptagonalBoundary.lean
           ~/.elan/bin/lean lean/Theorem147DerangementBoundary.lean
           ~/.elan/bin/lean lean/Theorem148TelephoneBoundary.lean
+          ~/.elan/bin/lean lean/Theorem150JacobsthalLucasBoundary.lean
