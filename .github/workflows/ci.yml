@@ -208,4 +208,5 @@ jobs:
           ~/.elan/bin/lean lean/Theorem78ModularCongruenceBoundary.lean
           ~/.elan/bin/lean lean/Theorem79CenteredNonagonalBoundary.lean
           ~/.elan/bin/lean lean/Theorem80CommonMultipleBoundary.lean
+          ~/.elan/bin/lean lean/Theorem81CenteredHendecagonalBoundary.lean
           ~/.elan/bin/lean lean/Theorem82AbundantDeficientBoundary.lean
