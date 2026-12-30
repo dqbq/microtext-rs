@@ -188,3 +188,4 @@ cc -O2 -std=c11 -Wall -Wextra -o length_parity_gate_data21 length_parity_gate_da
 cc -O2 -std=c11 -Wall -Wextra -o forecast_wording_audit27 forecast_wording_audit27.c && ./forecast_wording_audit27
 cc -O2 -std=c11 -Wall -Wextra -o decimal_strict_ceng22 decimal_strict_ceng22.c && ./decimal_strict_ceng22
 cc -O2 -std=c11 -Wall -Wextra -o area_parity_gate_data22 area_parity_gate_data22.c && ./area_parity_gate_data22
+cc -O2 -std=c11 -Wall -Wextra -o conditional_forecast_wording_audit28 conditional_forecast_wording_audit28.c && ./conditional_forecast_wording_audit28
