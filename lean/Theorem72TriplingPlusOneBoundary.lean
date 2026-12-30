@@ -86,7 +86,8 @@ theorem pow_three_le_tri (n : Nat) :
 theorem tri_lt_two_mul_pow_three (n : Nat) :
     tri n < 2 * 3 ^ n := by
   have h := two_mul_tri_add_one n
-  have hpos : 0 < 3 ^ n := Nat.pow_pos (by decide) n
+  have hpos : 0 < 3 ^ n :=
+    Nat.pow_pos (show (0 : Nat) < 3 by decide)
   omega
 
 /-- Boundary: every value is congruent to 1 mod 3.  The
