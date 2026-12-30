@@ -129,6 +129,7 @@ theorem jac_strict_step (n : Nat) :
     jac (n + 2) < jac (n + 3) := by
   show jac (n + 2) < jac ((n + 1) + 2)
   rw [jac_succ_succ (n + 1)]
+  have heq : jac (n + 1 + 1) = jac (n + 2) := rfl
   have hpos := jac_succ_pos n; omega
 
 /-- Adding to the index never decreases the
@@ -164,6 +165,7 @@ theorem jac_lower (k : Nat) :
     show k + 1 + 1 <= jac (k + 3)
     show k + 1 + 1 <= jac ((k + 1) + 2)
     rw [jac_succ_succ (k + 1)]
+    have heq : jac (k + 1 + 1) = jac (k + 2) := rfl
     have hpos := jac_succ_pos k; omega
 
 /-- Values grow without bound. -/
