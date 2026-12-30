@@ -178,3 +178,4 @@ cc -O2 -std=c11 -Wall -Wextra -o extremal_wording_audit24 extremal_wording_audit
 cc -O2 -std=c11 -Wall -Wextra -o bounded_varint_ceng18 bounded_varint_ceng18.c && ./bounded_varint_ceng18
 cc -O2 -std=c11 -Wall -Wextra -o crc32_ceng19 crc32_ceng19.c && ./crc32_ceng19
 cc -O2 -std=c11 -Wall -Wextra -o find_witness_lean24 find_witness_lean24.c && ./find_witness_lean24
+cc -O2 -std=c11 -Wall -Wextra -o majority_wording_audit25 majority_wording_audit25.c && ./majority_wording_audit25
