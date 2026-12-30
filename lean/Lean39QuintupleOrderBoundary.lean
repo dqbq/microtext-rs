@@ -36,7 +36,7 @@
     all definitions here are from scratch. -/
 
 /- Own quintuple type: five Nat coordinates. -/
-def lean39Quint : Type :=
+abbrev lean39Quint : Type :=
   Nat × Nat × Nat × Nat × Nat
 
 /- Own componentwise strict order: every coordinate strict. -/
