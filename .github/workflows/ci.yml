@@ -255,3 +255,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem107CenteredIcosikaitrigonalBoundary.lean
           ~/.elan/bin/lean lean/Theorem109CenteredIcosikaitetragonalBoundary.lean
           ~/.elan/bin/lean lean/Theorem111CenteredIcosikaipentagonalBoundary.lean
+          ~/.elan/bin/lean lean/Theorem113CenteredIcosikaihexagonalBoundary.lean
