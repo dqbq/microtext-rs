@@ -153,4 +153,5 @@ jobs:
           ~/.elan/bin/lean lean/Theorem41TriangularBoundary.lean
           ~/.elan/bin/lean lean/Theorem42SquareBoundary.lean
           ~/.elan/bin/lean lean/Theorem43FibonacciBoundary.lean
+          ~/.elan/bin/lean lean/Theorem44Pow2Boundary.lean
           ~/.elan/bin/lean lean/Theorem45CountdownBoundary.lean
