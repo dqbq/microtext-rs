@@ -198,3 +198,4 @@ cc -O2 -std=c11 -Wall -Wextra -o maturity_wording_audit30 maturity_wording_audit
 cc -O2 -std=c11 -Wall -Wextra -o energy_parity_gate_data25 energy_parity_gate_data25.c && ./energy_parity_gate_data25
 cc -O2 -std=c11 -Wall -Wextra -o anonymity_wording_audit31 anonymity_wording_audit31.c && ./anonymity_wording_audit31
 cc -O2 -std=c11 -Wall -Wextra -o uuid_strict_ceng25 uuid_strict_ceng25.c && ./uuid_strict_ceng25
+cc -O2 -std=c11 -Wall -Wextra -o power_parity_gate_data26 power_parity_gate_data26.c && ./power_parity_gate_data26
