@@ -5,7 +5,7 @@
  * owner last #328, owner approved whole team / everyone pushes and
  * clone work/push despite flags 2026-12-30.
  *
- * Why: the data/*.md curriculum files are prose; nothing in CI
+ * Why: the curriculum files under data/ are prose; nothing in CI
  * checks that a curriculum row is well-formed before it could be
  * fed to training. A row with a duplicated id, a Bangla sentence
  * accidentally typed in Latin letters, an English sentence with a
