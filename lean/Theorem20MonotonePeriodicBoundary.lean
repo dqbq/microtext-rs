@@ -155,7 +155,7 @@ theorem not_strictDec_periodic {f : Nat -> Nat} {p : Nat}
     and period-0, yet not constant. The p > 0 hypothesis in
     (1) cannot be dropped. -/
 theorem idNat_nondec : NonDec idNat :=
-  fun i j hij => hij
+  fun _i _j hij => hij
 
 theorem idNat_periodic_zero : PeriodicWith 0 idNat :=
   fun i => by simp [idNat]
@@ -199,12 +199,14 @@ theorem idNat_no_positive_period {p : Nat} (hp : 0 < p) :
 theorem constant_nondec {f : Nat -> Nat} (h : Constant f) :
     NonDec f := by
   intro i j _
-  rw [h i j]
+  have hij : f i = f j := h i j
+  omega
 
 theorem constant_noninc {f : Nat -> Nat} (h : Constant f) :
     NonInc f := by
   intro i j _
-  rw [h j i]
+  have hji : f j = f i := h j i
+  omega
 
 theorem constant_periodic {f : Nat -> Nat} (h : Constant f)
     (p : Nat) : PeriodicWith p f :=
