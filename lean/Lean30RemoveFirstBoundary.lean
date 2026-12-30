@@ -147,7 +147,6 @@ theorem lean30LenRemoveFirstOfMem (x : Nat)
     · subst hxy
       rw [lean30RemoveFirstHeadMatch]
       simp only [lean30Len]
-      omega
     · have hmem : lean30Mem x xs := by
         cases h with
         | inl e => exact absurd e hxy
