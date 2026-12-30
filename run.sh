@@ -231,3 +231,4 @@ cc -O2 -std=c11 -Wall -Wextra -o certainty_wording_audit42 certainty_wording_aud
 cc -O2 -std=c11 -Wall -Wextra -o dotenv_strict_data35 dotenv_strict_data35.c && ./dotenv_strict_data35
 cc -O2 -std=c11 -Wall -Wextra -o realtime_wording_audit43 realtime_wording_audit43.c && ./realtime_wording_audit43
 cc -O2 -std=c11 -Wall -Wextra -o isbn10_strict_ceng36 isbn10_strict_ceng36.c && ./isbn10_strict_ceng36
+cc -O2 -std=c11 -Wall -Wextra -o gitconfig_strict_data36 gitconfig_strict_data36.c && ./gitconfig_strict_data36
