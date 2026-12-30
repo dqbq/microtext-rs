@@ -275,3 +275,4 @@ cc -O2 -std=c11 -Wall -Wextra -o futureproof_wording_audit58 futureproof_wording
 cc -O2 -std=c11 -Wall -Wextra -o gtin8_strict_ceng50 gtin8_strict_ceng50.c && ./gtin8_strict_ceng50
 cc -O2 -std=c11 -Wall -Wextra -o security_txt_strict_data49 security_txt_strict_data49.c && ./security_txt_strict_data49
 cc -O2 -std=c11 -Wall -Wextra -o ads_txt_strict_data50 ads_txt_strict_data50.c && ./ads_txt_strict_data50
+cc -O2 -std=c11 -Wall -Wextra -o gln_strict_ceng51 gln_strict_ceng51.c && ./gln_strict_ceng51
