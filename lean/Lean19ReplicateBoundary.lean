@@ -120,7 +120,6 @@ theorem lean19rep_value_of_pos {n x y : Nat}
   | succ n =>
       have h' : x :: lean19Rep n x = y :: lean19Rep n y := h
       injection h' with hhead _
-      exact hhead
 
 /- At count zero the value collapses: distinct
     values give the same empty replicate, so the
@@ -173,7 +172,7 @@ theorem lean19rep_eq_rep_iff (m n x y : Nat) :
     rw [lean19len_rep, lean19len_rep] at hlen
     refine ⟨hlen, ?_⟩
     cases hm : m with
-    | zero => exact Or.inl hm
+    | zero => exact Or.inl rfl
     | succ k =>
         refine Or.inr ?_
         apply lean19rep_value_of_pos (n := m) (by omega)
@@ -183,5 +182,5 @@ theorem lean19rep_eq_rep_iff (m n x y : Nat) :
     obtain ⟨hmn, hval⟩ := h
     subst hmn
     cases hval with
-    | inl hm => rw [hm]
+    | inl hm => subst hm; rfl
     | inr hxy => rw [hxy]
