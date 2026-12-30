@@ -139,8 +139,7 @@ theorem symm_trans_not_refl :
       Symmetric R ∧ Transitive R ∧ ¬ Reflexive R := by
   refine ⟨fun a b => a ≠ 0 ∧ a = b, ?_, ?_, ?_⟩
   · intro a b hab
-    subst hab.2
-    exact ⟨hab.1, rfl⟩
+    exact ⟨fun hb => hab.1 (hab.2.trans hb), hab.2.symm⟩
   · intro a b c hab hbc
     exact ⟨hab.1, hab.2.trans hbc.2⟩
   · intro h
@@ -224,7 +223,9 @@ theorem eq_eqv_and_least {α : Type} {R : α → α → Prop}
 theorem equivalence_class_boundary :
     (∀ {α : Type} {R : α → α → Prop}, Eqv R →
       ∀ {a b : α}, R a b → ∀ c, R a c ↔ R b c) ∧
-    ¬ Eqv (fun a b : Nat => a % 2 = b % 2 ∨ a / 2 = b / 2) :=
-  ⟨fun h hab => eqv_class_eq h hab, union_not_eqv.2.2⟩
+    ¬ Eqv (fun a b : Nat => a % 2 = b % 2 ∨ a / 2 = b / 2) := by
+  refine ⟨?_, union_not_eqv.2.2⟩
+  intro α R h a b hab
+  exact eqv_class_eq h hab
 
 end Th06EquivalenceClass
