@@ -265,3 +265,4 @@ cc -O2 -std=c11 -Wall -Wextra -o foolproof_wording_audit54 foolproof_wording_aud
 cc -O2 -std=c11 -Wall -Wextra -o sscc_strict_ceng47 sscc_strict_ceng47.c && ./sscc_strict_ceng47
 cc -O2 -std=c11 -Wall -Wextra -o robots_strict_data46 robots_strict_data46.c && ./robots_strict_data46
 cc -O2 -std=c11 -Wall -Wextra -o isni_strict_ceng48 isni_strict_ceng48.c && ./isni_strict_ceng48
+cc -O2 -std=c11 -Wall -Wextra -o delightful_wording_audit55 delightful_wording_audit55.c && ./delightful_wording_audit55
