@@ -298,3 +298,4 @@ cc -O2 -std=c11 -Wall -Wextra -o award_winning_wording_audit65 award_winning_wor
 cc -O2 -std=c11 -Wall -Wextra -o nhs_number_strict_ceng58 nhs_number_strict_ceng58.c && ./nhs_number_strict_ceng58
 cc -O2 -std=c11 -Wall -Wextra -o opensearch_xml_strict_data57 opensearch_xml_strict_data57.c && ./opensearch_xml_strict_data57
 cc -O2 -std=c11 -Wall -Wextra -o mta_sts_txt_strict_data58 mta_sts_txt_strict_data58.c && ./mta_sts_txt_strict_data58
+cc -O2 -std=c11 -Wall -Wextra -o best_selling_wording_audit66 best_selling_wording_audit66.c && ./best_selling_wording_audit66
