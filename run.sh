@@ -161,3 +161,4 @@ cc -O2 -std=c11 -Wall -Wextra -o average_wording_audit21 average_wording_audit21
 cc -O2 -std=c11 -Wall -Wextra -o clock_time_parity_gate_data15 clock_time_parity_gate_data15.c && ./clock_time_parity_gate_data15
 cc -O2 -std=c11 -Wall -Wextra -o exponential_cauchy_witness_theorem30 exponential_cauchy_witness_theorem30.c && ./exponential_cauchy_witness_theorem30
 cc -O2 -std=c11 -Wall -Wextra -o doubling_step_witness_theorem31 doubling_step_witness_theorem31.c && ./doubling_step_witness_theorem31
+cc -O2 -std=c11 -Wall -Wextra -o ordinal_parity_gate_data16 ordinal_parity_gate_data16.c && ./ordinal_parity_gate_data16
