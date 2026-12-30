@@ -113,3 +113,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean12TakeDropBoundary.lean
           ~/.elan/bin/lean lean/Theorem15MonotoneGrowthBoundary.lean
           ~/.elan/bin/lean lean/Lean13ReverseBoundary.lean
+          ~/.elan/bin/lean lean/Theorem17DiscreteCrossingBoundary.lean
