@@ -145,6 +145,7 @@ theorem mot_succ (n : Nat) :
   show motF (n + 1) n + convSum (motF (n + 1)) (n - 1) n =
     mot n + convSum mot (n - 1) n
   rw [hc]
+  rfl
 
 /-- The recurrence in full-convolution form:
     `mot (n+2) = mot (n+1) + conv mot n`. -/
