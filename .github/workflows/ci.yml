@@ -145,3 +145,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem36HalvingBoundary.lean
           ~/.elan/bin/lean lean/Lean23AllAnyBoundary.lean
           ~/.elan/bin/lean lean/Theorem39ClampBoundary.lean
+          ~/.elan/bin/lean lean/Lean24FindBoundary.lean

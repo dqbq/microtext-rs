@@ -177,3 +177,4 @@ cc -O2 -std=c11 -Wall -Wextra -o temperature_parity_gate_data18 temperature_pari
 cc -O2 -std=c11 -Wall -Wextra -o extremal_wording_audit24 extremal_wording_audit24.c && ./extremal_wording_audit24
 cc -O2 -std=c11 -Wall -Wextra -o bounded_varint_ceng18 bounded_varint_ceng18.c && ./bounded_varint_ceng18
 cc -O2 -std=c11 -Wall -Wextra -o crc32_ceng19 crc32_ceng19.c && ./crc32_ceng19
+cc -O2 -std=c11 -Wall -Wextra -o find_witness_lean24 find_witness_lean24.c && ./find_witness_lean24
