@@ -99,3 +99,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem05CausalPrecedenceBoundary.lean
           ~/.elan/bin/lean lean/Theorem04BlindRowDeterminationBoundary.lean
           ~/.elan/bin/lean lean/Lean03ListMaximumBoundary.lean
+          ~/.elan/bin/lean lean/Theorem07BlindMonusBoundary.lean
