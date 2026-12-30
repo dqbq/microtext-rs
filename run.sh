@@ -279,3 +279,4 @@ cc -O2 -std=c11 -Wall -Wextra -o gln_strict_ceng51 gln_strict_ceng51.c && ./gln_
 cc -O2 -std=c11 -Wall -Wextra -o humans_txt_strict_data51 humans_txt_strict_data51.c && ./humans_txt_strict_data51
 cc -O2 -std=c11 -Wall -Wextra -o production_ready_wording_audit59 production_ready_wording_audit59.c && ./production_ready_wording_audit59
 cc -O2 -std=c11 -Wall -Wextra -o grai_strict_ceng52 grai_strict_ceng52.c && ./grai_strict_ceng52
+cc -O2 -std=c11 -Wall -Wextra -o llms_txt_strict_data52 llms_txt_strict_data52.c && ./llms_txt_strict_data52
