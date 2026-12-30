@@ -305,3 +305,4 @@ cc -O2 -std=c11 -Wall -Wextra -o gpc_json_strict_data59 gpc_json_strict_data59.c
 cc -O2 -std=c11 -Wall -Wextra -o imo_number_strict_ceng60 imo_number_strict_ceng60.c && ./imo_number_strict_ceng60
 cc -O2 -std=c11 -Wall -Wextra -o best_in_class_wording_audit68 best_in_class_wording_audit68.c && ./best_in_class_wording_audit68
 cc -O2 -std=c11 -Wall -Wextra -o atproto_did_strict_data60 atproto_did_strict_data60.c && ./atproto_did_strict_data60
+cc -O2 -std=c11 -Wall -Wextra -o npi_strict_ceng61 npi_strict_ceng61.c && ./npi_strict_ceng61
