@@ -408,7 +408,7 @@ int main(void) {
         "\tfetch = \"+refs/heads/*:refs/remotes/origin/*\"\n"
         "[branch \"main\"]\n"
         "\tremote = origin\n";
-    expect_ok(good, 4u, 10u);
+    expect_ok(good, 4u, 9u);
     expect_ok("[a]\n\tk = v\n", 1u, 1u);
     expect_ok("[a]\n\tk\n", 1u, 1u);
     expect_ok("[a \"x y\"]\n\tk = \"\"\n", 1u, 1u);
@@ -421,9 +421,9 @@ int main(void) {
     expect_ok("[user \"\xe0\xa6\xac\xe0\xa6\xbe\xe0\xa6\x82\xe0\xa6\xb2\xe0\xa6\xbe\"]\n"
               "\tname = \"\xe0\xa6\xac\xe0\xa6\xbe\xe0\xa6\x82\xe0\xa6\xb2\xe0\xa6\xbe\"\n",
               1u, 1u);
-    expect_bad(good, 3u, 10u);
-    expect_bad(good, 4u, 9u);
-    expect_bad(good, 0u, 10u);
+    expect_bad(good, 3u, 9u);
+    expect_bad(good, 4u, 8u);
+    expect_bad(good, 0u, 9u);
     expect_bad(good, 4u, 0u);
     expect_bad("", 1u, 1u);
     expect_bad("[a]\n\tk = v", 1u, 1u);            /* missing final LF */
@@ -542,7 +542,7 @@ int main(void) {
         if (gitconfig_check(NULL, 0, 1u, 1u, &os, &oe) != -1 ||
             os != 7u || oe != 8u)
             failures++;
-        if (gitconfig_check(good, strlen(good), 4u, 10u, NULL, &oe) != -1)
+        if (gitconfig_check(good, strlen(good), 4u, 9u, NULL, &oe) != -1)
             failures++;
         if (gitconfig_lookup(NULL, 0, "a", NULL, "k",
                              &off, &vlen, &t) != -1 ||
