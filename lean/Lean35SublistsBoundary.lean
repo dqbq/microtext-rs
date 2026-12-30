@@ -116,7 +116,7 @@ theorem lean35MemAppendRight {α : Type} (y : α)
     lean35Mem y (lean35Append xs ys) := by
   induction xs with
   | nil => exact hs
-  | cons x xs ih => exact Or.inr (ih hs)
+  | cons x xs ih => exact Or.inr ih
 
 /- A member of an append comes from one of the parts. -/
 theorem lean35MemAppendCases {α : Type} (y : α)
