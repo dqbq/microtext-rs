@@ -42,7 +42,7 @@ theorem mx_eq_left_of_le {a b : Nat} (h : b <= a) : mx a b = a := by
   unfold mx
   by_cases hab : a <= b
   · rw [if_pos hab]
-    exact Nat.le_antisymm hab h
+    exact Nat.le_antisymm h hab
   · rw [if_neg hab]
 
 theorem mn_eq_left_of_le {a b : Nat} (h : a <= b) : mn a b = a := by
@@ -53,7 +53,7 @@ theorem mn_eq_right_of_le {a b : Nat} (h : b <= a) : mn a b = b := by
   unfold mn
   by_cases hab : a <= b
   · rw [if_pos hab]
-    exact Nat.le_antisymm h hab
+    exact Nat.le_antisymm hab h
   · rw [if_neg hab]
 
 theorem le_mx_left (a b : Nat) : a <= mx a b := by
@@ -91,7 +91,6 @@ theorem mx_add_mn (a b : Nat) : mx a b + mn a b = a + b := by
   · rw [mx_eq_right_of_le h, mn_eq_left_of_le h]
     omega
   · rw [mx_eq_left_of_le h, mn_eq_right_of_le h]
-    omega
 
 /-- Preserving maximum is exactly monotonicity. -/
 theorem presMx_iff_mono (f : Nat -> Nat) : PresMx f <-> Mono f := by
@@ -126,11 +125,13 @@ theorem presMx_iff_presMn (f : Nat -> Nat) : PresMx f <-> PresMn f := by
 /- Sharpness: preservation does not imply injectivity. -/
 theorem const_presMx (c : Nat) : PresMx (fun _ => c) := by
   intro a b
-  exact mx_self c
+  show c = mx c c
+  exact (mx_self c).symm
 
 theorem const_presMn (c : Nat) : PresMn (fun _ => c) := by
   intro a b
-  exact mn_self c
+  show c = mn c c
+  exact (mn_self c).symm
 
 theorem const_zero_not_injective :
     Not (forall a b, (fun _ : Nat => 0) a = (fun _ : Nat => 0) b -> a = b) := by
@@ -141,6 +142,7 @@ theorem const_zero_not_injective :
 /- Sharpness: preservation does not imply surjectivity. -/
 theorem mono_succ : Mono (fun n => n + 1) := by
   intro a b hab
+  show a + 1 <= b + 1
   omega
 
 theorem succ_presMx : PresMx (fun n => n + 1) :=
@@ -159,6 +161,7 @@ theorem mono_id : Mono (fun n => n) := by
 
 theorem mono_double : Mono (fun n => 2 * n) := by
   intro a b hab
+  show 2 * a <= 2 * b
   omega
 
 theorem double_presMn : PresMn (fun n => 2 * n) :=
