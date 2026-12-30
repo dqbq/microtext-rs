@@ -115,3 +115,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean13ReverseBoundary.lean
           ~/.elan/bin/lean lean/Theorem17DiscreteCrossingBoundary.lean
           ~/.elan/bin/lean lean/Theorem16IdempotentBoundary.lean
+          ~/.elan/bin/lean lean/Lean14MapBoundary.lean
