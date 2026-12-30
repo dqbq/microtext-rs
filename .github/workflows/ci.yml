@@ -84,3 +84,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean08MeanBoundary.lean
           ~/.elan/bin/lean lean/Theorem04DomainCombinationBoundary.lean
           ~/.elan/bin/lean lean/Theorem05BlindCompositionBoundary.lean
+          ~/.elan/bin/lean lean/Lean09DifferenceBoundary.lean
