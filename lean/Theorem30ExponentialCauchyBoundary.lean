@@ -171,7 +171,7 @@ theorem const_one_exp : Exp (fun _ => 1) := by
   rfl
 
 theorem const_one_not_zero :
-    ¬ ∀ n, (fun _ => 1) n = 0 := by
+    ¬ ∀ n : Nat, (fun _ : Nat => 1) n = 0 := by
   intro hz
   have h0 := hz 0
   simp at h0
