@@ -102,3 +102,4 @@ cc -O2 -std=c11 -Wall -Wextra -o dag_guard_ceng09 dag_guard_ceng09.c && ./dag_gu
 cc -O2 -std=c11 -Wall -Wextra -o generation_slot_ceng10 generation_slot_ceng10.c && ./generation_slot_ceng10
 cc -O2 -std=c11 -Wall -Wextra -o bracket_quote_gate_data10 bracket_quote_gate_data10.c && ./bracket_quote_gate_data10
 cc -O2 -std=c11 -Wall -Wextra -o refcount_guard_ceng01 refcount_guard_ceng01.c && ./refcount_guard_ceng01
+cc -O2 -std=c11 -Wall -Wextra -o contact_surface_gate_data01 contact_surface_gate_data01.c && ./contact_surface_gate_data01
