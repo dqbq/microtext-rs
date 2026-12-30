@@ -79,13 +79,15 @@ theorem parity_blindOn_odd :
   show i % 2 = j % 2
   have hlt_i : i % 2 < 2 := Nat.mod_lt i (by omega)
   have hlt_j : j % 2 < 2 := Nat.mod_lt j (by omega)
+  have hi' : ¬ i % 2 = 0 := hi
+  have hj' : ¬ j % 2 = 0 := hj
   omega
 
 /- (2c) But parity is not blind: positions 0 and 1 differ. -/
 theorem parity_not_blind : ¬ Blind parity := by
   intro h
   have h01 := h 0 1
-  show (0 : Nat) % 2 = 1 % 2 at h01
+  change 0 % 2 = 1 % 2 at h01
   omega
 
 /- (4) Parity has no cross-class link: every even position
@@ -94,8 +96,10 @@ theorem parity_not_blind : ¬ Blind parity := by
 theorem parity_no_cross_link :
     ¬ ∃ a b, EvenClass a ∧ (¬ EvenClass b) ∧ parity a = parity b := by
   rintro ⟨a, b, ha, hb, hab⟩
-  show a % 2 = b % 2 at hab
+  change a % 2 = b % 2 at hab
   have hlt_b : b % 2 < 2 := Nat.mod_lt b (by omega)
+  have ha' : a % 2 = 0 := ha
+  have hb' : ¬ b % 2 = 0 := hb
   omega
 
 /- (3) One cross-class link suffices: blind on P, blind on
