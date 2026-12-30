@@ -121,3 +121,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem20MonotonePeriodicBoundary.lean
           ~/.elan/bin/lean lean/Theorem21ContractionBoundary.lean
           ~/.elan/bin/lean lean/Lean15FilterBoundary.lean
+          ~/.elan/bin/lean lean/Theorem23AdditiveBoundedBoundary.lean
