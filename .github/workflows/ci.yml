@@ -130,3 +130,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem26MonotoneSurjectiveBoundary.lean
           ~/.elan/bin/lean lean/Lean18ConcatBoundary.lean
           ~/.elan/bin/lean lean/Theorem27OneSidedBoundBoundary.lean
+          ~/.elan/bin/lean lean/Lean19ReplicateBoundary.lean
