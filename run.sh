@@ -250,3 +250,4 @@ cc -O2 -std=c11 -Wall -Wextra -o robustness_wording_audit49 robustness_wording_a
 cc -O2 -std=c11 -Wall -Wextra -o gitignore_strict_data41 gitignore_strict_data41.c && ./gitignore_strict_data41
 cc -O2 -std=c11 -Wall -Wextra -o sedol_strict_ceng42 sedol_strict_ceng42.c && ./sedol_strict_ceng42
 cc -O2 -std=c11 -Wall -Wextra -o efficiency_wording_audit50 efficiency_wording_audit50.c && ./efficiency_wording_audit50
+cc -O2 -std=c11 -Wall -Wextra -o s10_upu_strict_ceng43 s10_upu_strict_ceng43.c && ./s10_upu_strict_ceng43
