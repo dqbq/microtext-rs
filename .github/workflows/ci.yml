@@ -175,6 +175,7 @@ jobs:
           ~/.elan/bin/lean lean/Lean50SexdecupleOrderBoundary.lean
           ~/.elan/bin/lean lean/Lean51SeptendecupleOrderBoundary.lean
           ~/.elan/bin/lean lean/Lean52OctodecupleOrderBoundary.lean
+          ~/.elan/bin/lean lean/Lean53NovemdecupleOrderBoundary.lean
           ~/.elan/bin/lean lean/Theorem40FactorialBoundary.lean
           ~/.elan/bin/lean lean/Theorem41TriangularBoundary.lean
           ~/.elan/bin/lean lean/Theorem42SquareBoundary.lean
