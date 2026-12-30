@@ -213,3 +213,4 @@ cc -O2 -std=c11 -Wall -Wextra -o calibration_wording_audit35 calibration_wording
 cc -O2 -std=c11 -Wall -Wextra -o isbn13_strict_ceng30 isbn13_strict_ceng30.c && ./isbn13_strict_ceng30
 cc -O2 -std=c11 -Wall -Wextra -o metric_wording_audit36 metric_wording_audit36.c && ./metric_wording_audit36
 cc -O2 -std=c11 -Wall -Wextra -o tsv_field_count_strict_data30 tsv_field_count_strict_data30.c && ./tsv_field_count_strict_data30
+cc -O2 -std=c11 -Wall -Wextra -o luhn_strict_ceng31 luhn_strict_ceng31.c && ./luhn_strict_ceng31
