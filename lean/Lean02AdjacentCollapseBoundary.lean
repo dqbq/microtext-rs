@@ -83,7 +83,7 @@ theorem lean02collapse_head (a : Nat) (rest : List Nat) :
       by_cases h : a = b
       · subst h
         rw [lean02collapse_cons_cons_eq rfl]
-        exact ih b
+        exact ih a
       · exact ⟨lean02Collapse (b :: rest),
           lean02collapse_cons_cons_ne h⟩
 
