@@ -406,7 +406,7 @@ int main(void)
         CHECK(sizeof alphabet - 1u == 39u);
         for (iter = 0u; iter < 6000u; iter++) {
             char body[CUSIP_BODY_LEN];
-            char code[CUSIP_LEN];
+            char code[CUSIP_LEN] = {0};
             char got_issuer[CUSIP_ISSUER_LEN];
             char got_issue[CUSIP_ISSUE_LEN];
             size_t m = 0u;
