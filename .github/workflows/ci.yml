@@ -110,3 +110,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem10BlindRemainderBoundary.lean
           ~/.elan/bin/lean lean/Theorem12EventuallyConstantPeriodicBoundary.lean
           ~/.elan/bin/lean lean/Lean11TripleRotationBoundary.lean
+          ~/.elan/bin/lean lean/Theorem13FiniteRangeRepetitionBoundary.lean
