@@ -123,7 +123,7 @@ theorem dp_mono_step (n : Nat) :
     pyramidal numbers (theorem-102). -/
 theorem dp_gap_succ (n : Nat) :
     dp (n + 2) - dp (n + 1) =
-      (dp (n + 1) - dp n) + (10 * n + 10) := by
+      (dp (n + 1) - dp n) + (10 * n + 11) := by
   have h1 : dp (n + 1) = dp n + dod (n + 1) :=
     dp_succ n
   have h2 : dp (n + 2) =
