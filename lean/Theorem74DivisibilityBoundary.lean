@@ -70,7 +70,7 @@ theorem divides_sub {a b c : Nat}
   obtain ⟨y, hy⟩ := hc
   by_cases h : y ≤ x
   · obtain ⟨d, hd⟩ := Nat.le.dest h
-    exact ⟨d, by rw [hx, hy, hd, Nat.mul_add]; omega⟩
+    exact ⟨d, by rw [hx, hy, ← hd, Nat.mul_add]; omega⟩
   · have hbc : b ≤ c := by
       rw [hx, hy]
       exact Nat.mul_le_mul_left a (by omega)
@@ -142,10 +142,10 @@ theorem divides_antisymm {a b : Nat}
     a = b := by
   rcases divides_eq_zero_or_le hab with h | h
   · rw [h] at hba
-    exact (zero_divides_iff.mp hba).symm
+    exact (zero_divides_iff.mp hba).trans h.symm
   · rcases divides_eq_zero_or_le hba with h' | h'
     · rw [h'] at hab
-      exact zero_divides_iff.mp hab
+      exact h'.trans (zero_divides_iff.mp hab).symm
     · omega
 
 /-- Only 1 divides 1. -/
@@ -171,14 +171,18 @@ theorem divides_spacing {a b c : Nat}
   obtain ⟨x, hx⟩ := hb
   obtain ⟨y, hy⟩ := hc
   have hxy : x < y := by
-    by_contra hcon
-    have hle : a * y ≤ a * x :=
-      Nat.mul_le_mul_left a (by omega)
-    omega
+    by_cases h : x < y
+    · exact h
+    · have hle : a * y ≤ a * x :=
+        Nat.mul_le_mul_left a (by omega)
+      have hcb : c ≤ b := by
+        rw [hx, hy]; exact hle
+      omega
   have hstep : a * (x + 1) ≤ a * y :=
     Nat.mul_le_mul_left a (by omega)
   rw [Nat.mul_add, Nat.mul_one] at hstep
-  omega
+  rw [hx, hy]
+  exact hstep
 
 /-- Every common divisor of consecutive numbers is 1:
     consecutive numbers are coprime in divisor form. -/
