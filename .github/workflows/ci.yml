@@ -108,3 +108,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem11BlindIterationBoundary.lean
           ~/.elan/bin/lean lean/Lean06PairSwapBoundary.lean
           ~/.elan/bin/lean lean/Theorem10BlindRemainderBoundary.lean
+          ~/.elan/bin/lean lean/Theorem12EventuallyConstantPeriodicBoundary.lean
