@@ -37,7 +37,7 @@
  * width (including 0, all-ones, INT32_MIN, INT64_MIN, -1);
  * a mixed record written then read back field by field with
  * zero bytes remaining; every proper prefix of that record
- * refused at the field it truncates, with pos/*out sentinel
+ * refused at the field it truncates, with pos and out sentinel
  * checks; exact-cap versus cap-minus-one writes with a
  * sentinel buffer proving no partial write; NULL combos;
  * put_bytes/get_bytes bounds; a deterministic sweep of
