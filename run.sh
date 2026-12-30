@@ -173,3 +173,4 @@ cc -O2 -std=c11 -Wall -Wextra -o fraction_parity_gate_data17 fraction_parity_gat
 cc -O2 -std=c11 -Wall -Wextra -o bounded_builder_ceng17 bounded_builder_ceng17.c && ./bounded_builder_ceng17
 cc -O2 -std=c11 -Wall -Wextra -o median_three_witness_theorem34 median_three_witness_theorem34.c && ./median_three_witness_theorem34
 cc -O2 -std=c11 -Wall -Wextra -o halving_witness_theorem36 halving_witness_theorem36.c && ./halving_witness_theorem36
+cc -O2 -std=c11 -Wall -Wextra -o temperature_parity_gate_data18 temperature_parity_gate_data18.c && ./temperature_parity_gate_data18
