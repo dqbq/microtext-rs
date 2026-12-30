@@ -240,10 +240,14 @@ theorem gcdF_divides_both :
       have hlt : a % (b + 1) < fuel := by omega
       obtain ⟨h1, h2⟩ := ih (b + 1) (a % (b + 1)) hlt
       constructor
-      · have hrec := Nat.div_add_mod a (b + 1)
-        rw [← hrec]
-        exact divides_add
-          (divides_mul_right h1 (a / (b + 1))) h2
+      · have hsum : Divides
+            (gcdF fuel (b + 1) (a % (b + 1)))
+            ((b + 1) * (a / (b + 1)) + a % (b + 1)) :=
+          divides_add
+            (divides_mul_right h1 (a / (b + 1))) h2
+        have hrec := Nat.div_add_mod a (b + 1)
+        rw [hrec] at hsum
+        exact hsum
       · exact h1
 
 /-- The full characterisation at sufficient fuel: a
@@ -292,13 +296,13 @@ theorem gcdF_symm {f1 f2 a b : Nat}
 theorem gcdF_self {fuel a : Nat} (h : a < fuel) :
     gcdF fuel a a = a :=
   gcdF_eq_of_isGcd h (divides_refl a) (divides_refl a)
-    (fun d ha _hb => ha)
+    (fun _d ha _hb => ha)
 
 /-- A 1 on the right forces the answer 1. -/
 theorem gcdF_one_right {fuel a : Nat} (h : 1 < fuel) :
     gcdF fuel a 1 = 1 :=
   gcdF_eq_of_isGcd h (one_divides a) (divides_refl 1)
-    (fun d _ha hb => hb)
+    (fun _d _ha hb => hb)
 
 /-- Consecutive numbers are coprime, algorithmically. -/
 theorem gcdF_consecutive {fuel a : Nat}
@@ -313,7 +317,7 @@ theorem gcdF_consecutive {fuel a : Nat}
 theorem gcdF_zero_left {fuel b : Nat} (h : b < fuel) :
     gcdF fuel 0 b = b :=
   gcdF_eq_of_isGcd h (divides_zero b) (divides_refl b)
-    (fun d _ha hb => hb)
+    (fun _d _ha hb => hb)
 
 /-- Zero on the right returns the left argument at
     every fuel, including zero fuel. -/
