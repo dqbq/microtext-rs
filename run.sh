@@ -111,3 +111,4 @@ cc -O2 -std=c11 -Wall -Wextra -o coordinate_pair_gate_data03 coordinate_pair_gat
 cc -O2 -std=c11 -Wall -Wextra -o superseded_citation_audit04 superseded_citation_audit04.c && ./superseded_citation_audit04
 cc -O2 -std=c11 -Wall -Wextra -o framed_digest_guard_ceng04 framed_digest_guard_ceng04.c && ./framed_digest_guard_ceng04
 cc -O2 -std=c11 -Wall -Wextra -o credential_surface_gate_data04 credential_surface_gate_data04.c && ./credential_surface_gate_data04
+cc -O2 -std=c11 -Wall -Wextra -o ci_verdict_honesty_audit05 ci_verdict_honesty_audit05.c && ./ci_verdict_honesty_audit05
