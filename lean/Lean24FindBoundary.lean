@@ -126,7 +126,7 @@ theorem lean24FindExists {p : Nat -> Bool}
     rw [hpy] at hfalse
     exact Bool.noConfusion hfalse
   | some z =>
-    exact ⟨z, hf⟩
+    exact ⟨z, rfl⟩
 
 /- Boundary: the first match wins and hides later
     matches, whatever they are. -/
