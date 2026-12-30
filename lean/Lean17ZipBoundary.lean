@@ -88,16 +88,34 @@ theorem lean17len_zip (xs ys : List Nat) :
 theorem lean17len_zip_eq_left_iff (xs ys : List Nat) :
     lean17Len (lean17Zip xs ys) = lean17Len xs ↔
       lean17Len xs ≤ lean17Len ys := by
-  have h := lean17len_zip xs ys
-  omega
+  constructor
+  · intro h
+    rw [lean17len_zip, Nat.min_eq_min] at h
+    by_cases hle : lean17Len xs ≤ lean17Len ys
+    · exact hle
+    · exfalso
+      have hge : lean17Len ys ≤ lean17Len xs := by omega
+      rw [Nat.min_eq_right hge] at h
+      omega
+  · intro hle
+    rw [lean17len_zip, Nat.min_eq_min, Nat.min_eq_left hle]
 
 /- Right length is preserved iff the left list is at
     least as long. -/
 theorem lean17len_zip_eq_right_iff (xs ys : List Nat) :
     lean17Len (lean17Zip xs ys) = lean17Len ys ↔
       lean17Len ys ≤ lean17Len xs := by
-  have h := lean17len_zip xs ys
-  omega
+  constructor
+  · intro h
+    rw [lean17len_zip, Nat.min_eq_min] at h
+    by_cases hle : lean17Len ys ≤ lean17Len xs
+    · exact hle
+    · exfalso
+      have hge : lean17Len xs ≤ lean17Len ys := by omega
+      rw [Nat.min_eq_left hge] at h
+      omega
+  · intro hle
+    rw [lean17len_zip, Nat.min_eq_min, Nat.min_eq_right hle]
 
 /- Zipping a list with itself preserves its length:
     the equal-length case of the left iff. -/
