@@ -169,3 +169,4 @@ cc -O2 -std=c11 -Wall -Wextra -o capped_addition_cancellation_witness_theorem33 
 cc -O2 -std=c11 -Wall -Wextra -o max_min_monotone_witness_theorem32 max_min_monotone_witness_theorem32.c && ./max_min_monotone_witness_theorem32
 cc -O2 -std=c11 -Wall -Wextra -o distance_witness_theorem35 distance_witness_theorem35.c && ./distance_witness_theorem35
 cc -O2 -std=c11 -Wall -Wextra -o zero_failure_wording_audit23 zero_failure_wording_audit23.c && ./zero_failure_wording_audit23
+cc -O2 -std=c11 -Wall -Wextra -o fraction_parity_gate_data17 fraction_parity_gate_data17.c && ./fraction_parity_gate_data17
