@@ -255,3 +255,4 @@ cc -O2 -std=c11 -Wall -Wextra -o properties_strict_data42 properties_strict_data
 cc -O2 -std=c11 -Wall -Wextra -o flawless_wording_audit51 flawless_wording_audit51.c && ./flawless_wording_audit51
 cc -O2 -std=c11 -Wall -Wextra -o isrc_strict_ceng44 isrc_strict_ceng44.c && ./isrc_strict_ceng44
 cc -O2 -std=c11 -Wall -Wextra -o mailmap_strict_data43 mailmap_strict_data43.c && ./mailmap_strict_data43
+cc -O2 -std=c11 -Wall -Wextra -o seamless_wording_audit52 seamless_wording_audit52.c && ./seamless_wording_audit52
