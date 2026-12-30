@@ -214,3 +214,4 @@ cc -O2 -std=c11 -Wall -Wextra -o isbn13_strict_ceng30 isbn13_strict_ceng30.c && 
 cc -O2 -std=c11 -Wall -Wextra -o metric_wording_audit36 metric_wording_audit36.c && ./metric_wording_audit36
 cc -O2 -std=c11 -Wall -Wextra -o tsv_field_count_strict_data30 tsv_field_count_strict_data30.c && ./tsv_field_count_strict_data30
 cc -O2 -std=c11 -Wall -Wextra -o luhn_strict_ceng31 luhn_strict_ceng31.c && ./luhn_strict_ceng31
+cc -O2 -std=c11 -Wall -Wextra -o speedup_wording_audit37 speedup_wording_audit37.c && ./speedup_wording_audit37
