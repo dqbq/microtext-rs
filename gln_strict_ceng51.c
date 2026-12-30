@@ -13,7 +13,7 @@
  * UPC-A conversion, so a standalone copy would
  * duplicate a peer.  Absence verified against
  * main dc7e0e8 before writing: git grep -i GLN
- * over *.c/*.sh found only mentions in the
+ * over C and shell files found only mentions in the
  * isni_strict_ceng48.c and sscc_strict_ceng47.c
  * comments, and no gln file existed.  A GLN
  * identifies a party or a physical/functional
@@ -100,7 +100,7 @@
  *     out).
  *   gln_format_ai(in, in_len, out, out_cap,
  *     out_len): renders a canonical code as the
- *     seventeen-byte GS1 AI form "(414)" plus
+ *     eighteen-byte GS1 AI form "(414)" plus
  *     the thirteen digits.  Same atomic-refusal
  *     contract; the AI form itself is NOT
  *     accepted by gln_validate.
@@ -138,7 +138,7 @@
 
 #define GLN_LEN 13u
 #define GLN_BODY_LEN 12u
-#define GLN_AI_LEN 17u
+#define GLN_AI_LEN 18u
 
 static int gln_is_digit(unsigned char c)
 {
