@@ -313,3 +313,4 @@ cc -O2 -std=c11 -Wall -Wextra -o critically_acclaimed_wording_audit70 critically
 cc -O2 -std=c11 -Wall -Wextra -o fan_favorite_wording_audit80 fan_favorite_wording_audit80.c && ./fan_favorite_wording_audit80
 cc -O2 -std=c11 -Wall -Wextra -o chart_topping_wording_audit81 chart_topping_wording_audit81.c && ./chart_topping_wording_audit81
 cc -O2 -std=c11 -Wall -Wextra -o record_breaking_wording_audit83 record_breaking_wording_audit83.c && ./record_breaking_wording_audit83
+cc -O2 -std=c11 -Wall -Wextra -o groundbreaking_wording_audit88 groundbreaking_wording_audit88.c && ./groundbreaking_wording_audit88
