@@ -156,3 +156,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem43FibonacciBoundary.lean
           ~/.elan/bin/lean lean/Theorem44Pow2Boundary.lean
           ~/.elan/bin/lean lean/Theorem45CountdownBoundary.lean
+          ~/.elan/bin/lean lean/Theorem46MidpointBoundary.lean
