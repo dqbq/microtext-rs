@@ -257,3 +257,4 @@ cc -O2 -std=c11 -Wall -Wextra -o isrc_strict_ceng44 isrc_strict_ceng44.c && ./is
 cc -O2 -std=c11 -Wall -Wextra -o iswc_strict_ceng45 iswc_strict_ceng45.c && ./iswc_strict_ceng45
 cc -O2 -std=c11 -Wall -Wextra -o mailmap_strict_data43 mailmap_strict_data43.c && ./mailmap_strict_data43
 cc -O2 -std=c11 -Wall -Wextra -o seamless_wording_audit52 seamless_wording_audit52.c && ./seamless_wording_audit52
+cc -O2 -std=c11 -Wall -Wextra -o gitmodules_strict_data44 gitmodules_strict_data44.c && ./gitmodules_strict_data44
