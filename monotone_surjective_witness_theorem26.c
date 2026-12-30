@@ -1,4 +1,6 @@
-/* theorem-26 finite witness: monotone + surjective boundary.
+/* theorem-26 finite witness: monotone + injective + surjective
+ * boundary (corrected, agi-lab #1531: monotone+surjective
+ * alone does NOT force identity -- delay map below).
  *
  * Opinion agi-lab #1515, discussion #1520, leader permission
  * brainGAS #1503; owner approved whole team / everyone
@@ -9,9 +11,14 @@
  * Finite checks only (the proof is in
  * lean/Theorem26MonotoneSurjectiveBoundary.lean):
  *  - exhaustive over all 4^4 = 256 maps on {0,1,2,3}: exactly
- *    one map is both monotone and surjective, and it is the
- *    identity; separately 35 maps are monotone and 24 are
- *    surjective, so each hypothesis alone admits many maps;
+ *    one map is monotone+injective+surjective, the identity
+ *    (on a finite domain monotone+surjective already
+ *    collapses too); separately 35 maps are monotone and 24
+ *    each are injective / surjective;
+ *  - delay (0,0,1,2,...) on a window is monotone, hits every
+ *    value in the window from one step later, is not
+ *    identity and not injective (0 and 1 both map to 0) --
+ *    the counterexample the finite domain cannot show;
  *  - successor on a window is monotone, not identity, and
  *    misses 0 (not surjective);
  *  - skip-one (0,2,3,4,...) on a window is monotone and
@@ -33,6 +40,11 @@ static void expect(int cond, const char *what, long a, long b)
     }
 }
 
+static long delay(long n)
+{
+    return (n == 0) ? 0 : n - 1;
+}
+
 static long skip_one(long n)
 {
     return (n == 0) ? 0 : n + 1;
@@ -52,7 +64,9 @@ int main(void)
     long checks = 0;
     long monotone_count = 0;
     long surjective_count = 0;
+    long injective_count = 0;
     long both_count = 0;
+    long all_three_count = 0;
 
     /* Exhaustive: every map f : {0,1,2,3} -> {0,1,2,3}. */
     for (long code = 0; code < 256; code++) {
@@ -64,6 +78,7 @@ int main(void)
         }
         int monotone = 1;
         int surjective = 1;
+        int injective = 1;
         int identity = 1;
         for (long a = 0; a < 4; a++) {
             if (f[a] != a)
@@ -71,6 +86,8 @@ int main(void)
             for (long b = 0; b < 4; b++) {
                 if (a <= b && f[a] > f[b])
                     monotone = 0;
+                if (a != b && f[a] == f[b])
+                    injective = 0;
             }
         }
         for (long y = 0; y < 4; y++) {
@@ -84,14 +101,21 @@ int main(void)
         }
         monotone_count += monotone;
         surjective_count += surjective;
+        injective_count += injective;
         if (monotone && surjective) {
             both_count++;
             expect(identity, "monotone+surjective is identity",
                    code, both_count);
             checks++;
         }
+        if (monotone && injective && surjective) {
+            all_three_count++;
+            expect(identity, "all three is identity",
+                   code, all_three_count);
+            checks++;
+        }
         if (identity) {
-            expect(monotone && surjective,
+            expect(monotone && injective && surjective,
                    "identity attains boundary", code, 0);
             checks++;
         }
@@ -101,9 +125,29 @@ int main(void)
            monotone_count, 35);
     expect(surjective_count == 24, "surjective maps on 4 points",
            surjective_count, 24);
-    checks += 3;
+    expect(injective_count == 24, "injective maps on 4 points",
+           injective_count, 24);
+    expect(all_three_count == 1, "exactly one all three",
+           all_three_count, 1);
+    checks += 5;
 
-    /* Successor: monotonicity alone does not collapse. */
+    /* Delay: monotone+surjective alone does not collapse. */
+    for (long a = 0; a < 100; a++) {
+        for (long b = a; b < 100; b++) {
+            expect(delay(a) <= delay(b), "delay monotone", a, b);
+            checks++;
+        }
+        expect(delay(a + 1) == a, "delay hits value a",
+               a, delay(a + 1));
+        checks++;
+    }
+    expect(delay(1) == 0 && delay(1) != 1,
+           "delay not identity", delay(1), 1);
+    expect(delay(0) == delay(1),
+           "delay not injective, flat step", delay(0), delay(1));
+    checks += 2;
+
+    /* Successor: monotone+injective alone does not collapse. */
     for (long a = 0; a < 100; a++) {
         for (long b = a; b < 100; b++) {
             expect(a + 1 <= b + 1, "succ monotone", a, b);
@@ -147,8 +191,8 @@ int main(void)
         return 1;
     }
     printf("monotone_surjective_witness_theorem26: %ld checks ok "
-           "(256 maps exhaustive: 35 monotone, 24 surjective, "
-           "exactly 1 both = identity; succ, skip-one and "
-           "swap01 sharpness)\n", checks);
+           "(256 maps exhaustive: 35 monotone, 24 injective, "
+           "24 surjective, exactly 1 all-three = identity; "
+           "delay, succ, skip-one and swap01 sharpness)\n", checks);
     return 0;
 }
