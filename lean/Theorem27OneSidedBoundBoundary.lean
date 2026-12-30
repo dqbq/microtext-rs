@@ -150,6 +150,7 @@ theorem regressive_injective_iff_id {f : Nat -> Nat} :
     constructor
     · intro n
       rw [h n]
+      exact Nat.le_refl n
     · intro a b hab
       rw [h a, h b] at hab
       exact hab
@@ -165,6 +166,7 @@ theorem superId_surjective_iff_id {f : Nat -> Nat} :
     constructor
     · intro n
       rw [h n]
+      exact Nat.le_refl n
     · intro y
       exact ⟨y, h y⟩
 
@@ -207,13 +209,14 @@ theorem succ_superId : SuperId (fun n : Nat => n + 1) := by
 
 theorem succ_injective : Injective (fun n : Nat => n + 1) := by
   intro a b hab
-  show a = b
+  have hab2 : a + 1 = b + 1 := hab
   omega
 
 theorem succ_not_surjective :
     ¬ Surjective (fun n : Nat => n + 1) := by
   intro hs
   obtain ⟨a, ha⟩ := hs 0
+  have ha2 : a + 1 = 0 := ha
   omega
 
 theorem succ_not_id : ¬ ∀ n : Nat, n + 1 = n := by
@@ -228,13 +231,14 @@ theorem double_superId : SuperId (fun n : Nat => 2 * n) := by
 
 theorem double_injective : Injective (fun n : Nat => 2 * n) := by
   intro a b hab
-  show a = b
+  have hab2 : 2 * a = 2 * b := hab
   omega
 
 theorem double_not_surjective :
     ¬ Surjective (fun n : Nat => 2 * n) := by
   intro hs
   obtain ⟨a, ha⟩ := hs 1
+  have ha2 : 2 * a = 1 := ha
   omega
 
 theorem double_not_id : ¬ ∀ n : Nat, 2 * n = n := by
@@ -268,6 +272,7 @@ theorem const0_not_surjective :
     ¬ Surjective (fun _ : Nat => 0) := by
   intro hs
   obtain ⟨a, ha⟩ := hs 1
+  have ha2 : (0 : Nat) = 1 := ha
   omega
 
 /-- The boundaries are attained: the identity is regressive,
