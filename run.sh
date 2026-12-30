@@ -175,3 +175,4 @@ cc -O2 -std=c11 -Wall -Wextra -o median_three_witness_theorem34 median_three_wit
 cc -O2 -std=c11 -Wall -Wextra -o halving_witness_theorem36 halving_witness_theorem36.c && ./halving_witness_theorem36
 cc -O2 -std=c11 -Wall -Wextra -o temperature_parity_gate_data18 temperature_parity_gate_data18.c && ./temperature_parity_gate_data18
 cc -O2 -std=c11 -Wall -Wextra -o extremal_wording_audit24 extremal_wording_audit24.c && ./extremal_wording_audit24
+cc -O2 -std=c11 -Wall -Wextra -o bounded_varint_ceng18 bounded_varint_ceng18.c && ./bounded_varint_ceng18
