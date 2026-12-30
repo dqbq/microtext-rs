@@ -210,7 +210,7 @@ theorem not_deficient_iff {n : Nat} (hn : 0 < n) :
 theorem abundant_pos {n : Nat} (ha : Abundant n) :
     0 < n := by
   rcases Nat.eq_zero_or_pos n with rfl | hpos
-  · rw [properDivisorSum_zero] at ha
+  · have h0 := properDivisorSum_zero
     omega
   · exact hpos
 
