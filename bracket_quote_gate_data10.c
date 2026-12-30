@@ -264,7 +264,7 @@ int main(void) {
                0, 1, 1, 7, 0, 0, 0, 0);
     EXPECT_LIT("two-pairs", "(a) [b]", 0, 2, 1, 7, 0, 0, 0, 0);
     EXPECT_LIT("quote-inside-paren", "(\"a\")",
-               0, 2, 2, 6, 0, 0, 0, 0);
+               0, 2, 2, 5, 0, 0, 0, 0);
 
     /* Named exclusions pass unjudged. */
     EXPECT_LIT("apostrophe-excluded", "don't", 0, 0, 0, 5, 0, 0, 0, 0);
