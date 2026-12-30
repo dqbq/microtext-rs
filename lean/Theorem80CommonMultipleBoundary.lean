@@ -241,12 +241,14 @@ theorem no_least_zero_left (b : Nat) :
     ∀ m, ¬ LeastPositiveCommonMultiple 0 b m := by
   intro m h
   have h0 := eq_zero_of_common_multiple_zero_left h.2.1
+  have hpos := h.1
   omega
 
 theorem no_least_zero_right (a : Nat) :
     ∀ m, ¬ LeastPositiveCommonMultiple a 0 m := by
   intro m h
   have h0 := eq_zero_of_common_multiple_zero_right h.2.1
+  have hpos := h.1
   omega
 
 /-- A positive common multiple exists iff both bases
@@ -309,6 +311,7 @@ theorem positive_common_multiple_not_sufficient :
       twelve_common_multiple
     omega
   · intro h
+    have hpos := h.1
     omega
 
 end Theorem80
