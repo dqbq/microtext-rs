@@ -100,8 +100,9 @@ theorem sel_always_true_masks_else {a b : Nat -> Nat}
     (ha : Blind a) :
     Blind (sel (fun _ => true) a b) := by
   intro i j
-  show (if true then a i else b i) = (if true then a j else b j)
-  simp only [Bool.true_eq_true, if_true]
+  have ei : sel (fun _ => true) a b i = a i := rfl
+  have ej : sel (fun _ => true) a b j = a j := rfl
+  rw [ei, ej]
   exact ha i j
 
 /- (4b) Always-false condition masks the then-branch. -/
@@ -109,8 +110,9 @@ theorem sel_always_false_masks_then {a b : Nat -> Nat}
     (hb : Blind b) :
     Blind (sel (fun _ => false) a b) := by
   intro i j
-  show (if false then a i else b i) = (if false then a j else b j)
-  simp only [Bool.false_eq_true, if_false]
+  have ei : sel (fun _ => false) a b i = b i := rfl
+  have ej : sel (fun _ => false) a b j = b j := rfl
+  rw [ei, ej]
   exact hb i j
 
 theorem identity_not_blind : ¬ Blind (fun i => i) := by
@@ -132,11 +134,11 @@ theorem condition_recovery_of_distinguishable {c : Nat -> Bool}
     ∀ i j, c i = c j := by
   intro i j
   have hij := h i j
-  by_cases hi : c i <;> by_cases hj : c j
-  · rw [hi, hj]
+  cases hi : c i <;> cases hj : c j
+  · rfl
   · simp [sel, hi, hj] at hij
   · simp [sel, hi, hj] at hij
-  · rw [hi, hj]
+  · rfl
 
 /- Packaged boundary: all-blind gives blind selection; a leaking
     condition leaks through distinguishable branches and is
