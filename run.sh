@@ -196,3 +196,4 @@ cc -O2 -std=c11 -Wall -Wextra -o speed_parity_gate_data24 speed_parity_gate_data
 cc -O2 -std=c11 -Wall -Wextra -o mac48_strict_ceng24 mac48_strict_ceng24.c && ./mac48_strict_ceng24
 cc -O2 -std=c11 -Wall -Wextra -o maturity_wording_audit30 maturity_wording_audit30.c && ./maturity_wording_audit30
 cc -O2 -std=c11 -Wall -Wextra -o energy_parity_gate_data25 energy_parity_gate_data25.c && ./energy_parity_gate_data25
+cc -O2 -std=c11 -Wall -Wextra -o anonymity_wording_audit31 anonymity_wording_audit31.c && ./anonymity_wording_audit31
