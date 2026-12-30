@@ -97,5 +97,5 @@ jobs:
           ~/.elan/bin/lean lean/Theorem03BlindPartitionBoundary.lean
           ~/.elan/bin/lean lean/Lean02AdjacentCollapseBoundary.lean
           ~/.elan/bin/lean lean/Theorem05CausalPrecedenceBoundary.lean
-          ~/.elan/bin/lean lean/Lean03ListMaximumBoundary.lean
           ~/.elan/bin/lean lean/Theorem04BlindRowDeterminationBoundary.lean
+          ~/.elan/bin/lean lean/Lean03ListMaximumBoundary.lean
