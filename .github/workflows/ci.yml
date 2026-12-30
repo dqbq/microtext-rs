@@ -96,3 +96,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem02FiniteSumBoundary.lean
           ~/.elan/bin/lean lean/Theorem03BlindPartitionBoundary.lean
           ~/.elan/bin/lean lean/Lean02AdjacentCollapseBoundary.lean
+          ~/.elan/bin/lean lean/Theorem05CausalPrecedenceBoundary.lean
