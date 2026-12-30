@@ -116,3 +116,4 @@ cc -O2 -std=c11 -Wall -Wextra -o scope_widening_audit06 scope_widening_audit06.c
 cc -O2 -std=c11 -Wall -Wextra -o curriculum_guard_data05 curriculum_guard_data05.c && ./curriculum_guard_data05
 cc -O2 -std=c11 -Wall -Wextra -o lease_heartbeat_ceng05 lease_heartbeat_ceng05.c && ./lease_heartbeat_ceng05
 cc -O2 -std=c11 -Wall -Wextra -o consecutive_dup_line_data06 consecutive_dup_line_data06.c && ./consecutive_dup_line_data06
+cc -O2 -std=c11 -Wall -Wextra -o bounded_ring_ceng06 bounded_ring_ceng06.c && ./bounded_ring_ceng06
