@@ -95,3 +95,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean01ThresholdObservationBoundary.lean
           ~/.elan/bin/lean lean/Theorem02FiniteSumBoundary.lean
           ~/.elan/bin/lean lean/Theorem03BlindPartitionBoundary.lean
+          ~/.elan/bin/lean lean/Lean02AdjacentCollapseBoundary.lean
