@@ -213,3 +213,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem82AbundantDeficientBoundary.lean
           ~/.elan/bin/lean lean/Theorem83CenteredOctagonalBoundary.lean
           ~/.elan/bin/lean lean/Theorem84PerrinBoundary.lean
+          ~/.elan/bin/lean lean/Theorem85CenteredDecagonalBoundary.lean
