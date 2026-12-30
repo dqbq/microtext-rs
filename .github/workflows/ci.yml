@@ -177,4 +177,5 @@ jobs:
           ~/.elan/bin/lean lean/Theorem57PentagonalBoundary.lean
           ~/.elan/bin/lean lean/Theorem58HexagonalBoundary.lean
           ~/.elan/bin/lean lean/Theorem59HexagonalBoundary.lean
+          ~/.elan/bin/lean lean/Theorem60CenteredHexagonalBoundary.lean
           ~/.elan/bin/lean lean/Theorem61PronicBoundary.lean
