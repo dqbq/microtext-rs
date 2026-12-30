@@ -201,3 +201,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem74DivisibilityBoundary.lean
           ~/.elan/bin/lean lean/Theorem75CenteredPentagonalBoundary.lean
           ~/.elan/bin/lean lean/Theorem76GcdBoundary.lean
+          ~/.elan/bin/lean lean/Theorem77CenteredHeptagonalBoundary.lean
