@@ -93,7 +93,7 @@ theorem growth_of_strictInc
 theorem id_strictInc_and_sharp :
     StrictInc (fun i => i) ∧
     ∀ i, (fun i => i) 0 + i = (fun i => i) i :=
-  ⟨fun _i _j h => h, fun _i => rfl⟩
+  ⟨fun _i _j h => h, fun i => by show 0 + i = i; omega⟩
 
 /- (1c) Strictly increasing implies injective. -/
 theorem injective_of_strictInc
@@ -140,7 +140,7 @@ theorem not_eventuallyConstant_of_strictInc
 
 /- (2a) Successor is strictly increasing. -/
 theorem succ_strictInc : StrictInc (fun i => i + 1) :=
-  fun _i _j h => by omega
+  fun i j h => by show i + 1 < j + 1; omega
 
 /- (2b) Successor is not surjective: 0 is missed. -/
 theorem succ_not_surjective :
