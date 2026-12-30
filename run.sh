@@ -203,3 +203,4 @@ cc -O2 -std=c11 -Wall -Wextra -o deterministic_wording_audit32 deterministic_wor
 cc -O2 -std=c11 -Wall -Wextra -o semver_strict_ceng26 semver_strict_ceng26.c && ./semver_strict_ceng26
 cc -O2 -std=c11 -Wall -Wextra -o corpus_line_length_distribution_gate_data27 corpus_line_length_distribution_gate_data27.c && ./corpus_line_length_distribution_gate_data27
 cc -O2 -std=c11 -Wall -Wextra -o endian_stable_ceng27 endian_stable_ceng27.c && ./endian_stable_ceng27
+cc -O2 -std=c11 -Wall -Wextra -o evidence_tier_wording_audit33 evidence_tier_wording_audit33.c && ./evidence_tier_wording_audit33
