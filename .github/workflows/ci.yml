@@ -187,3 +187,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem64StarBoundary.lean
           ~/.elan/bin/lean lean/Theorem65MotzkinBoundary.lean
           ~/.elan/bin/lean lean/Theorem66BellBoundary.lean
+          ~/.elan/bin/lean lean/Theorem67SternBoundary.lean
