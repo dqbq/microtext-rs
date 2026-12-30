@@ -92,13 +92,13 @@ theorem count_pos_iff_mem (v : Nat) (xs : List Nat) :
   have hz := count_eq_zero_iff_not_mem v xs
   constructor
   · intro hp
-    by_contra hm
-    have h0 : count v xs = 0 := hz.mpr hm
-    omega
+    cases Classical.em (Mem v xs) with
+    | inl hm => exact hm
+    | inr hm => exact absurd (hz.mpr hm) (by omega)
   · intro hm
-    by_contra hp
-    have h0 : count v xs = 0 := by omega
-    exact (hz.mp h0) hm
+    cases Nat.eq_zero_or_pos (count v xs) with
+    | inl h0 => exact absurd hm (hz.mp h0)
+    | inr hp => exact hp
 
 theorem count_singleton_self (v : Nat) : count v [v] = 1 := by
   simp [count]
@@ -109,7 +109,7 @@ theorem count_singleton_other {v w : Nat} (h : w ≠ v) :
 
 theorem count_duplicated_head (v : Nat) (xs : List Nat) :
     count v (v :: v :: xs) = count v xs + 2 := by
-  simp [count]
+  simp [count, ← Nat.add_assoc]
 
 theorem count_adjacent_swap (v a b : Nat) (xs : List Nat) :
     count v (a :: b :: xs) = count v (b :: a :: xs) := by
