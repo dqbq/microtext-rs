@@ -494,8 +494,7 @@ int main(void)
             /* "NWBK" + 10 zero-padded digits, stride coprime
              * to 97 so check digits cycle through residues. */
             (void)snprintf(bban, sizeof bban, "NWBK%010u",
-                           (k * 7919u) % 10000000000u / 10u * 10u +
-                               k % 10u);
+                           (k * 7919u) % 1000000000u);
             sentinel_iban(&full);
             CHECK(iban_complete("GB", bban, 14u, &full) == 1);
             CHECK(memcmp(full.check_digits, "00", 2u) != 0);
