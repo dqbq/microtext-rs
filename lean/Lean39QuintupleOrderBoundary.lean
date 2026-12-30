@@ -189,17 +189,19 @@ theorem lean39NotLt5OfAnyEq
     ¬ lean39Lt5 (a1, a2, a3, a4, a5) (b1, b2, b3, b4, b5) := by
   intro h
   cases heq with
-  | inl e => have := h.1; omega
+  | inl e => have h1 : a1 < b1 := h.1; omega
   | inr heq =>
     cases heq with
-    | inl e => have := h.2.1; omega
+    | inl e => have h2 : a2 < b2 := h.2.1; omega
     | inr heq =>
       cases heq with
-      | inl e => have := h.2.2.1; omega
+      | inl e => have h3 : a3 < b3 := h.2.2.1; omega
       | inr heq =>
         cases heq with
-        | inl e => have := h.2.2.2.1; omega
-        | inr e => have := h.2.2.2.2; omega
+        | inl e =>
+          have h4 : a4 < b4 := h.2.2.2.1; omega
+        | inr e =>
+          have h5 : a5 < b5 := h.2.2.2.2; omega
 
 /- Boundary: four strict coordinates plus an equal fifth is
     still not strict. -/
@@ -218,7 +220,9 @@ theorem lean39FourStrictFifthEqNotLt5
 /- The diagonal successor is strict in all five coordinates. -/
 theorem lean39DiagSuccLt5 (n : Nat) :
     lean39Lt5 (n, n, n, n, n) (n + 1, n + 1, n + 1, n + 1, n + 1) :=
-  ⟨by omega, by omega, by omega, by omega, by omega⟩
+  ⟨Nat.lt_succ_self n, Nat.lt_succ_self n,
+    Nat.lt_succ_self n, Nat.lt_succ_self n,
+    Nat.lt_succ_self n⟩
 
 /- Boundary collapse: mixed coordinates are incomparable in
     both directions, strict and non-strict alike; strictness
@@ -233,10 +237,13 @@ theorem lean39BoundaryCollapse :
     ∧ ¬ lean39Lt5 (0, 0, 0, 0, 0) (1, 1, 1, 1, 0)
     ∧ lean39Lt5 (0, 0, 0, 0, 0) (1, 1, 1, 1, 1) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro h; have := h.1; omega
-  · intro h; have := h.2.1; omega
-  · intro h; have := h.1; omega
-  · intro h; have := h.2.1; omega
-  · exact ⟨by omega, by omega, by omega, by omega, by omega⟩
-  · intro h; have := h.2.2.2.2; omega
-  · exact ⟨by omega, by omega, by omega, by omega, by omega⟩
+  · intro h; have h1 : (1 : Nat) < 0 := h.1; omega
+  · intro h; have h2 : (1 : Nat) < 0 := h.2.1; omega
+  · intro h; have h1 : (1 : Nat) ≤ 0 := h.1; omega
+  · intro h; have h2 : (1 : Nat) ≤ 0 := h.2.1; omega
+  · exact ⟨Nat.zero_le 1, Nat.zero_le 1, Nat.zero_le 1,
+      Nat.zero_le 1, Nat.le_refl 0⟩
+  · intro h; have h5 : (0 : Nat) < 0 := h.2.2.2.2; omega
+  · exact ⟨Nat.zero_lt_one, Nat.zero_lt_one,
+      Nat.zero_lt_one, Nat.zero_lt_one,
+      Nat.zero_lt_one⟩
