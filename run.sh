@@ -150,3 +150,4 @@ cc -O2 -std=c11 -Wall -Wextra -o concat_witness_lean18 concat_witness_lean18.c &
 cc -O2 -std=c11 -Wall -Wextra -o date_format_parity_gate_data13 date_format_parity_gate_data13.c && ./date_format_parity_gate_data13
 cc -O2 -std=c11 -Wall -Wextra -o one_sided_bound_witness_theorem27 one_sided_bound_witness_theorem27.c && ./one_sided_bound_witness_theorem27
 cc -O2 -std=c11 -Wall -Wextra -o bounded_deque_ceng14 bounded_deque_ceng14.c && ./bounded_deque_ceng14
+cc -O2 -std=c11 -Wall -Wextra -o weekday_parity_gate_data14 weekday_parity_gate_data14.c && ./weekday_parity_gate_data14
