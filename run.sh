@@ -192,3 +192,4 @@ cc -O2 -std=c11 -Wall -Wextra -o conditional_forecast_wording_audit28 conditiona
 cc -O2 -std=c11 -Wall -Wextra -o volume_parity_gate_data23 volume_parity_gate_data23.c && ./volume_parity_gate_data23
 cc -O2 -std=c11 -Wall -Wextra -o sample_wording_audit29 sample_wording_audit29.c && ./sample_wording_audit29
 cc -O2 -std=c11 -Wall -Wextra -o ipv4_strict_ceng23 ipv4_strict_ceng23.c && ./ipv4_strict_ceng23
+cc -O2 -std=c11 -Wall -Wextra -o speed_parity_gate_data24 speed_parity_gate_data24.c && ./speed_parity_gate_data24
