@@ -294,3 +294,4 @@ cc -O2 -std=c11 -Wall -Wextra -o manifest_webmanifest_strict_data55 manifest_web
 cc -O2 -std=c11 -Wall -Wextra -o assetlinks_json_strict_data56 assetlinks_json_strict_data56.c && ./assetlinks_json_strict_data56
 cc -O2 -std=c11 -Wall -Wextra -o world_class_wording_audit64 world_class_wording_audit64.c && ./world_class_wording_audit64
 cc -O2 -std=c11 -Wall -Wextra -o aba_rtn_strict_ceng57 aba_rtn_strict_ceng57.c && ./aba_rtn_strict_ceng57
+cc -O2 -std=c11 -Wall -Wextra -o award_winning_wording_audit65 award_winning_wording_audit65.c && ./award_winning_wording_audit65
