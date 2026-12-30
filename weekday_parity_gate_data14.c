@@ -350,7 +350,7 @@ static const struct fixture fixtures[] = {
     /* Relative day words are not weekdays here. */
     { "আজ সভা", "the meeting is today", V_OK },
     { "\xE0\xA7 সোমবার", "Monday", V_HARD_INVALID_UTF8 },
-    { "সোমবার", "Mon\xFFday", V_HARD_INVALID_UTF8 },
+    { "সোমবার", "Mon\xFF" "day", V_HARD_INVALID_UTF8 },
     { "", "Monday", V_HARD_EMPTY },
     { "সোমবার", "   ", V_HARD_EMPTY },
     { NULL, "Monday", V_HARD_EMPTY },
