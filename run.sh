@@ -239,3 +239,4 @@ cc -O2 -std=c11 -Wall -Wextra -o lei_strict_ceng38 lei_strict_ceng38.c && ./lei_
 cc -O2 -std=c11 -Wall -Wextra -o editorconfig_strict_data37 editorconfig_strict_data37.c && ./editorconfig_strict_data37
 cc -O2 -std=c11 -Wall -Wextra -o portability_wording_audit46 portability_wording_audit46.c && ./portability_wording_audit46
 cc -O2 -std=c11 -Wall -Wextra -o orcid_strict_ceng39 orcid_strict_ceng39.c && ./orcid_strict_ceng39
+cc -O2 -std=c11 -Wall -Wextra -o gitattributes_strict_data38 gitattributes_strict_data38.c && ./gitattributes_strict_data38
