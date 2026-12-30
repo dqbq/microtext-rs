@@ -291,3 +291,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem136CenteredOctatriacontagonalBoundary.lean
           ~/.elan/bin/lean lean/Theorem137CenteredEnneatriacontagonalBoundary.lean
           ~/.elan/bin/lean lean/Theorem138CenteredTetracontagonalBoundary.lean
+          ~/.elan/bin/lean lean/Theorem140CenteredTetracontadigonalBoundary.lean
