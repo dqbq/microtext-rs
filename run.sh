@@ -272,3 +272,4 @@ cc -O2 -std=c11 -Wall -Wextra -o gtin14_strict_ceng49 gtin14_strict_ceng49.c && 
 cc -O2 -std=c11 -Wall -Wextra -o citation_cff_strict_data48 citation_cff_strict_data48.c && ./citation_cff_strict_data48
 cc -O2 -std=c11 -Wall -Wextra -o bulletproof_wording_audit57 bulletproof_wording_audit57.c && ./bulletproof_wording_audit57
 cc -O2 -std=c11 -Wall -Wextra -o gtin8_strict_ceng50 gtin8_strict_ceng50.c && ./gtin8_strict_ceng50
+cc -O2 -std=c11 -Wall -Wextra -o security_txt_strict_data49 security_txt_strict_data49.c && ./security_txt_strict_data49
