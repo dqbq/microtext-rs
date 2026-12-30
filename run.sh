@@ -269,3 +269,4 @@ cc -O2 -std=c11 -Wall -Wextra -o delightful_wording_audit55 delightful_wording_a
 cc -O2 -std=c11 -Wall -Wextra -o funding_strict_data47 funding_strict_data47.c && ./funding_strict_data47
 cc -O2 -std=c11 -Wall -Wextra -o magical_wording_audit56 magical_wording_audit56.c && ./magical_wording_audit56
 cc -O2 -std=c11 -Wall -Wextra -o gtin14_strict_ceng49 gtin14_strict_ceng49.c && ./gtin14_strict_ceng49
+cc -O2 -std=c11 -Wall -Wextra -o citation_cff_strict_data48 citation_cff_strict_data48.c && ./citation_cff_strict_data48
