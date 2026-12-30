@@ -58,7 +58,7 @@ theorem convSum_mono_add (f : Nat -> Nat) (n k : Nat) :
     ∀ d, convSum f n k <= convSum f n (k + d) := by
   intro d
   induction d with
-  | zero => rw [Nat.add_zero]
+  | zero => rw [Nat.add_zero]; exact Nat.le_refl _
   | succ d ih =>
     rw [show k + (d + 1) = (k + d) + 1 from by omega]
     show convSum f n k <=
@@ -80,7 +80,9 @@ theorem term_le_convSum_of_lt (f : Nat -> Nat) (n k bound : Nat)
 
 /-- Convolution at 0 is the single square term. -/
 theorem conv_zero (f : Nat -> Nat) :
-    conv f 0 = f 0 * f 0 := rfl
+    conv f 0 = f 0 * f 0 := by
+  show 0 + f 0 * f 0 = f 0 * f 0
+  exact Nat.zero_add _
 
 /-- Convolution at 1 is twice the end product: the two terms
     are mirror images. -/
