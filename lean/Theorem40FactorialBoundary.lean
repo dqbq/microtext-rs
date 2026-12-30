@@ -100,7 +100,7 @@ theorem fact_mono {a b : Nat} (h : a ≤ b) : fact a ≤ fact b := by
   | zero => simp
   | succ k ih =>
     show fact a ≤ fact (a + k + 1)
-    exact Nat.le_trans ih (fact_step_ge (a + k))
+    exact Nat.le_trans (ih (by omega)) (fact_step_ge (a + k))
 
 /-- Beyond 2, factorial strictly exceeds the identity. -/
 theorem fact_gt_self_of_ge_three (k : Nat) :
@@ -120,7 +120,7 @@ theorem fact_eq_self_iff {n : Nat} :
   · intro h
     by_cases hn : 3 ≤ n
     · obtain ⟨k, hk⟩ := Nat.le.dest hn
-      rw [hk] at h
+      rw [← hk] at h
       have hgt := fact_gt_self_of_ge_three k
       omega
     · have hcases : n = 0 ∨ n = 1 ∨ n = 2 := by omega
