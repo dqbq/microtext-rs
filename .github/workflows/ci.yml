@@ -175,3 +175,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem56PadovanBoundary.lean
           ~/.elan/bin/lean lean/Theorem54LucasBoundary.lean
           ~/.elan/bin/lean lean/Theorem57PentagonalBoundary.lean
+          ~/.elan/bin/lean lean/Theorem58HexagonalBoundary.lean
