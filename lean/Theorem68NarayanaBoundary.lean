@@ -159,7 +159,8 @@ theorem two_pow_le_narayana_three_mul (k : Nat) :
   induction k with
   | zero => decide
   | succ k ih =>
-    rw [show 3 * (k + 1) = 3 * k + 3 from by omega, pow_succ]
+    rw [show 3 * (k + 1) = 3 * k + 3 from by omega]
+    have hpow : 2 ^ (k + 1) = 2 ^ k * 2 := rfl
     have h := double_le_narayana_add_three (3 * k)
     omega
 
@@ -251,8 +252,7 @@ theorem narayana_gaps_unbounded (b : Nat) :
     ∃ n, b < narayana (n + 3) - narayana (n + 2) := by
   refine ⟨b + 3, ?_⟩
   rw [narayana_gap]
-  have h := add_two_le_narayana_add_three (b + 1)
-  have heq : narayana (b + 3) = narayana (b + 1 + 3) := rfl
+  have h := add_two_le_narayana_add_three b
   omega
 
 /-- Witnesses: small values, flat start, skipped numbers. -/
