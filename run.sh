@@ -309,3 +309,4 @@ cc -O2 -std=c11 -Wall -Wextra -o npi_strict_ceng61 npi_strict_ceng61.c && ./npi_
 cc -O2 -std=c11 -Wall -Wextra -o dea_number_strict_ceng62 dea_number_strict_ceng62.c && ./dea_number_strict_ceng62
 cc -O2 -std=c11 -Wall -Wextra -o top_rated_wording_audit69 top_rated_wording_audit69.c && ./top_rated_wording_audit69
 cc -O2 -std=c11 -Wall -Wextra -o nostr_json_strict_data61 nostr_json_strict_data61.c && ./nostr_json_strict_data61
+cc -O2 -std=c11 -Wall -Wextra -o critically_acclaimed_wording_audit70 critically_acclaimed_wording_audit70.c && ./critically_acclaimed_wording_audit70
