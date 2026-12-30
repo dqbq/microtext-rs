@@ -180,3 +180,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem59HexagonalBoundary.lean
           ~/.elan/bin/lean lean/Theorem60CenteredHexagonalBoundary.lean
           ~/.elan/bin/lean lean/Theorem61PronicBoundary.lean
+          ~/.elan/bin/lean lean/Theorem62OctagonalBoundary.lean
