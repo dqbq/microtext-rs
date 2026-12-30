@@ -164,9 +164,7 @@ theorem listMax_mem_cons : ∀ (x : Nat) (xs : List Nat),
           omega
         rw [hmax]
         show Mem x (x :: y :: ys)
-        simp only [Mem]
-        left
-        rfl
+        exact Or.inl rfl
       · have htail : Mem (listMax (y :: ys)) (y :: ys) := ih y
         have hmax : listMax (x :: y :: ys) = listMax (y :: ys) := by
           simp only [listMax]
