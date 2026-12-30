@@ -131,3 +131,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean18ConcatBoundary.lean
           ~/.elan/bin/lean lean/Theorem27OneSidedBoundBoundary.lean
           ~/.elan/bin/lean lean/Lean19ReplicateBoundary.lean
+          ~/.elan/bin/lean lean/Theorem28IntervalTouchingBoundary.lean
