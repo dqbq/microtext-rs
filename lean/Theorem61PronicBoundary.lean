@@ -61,7 +61,7 @@ theorem two_mul_sq (n : Nat) :
 theorem pronic_eq_sq_add (n : Nat) :
     pronic n = n * n + n := by
   show n * (n + 1) = n * n + n
-  rw [Nat.mul_succ, Nat.mul_one]
+  rw [Nat.mul_succ]
 
 /-- Exact step gap: each step adds the next even number. -/
 theorem pronic_succ (n : Nat) :
@@ -142,7 +142,7 @@ theorem pronic_double (n : Nat) :
   have h1 : pronic (2 * n) = (2 * n) * (2 * n + 1) := rfl
   have h2 : (2 * n) * (2 * n + 1) =
       (2 * n) * (2 * n) + 2 * n := by
-    rw [Nat.mul_succ, Nat.mul_one]
+    rw [Nat.mul_succ]
   have h3 := two_mul_sq n
   have h4 := pronic_eq_sq_add n
   omega
