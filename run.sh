@@ -107,3 +107,4 @@ cc -O2 -std=c11 -Wall -Wextra -o hysteresis_guard_ceng02 hysteresis_guard_ceng02
 cc -O2 -std=c11 -Wall -Wextra -o phone_contact_gate_data02 phone_contact_gate_data02.c && ./phone_contact_gate_data02
 cc -O2 -std=c11 -Wall -Wextra -o dropped_plan_audit03 dropped_plan_audit03.c && ./dropped_plan_audit03
 cc -O2 -std=c11 -Wall -Wextra -o circuit_breaker_ceng03 circuit_breaker_ceng03.c && ./circuit_breaker_ceng03
+cc -O2 -std=c11 -Wall -Wextra -o coordinate_pair_gate_data03 coordinate_pair_gate_data03.c && ./coordinate_pair_gate_data03
