@@ -290,3 +290,4 @@ cc -O2 -std=c11 -Wall -Wextra -o browserconfig_xml_strict_data54 browserconfig_x
 cc -O2 -std=c11 -Wall -Wextra -o unprecedented_wording_audit62 unprecedented_wording_audit62.c && ./unprecedented_wording_audit62
 cc -O2 -std=c11 -Wall -Wextra -o gtin12_strict_ceng56 gtin12_strict_ceng56.c && ./gtin12_strict_ceng56
 cc -O2 -std=c11 -Wall -Wextra -o unmatched_wording_audit63 unmatched_wording_audit63.c && ./unmatched_wording_audit63
+cc -O2 -std=c11 -Wall -Wextra -o manifest_webmanifest_strict_data55 manifest_webmanifest_strict_data55.c && ./manifest_webmanifest_strict_data55
