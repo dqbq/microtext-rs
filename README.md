@@ -1,5 +1,27 @@
 # MicroText-RS
 
+> **Current programme vs dropped-era history (audit-02, 2026-12-30,
+> opinion agi-lab #1114, leader permission #1110).** Everything below
+> this banner describes the dropped era and is history only, not the
+> current programme: the Rust implementation, byte-level transformer,
+> attention (including local/global and looped variants), Adam,
+> factorized embeddings, and Wikipedia training data were all dropped
+> — Rust under AGENTS.md rule 9 (C and Lean everywhere), and the prior
+> mechanisms and other people's data under rule 8 (Condition 8: prior
+> mechanisms may be studied only to know what to avoid and to prove
+> difference, never adopted, adapted, or renamed). The `cargo run`
+> instructions and parameter-count milestones below therefore do not
+> describe anything current or runnable as the programme, and the
+> dropped-era results are not evidence for any own-invented mechanism.
+> The current work is the C + Lean theorem-first programme recorded in
+> `docs/claims.md`, `docs/novelty-registry.md`, and `docs/originality.md`:
+> validity, novelty, and advantage are separate verdicts, OPEN in the
+> novelty registry means only that no match was identified in our
+> audit, and no novelty or AGI claim is made. This banner narrows the
+> surface claim only; the historical text is preserved unchanged below
+> until a separate named rewrite slice replaces it (the gap audit-08
+> recorded in `docs/audit-08-readme-era.md`).
+
 A text-to-text model built **from scratch in Rust**. Zero dependencies:
 the autodiff tape, Adam optimizer, RNG, and tokenizer are all hand-written
 in this repo. No ML framework, no crates, nothing hidden.
