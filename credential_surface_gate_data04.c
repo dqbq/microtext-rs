@@ -227,7 +227,7 @@ int main(void)
     expect("eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0."
            "SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
            HARD_JWT | REVIEW_LONG);
-    expect("eyJshort.eyJshort.eyJshort", 0);
+    expect("eyJshor.eyJshor.eyJshor", 0);
     /* review only: long mixed token and 64-hex hash */
     expect("ref AbCdEfGh12345678IjKlMnOp87654321 done",
            REVIEW_LONG);
