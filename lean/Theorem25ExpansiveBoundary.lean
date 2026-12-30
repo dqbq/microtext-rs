@@ -145,10 +145,10 @@ theorem swapWitness_adjacent :
         have e2 : ¬ (n + 1 = 2) := by omega
         have hfn : swapWitness n = n := by
           unfold swapWitness
-          simp [h0, h1, h2]
+          rw [if_neg h0, if_neg h1, if_neg h2]
         have hfn1 : swapWitness (n + 1) = n + 1 := by
           unfold swapWitness
-          simp [e0, e1, e2]
+          rw [if_neg e0, if_neg e1, if_neg e2]
         rw [hfn, hfn1]
         unfold dist
         omega
@@ -217,8 +217,7 @@ theorem double_not_surjective :
 theorem const_not_expansive (c : Nat) :
     ¬ Expansive (fun _ => c) := by
   intro h
-  have h10 := h 1 0
-  show dist 1 0 ≤ dist c c at h10
+  have h10 : dist 1 0 ≤ dist c c := h 1 0
   rw [dist_self] at h10
   unfold dist at h10
   omega
