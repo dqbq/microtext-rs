@@ -187,6 +187,6 @@ theorem double_not_nonexpansive :
     ¬ NonExpansive (fun n : Nat => 2 * n) := by
   intro h
   have h01 := h 0 1
-  decide at h01
+  exact (by decide : ¬ dist (2 * 0) (2 * 1) ≤ dist 0 1) h01
 
 end Th21Contraction
