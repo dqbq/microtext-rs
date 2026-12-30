@@ -137,3 +137,4 @@ cc -O2 -std=c11 -Wall -Wextra -o bounded_bitset_ceng11 bounded_bitset_ceng11.c &
 cc -O2 -std=c11 -Wall -Wextra -o additive_bounded_witness_theorem23 additive_bounded_witness_theorem23.c && ./additive_bounded_witness_theorem23
 cc -O2 -std=c11 -Wall -Wextra -o foldl_witness_lean16 foldl_witness_lean16.c && ./foldl_witness_lean16
 cc -O2 -std=c11 -Wall -Wextra -o nonexpansive_witness_theorem22 nonexpansive_witness_theorem22.c && ./nonexpansive_witness_theorem22
+cc -O2 -std=c11 -Wall -Wextra -o causal_attribution_audit18 causal_attribution_audit18.c && ./causal_attribution_audit18
