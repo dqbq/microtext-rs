@@ -121,3 +121,4 @@ cc -O2 -std=c11 -Wall -Wextra -o bounded_stack_ceng07 bounded_stack_ceng07.c && 
 cc -O2 -std=c11 -Wall -Wextra -o pair_length_ratio_data07 pair_length_ratio_data07.c && ./pair_length_ratio_data07
 cc -O2 -std=c11 -Wall -Wextra -o numeral_value_parity_data08 numeral_value_parity_data08.c && ./numeral_value_parity_data08
 cc -O2 -std=c11 -Wall -Wextra -o implication_direction_audit14 implication_direction_audit14.c && ./implication_direction_audit14
+cc -O2 -std=c11 -Wall -Wextra -o union_find_ceng08 union_find_ceng08.c && ./union_find_ceng08
