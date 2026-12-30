@@ -222,3 +222,4 @@ cc -O2 -std=c11 -Wall -Wextra -o benchmark_wording_audit39 benchmark_wording_aud
 cc -O2 -std=c11 -Wall -Wextra -o issn_strict_ceng33 issn_strict_ceng33.c && ./issn_strict_ceng33
 cc -O2 -std=c11 -Wall -Wextra -o json_lines_strict_data32 json_lines_strict_data32.c && ./json_lines_strict_data32
 cc -O2 -std=c11 -Wall -Wextra -o hype_wording_audit40 hype_wording_audit40.c && ./hype_wording_audit40
+cc -O2 -std=c11 -Wall -Wextra -o ini_strict_data33 ini_strict_data33.c && ./ini_strict_data33
