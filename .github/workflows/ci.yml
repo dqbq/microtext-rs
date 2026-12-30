@@ -63,8 +63,6 @@ jobs:
           ~/.elan/bin/lean lean/Lean02PackagedBlindDomain.lean
           ~/.elan/bin/lean lean/Theorem10BlindFamilyWitness.lean
           ~/.elan/bin/lean lean/Lean01ActiveOffsetMonotonicity.lean
-          ~/.elan/bin/lean lean/Lean01ActiveOffsetMonotonicity.lean
-          ~/.elan/bin/lean lean/Lean01ActiveOffsetMonotonicity.lean
           ~/.elan/bin/lean lean/Theorem02AffinePackagedInstance.lean
           ~/.elan/bin/lean lean/Theorem05ActiveOffsetScaling.lean
           ~/.elan/bin/lean lean/Lean08AgreementForcingBoundary.lean
@@ -113,3 +111,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem13FiniteRangeRepetitionBoundary.lean
           ~/.elan/bin/lean lean/Theorem14DiagonalBoundary.lean
           ~/.elan/bin/lean lean/Lean12TakeDropBoundary.lean
+          ~/.elan/bin/lean lean/Theorem15MonotoneGrowthBoundary.lean
