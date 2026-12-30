@@ -205,3 +205,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem76GcdBoundary.lean
           ~/.elan/bin/lean lean/Theorem77CenteredHeptagonalBoundary.lean
           ~/.elan/bin/lean lean/Theorem78ModularCongruenceBoundary.lean
+          ~/.elan/bin/lean lean/Theorem79CenteredNonagonalBoundary.lean
