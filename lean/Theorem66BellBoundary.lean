@@ -249,7 +249,8 @@ theorem bell_step_ge (n : Nat) :
     first step. -/
 theorem bell_strict_step_succ (n : Nat) :
     bell (n + 1) < bell (n + 2) := by
-  have h := bell_add_le_bell_succ (n + 1)
+  have h : bell (n + 1) + (n + 1) <= bell (n + 2) :=
+    bell_add_le_bell_succ (n + 1)
   omega
 
 theorem bell_mono_add (m k : Nat) :
