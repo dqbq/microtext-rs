@@ -134,7 +134,7 @@ theorem lean09diff_sum_sub_diff (a b : Int) :
 theorem lean09diff_scale (a b k : Int) :
     lean09Diff (k * a) (k * b) = k * lean09Diff a b := by
   unfold lean09Diff
-  ring
+  grind
 
 #check @lean09diff_shift_invariant
 #check @lean09diff_location_blind
