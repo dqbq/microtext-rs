@@ -68,6 +68,7 @@ theorem trib_strict_step (n : Nat) :
   show trib (n + 3) < trib ((n + 1) + 3)
   rw [trib_add_three (n + 1)]
   have heq : trib (n + 1 + 2) = trib (n + 3) := rfl
+  have heq2 : trib (n + 1 + 1) = trib (n + 2) := rfl
   have hpos := trib_add_two_pos n; omega
 
 /-- Exact step gap: sum of the two older history terms. -/
@@ -100,6 +101,7 @@ theorem succ_le_trib_add_three (n : Nat) :
     show n + 1 + 1 <= trib ((n + 1) + 3)
     rw [trib_add_three (n + 1)]
     have heq : trib (n + 1 + 2) = trib (n + 3) := rfl
+    have heq2 : trib (n + 1 + 1) = trib (n + 2) := rfl
     have hpos := trib_add_two_pos n; omega
 
 /-- Growth corridor, upper wall: a term at most triples its
@@ -190,8 +192,7 @@ theorem trib_gaps_unbounded (b : Nat) :
   refine ⟨b + 3, ?_⟩
   rw [trib_gap]
   have h := succ_le_trib_add_three (b + 1)
-  have heq : trib (b + 3 + 1) = trib (b + 1 + 3) := by
-    congr 1; omega
+  have heq : trib (b + 3 + 1) = trib (b + 1 + 3) := rfl
   omega
 
 /-- Witnesses: small values, flat starts, skipped numbers. -/
