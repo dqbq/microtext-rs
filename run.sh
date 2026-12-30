@@ -95,3 +95,4 @@ cc -O2 -std=c11 -Wall -Wextra -o terminal_punct_gate_data07 terminal_punct_gate_
 cc -O2 -std=c11 -Wall -Wextra -o decision_vocab_audit09 decision_vocab_audit09.c && ./decision_vocab_audit09
 cc -O2 -std=c11 -Wall -Wextra -o quorum_guard_ceng08 quorum_guard_ceng08.c && ./quorum_guard_ceng08
 cc -O2 -std=c11 -Wall -Wextra -o orphan_sign_gate_data08 orphan_sign_gate_data08.c && ./orphan_sign_gate_data08
+cc -O2 -std=c11 -Wall -Wextra -o rule_precedence_audit10 rule_precedence_audit10.c && ./rule_precedence_audit10
