@@ -43,6 +43,8 @@
   no imports. -/
 
 
+namespace Theorem128
+
 /-- Icosikaitetragonal numbers from scratch: seed 0,
     then each step adds `22n+1`. -/
 def itetg : Nat -> Nat
