@@ -112,3 +112,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean11TripleRotationBoundary.lean
           ~/.elan/bin/lean lean/Theorem13FiniteRangeRepetitionBoundary.lean
           ~/.elan/bin/lean lean/Theorem14DiagonalBoundary.lean
+          ~/.elan/bin/lean lean/Lean12TakeDropBoundary.lean
