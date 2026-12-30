@@ -131,3 +131,4 @@ cc -O2 -std=c11 -Wall -Wextra -o existence_construction_audit16 existence_constr
 cc -O2 -std=c11 -Wall -Wextra -o sentence_count_parity_gate_data10 sentence_count_parity_gate_data10.c && ./sentence_count_parity_gate_data10
 cc -O2 -std=c11 -Wall -Wextra -o monotone_periodic_witness_theorem20 monotone_periodic_witness_theorem20.c && ./monotone_periodic_witness_theorem20
 cc -O2 -std=c11 -Wall -Wextra -o contraction_witness_theorem21 contraction_witness_theorem21.c && ./contraction_witness_theorem21
+cc -O2 -std=c11 -Wall -Wextra -o comparative_claim_audit17 comparative_claim_audit17.c && ./comparative_claim_audit17
