@@ -157,3 +157,4 @@ cc -O2 -std=c11 -Wall -Wextra -o successor_step_witness_theorem29 successor_step
 cc -O2 -std=c11 -Wall -Wextra -o percentage_wording_audit20 percentage_wording_audit20.c && ./percentage_wording_audit20
 cc -O2 -std=c11 -Wall -Wextra -o range_witness_lean20 range_witness_lean20.c && ./range_witness_lean20
 cc -O2 -std=c11 -Wall -Wextra -o bounded_lru_ceng15 bounded_lru_ceng15.c && ./bounded_lru_ceng15
+cc -O2 -std=c11 -Wall -Wextra -o average_wording_audit21 average_wording_audit21.c && ./average_wording_audit21
