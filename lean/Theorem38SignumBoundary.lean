@@ -61,7 +61,9 @@ theorem sgn_mono {a b : Nat} (h : a ≤ b) : sgn a ≤ sgn b := by
 
 /-- Signum is idempotent: indicating an indicator changes nothing. -/
 theorem sgn_sgn (n : Nat) : sgn (sgn n) = sgn n := by
-  rcases sgn_eq_zero_or_one n with h | h <;> rw [h]
+  rcases sgn_eq_zero_or_one n with h | h
+  · rw [h]; exact sgn_zero
+  · rw [h]; exact sgn_one
 
 /-- A sum is zero iff both summands are. -/
 theorem sgn_add_eq_zero_iff {a b : Nat} :
