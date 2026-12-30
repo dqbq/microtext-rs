@@ -97,3 +97,4 @@ cc -O2 -std=c11 -Wall -Wextra -o quorum_guard_ceng08 quorum_guard_ceng08.c && ./
 cc -O2 -std=c11 -Wall -Wextra -o orphan_sign_gate_data08 orphan_sign_gate_data08.c && ./orphan_sign_gate_data08
 cc -O2 -std=c11 -Wall -Wextra -o rule_precedence_audit10 rule_precedence_audit10.c && ./rule_precedence_audit10
 cc -O2 -std=c11 -Wall -Wextra -o composition_gate_data09 composition_gate_data09.c && ./composition_gate_data09
+cc -O2 -std=c11 -Wall -Wextra -o rule_inventory_coverage_audit11 rule_inventory_coverage_audit11.c && ./rule_inventory_coverage_audit11
