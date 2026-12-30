@@ -87,3 +87,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem07BlindInvertibilityBoundary.lean
           ~/.elan/bin/lean lean/Theorem06BlindProductConverseBoundary.lean
           ~/.elan/bin/lean lean/Lean09DifferenceBoundary.lean
+          ~/.elan/bin/lean lean/Theorem09BlindSelectionBoundary.lean
