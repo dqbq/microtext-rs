@@ -306,3 +306,4 @@ cc -O2 -std=c11 -Wall -Wextra -o imo_number_strict_ceng60 imo_number_strict_ceng
 cc -O2 -std=c11 -Wall -Wextra -o best_in_class_wording_audit68 best_in_class_wording_audit68.c && ./best_in_class_wording_audit68
 cc -O2 -std=c11 -Wall -Wextra -o atproto_did_strict_data60 atproto_did_strict_data60.c && ./atproto_did_strict_data60
 cc -O2 -std=c11 -Wall -Wextra -o npi_strict_ceng61 npi_strict_ceng61.c && ./npi_strict_ceng61
+cc -O2 -std=c11 -Wall -Wextra -o dea_number_strict_ceng62 dea_number_strict_ceng62.c && ./dea_number_strict_ceng62
