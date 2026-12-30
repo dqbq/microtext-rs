@@ -130,8 +130,14 @@ theorem th06p_nonzero_load_bearing :
       Th06PBlind B ∧ ¬ Th06PBlind C ∧
       Th06PBlind (fun i x => B i x * C i x) ∧
       B 0 0 = 0 := by
-  obtain ⟨B, C, hB, hC, hBC⟩ := th06p_zero_hides_leak
-  exact ⟨B, C, hB, hC, hBC, rfl⟩
+  refine ⟨fun _i _x => 0, th06pMarker, ?_,
+    th06p_marker_not_blind, ?_, rfl⟩
+  · intro i j x
+    rfl
+  · intro i j x
+    show (0 : Rat) * th06pMarker i x =
+      (0 : Rat) * th06pMarker j x
+    grind
 
 /- (6) Packaged boundary: recovery exactly under nonzero, and
     without it a blind product proves nothing about either
