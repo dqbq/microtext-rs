@@ -219,3 +219,4 @@ cc -O2 -std=c11 -Wall -Wextra -o speedup_wording_audit37 speedup_wording_audit37
 cc -O2 -std=c11 -Wall -Wextra -o csv_quoting_strict_data31 csv_quoting_strict_data31.c && ./csv_quoting_strict_data31
 cc -O2 -std=c11 -Wall -Wextra -o latency_wording_audit38 latency_wording_audit38.c && ./latency_wording_audit38
 cc -O2 -std=c11 -Wall -Wextra -o benchmark_wording_audit39 benchmark_wording_audit39.c && ./benchmark_wording_audit39
+cc -O2 -std=c11 -Wall -Wextra -o issn_strict_ceng33 issn_strict_ceng33.c && ./issn_strict_ceng33
