@@ -141,3 +141,4 @@ cc -O2 -std=c11 -Wall -Wextra -o causal_attribution_audit18 causal_attribution_a
 cc -O2 -std=c11 -Wall -Wextra -o placeholder_parity_gate_data12 placeholder_parity_gate_data12.c && ./placeholder_parity_gate_data12
 cc -O2 -std=c11 -Wall -Wextra -o monotone_involution_witness_theorem24 monotone_involution_witness_theorem24.c && ./monotone_involution_witness_theorem24
 cc -O2 -std=c11 -Wall -Wextra -o bounded_hashset_ceng12 bounded_hashset_ceng12.c && ./bounded_hashset_ceng12
+cc -O2 -std=c11 -Wall -Wextra -o expansive_witness_theorem25 expansive_witness_theorem25.c && ./expansive_witness_theorem25

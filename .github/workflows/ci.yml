@@ -125,3 +125,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean16FoldlBoundary.lean
           ~/.elan/bin/lean lean/Theorem22NonExpansiveBoundary.lean
           ~/.elan/bin/lean lean/Theorem24MonotoneInvolutionBoundary.lean
+          ~/.elan/bin/lean lean/Theorem25ExpansiveBoundary.lean
