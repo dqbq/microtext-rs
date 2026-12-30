@@ -135,3 +135,4 @@ cc -O2 -std=c11 -Wall -Wextra -o comparative_claim_audit17 comparative_claim_aud
 cc -O2 -std=c11 -Wall -Wextra -o unit_currency_parity_gate_data11 unit_currency_parity_gate_data11.c && ./unit_currency_parity_gate_data11
 cc -O2 -std=c11 -Wall -Wextra -o bounded_bitset_ceng11 bounded_bitset_ceng11.c && ./bounded_bitset_ceng11
 cc -O2 -std=c11 -Wall -Wextra -o additive_bounded_witness_theorem23 additive_bounded_witness_theorem23.c && ./additive_bounded_witness_theorem23
+cc -O2 -std=c11 -Wall -Wextra -o foldl_witness_lean16 foldl_witness_lean16.c && ./foldl_witness_lean16
