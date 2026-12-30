@@ -154,7 +154,8 @@ theorem lean20from_split (k m n : Nat) :
       rw [hcount]
       simp only [lean20From, lean20Append]
       congr 1
-      rw [ih (k := k + 1)]
+      rw [ih (k := k + 1), Nat.add_assoc k 1 m,
+        Nat.add_comm 1 m]
 
 /- The start is recoverable at positive count. -/
 theorem lean20from_start_of_pos {k j n : Nat}
