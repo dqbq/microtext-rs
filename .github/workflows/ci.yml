@@ -238,3 +238,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem98HeptagonalPyramidalBoundary.lean
           ~/.elan/bin/lean lean/Theorem99CenteredNonadecagonalBoundary.lean
           ~/.elan/bin/lean lean/Theorem100DecagonalPyramidalBoundary.lean
+          ~/.elan/bin/lean lean/Theorem102HendecagonalPyramidalBoundary.lean
