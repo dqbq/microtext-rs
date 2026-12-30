@@ -104,3 +104,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem06EquivalenceClassBoundary.lean
           ~/.elan/bin/lean lean/Theorem09CompositionBoundary.lean
           ~/.elan/bin/lean lean/Lean05FourOffsetSignScope.lean
+          ~/.elan/bin/lean lean/Theorem08EqualityPropositionBoundary.lean
