@@ -71,7 +71,7 @@ theorem lean13len_app (xs ys : List Nat) :
     lean13Len (lean13App xs ys) =
       lean13Len xs + lean13Len ys := by
   induction xs with
-  | nil => rfl
+  | nil => simp [lean13App, lean13Len]
   | cons x xs ih =>
       show lean13Len (lean13App xs ys) + 1 =
         (lean13Len xs + 1) + lean13Len ys
@@ -130,7 +130,7 @@ theorem lean13rev_rev (xs : List Nat) :
           = lean13Rev (lean13App (lean13Rev xs) [x]) := rfl
         _ = lean13App (lean13Rev [x]) (lean13Rev (lean13Rev xs)) :=
             lean13rev_app (lean13Rev xs) [x]
-        _ = lean13App [x] xs := by rw [ih]
+        _ = lean13App [x] xs := by rw [ih, lean13rev_singleton]
         _ = x :: xs := rfl
 
 /- Hence reversal is injective: equal reversals come
