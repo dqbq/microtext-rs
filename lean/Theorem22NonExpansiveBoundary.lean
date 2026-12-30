@@ -162,6 +162,7 @@ theorem id_not_blind : ¬ Blind id := by
 theorem succ_nonexpansive :
     NonExpansive (fun n : Nat => n + 1) := by
   intro a b
+  show dist (a + 1) (b + 1) ≤ dist a b
   unfold dist
   omega
 
@@ -180,6 +181,7 @@ theorem succ_not_surjective :
 theorem pred_nonexpansive :
     NonExpansive (fun n : Nat => n - 1) := by
   intro a b
+  show dist (a - 1) (b - 1) ≤ dist a b
   unfold dist
   omega
 
