@@ -176,3 +176,4 @@ cc -O2 -std=c11 -Wall -Wextra -o halving_witness_theorem36 halving_witness_theor
 cc -O2 -std=c11 -Wall -Wextra -o temperature_parity_gate_data18 temperature_parity_gate_data18.c && ./temperature_parity_gate_data18
 cc -O2 -std=c11 -Wall -Wextra -o extremal_wording_audit24 extremal_wording_audit24.c && ./extremal_wording_audit24
 cc -O2 -std=c11 -Wall -Wextra -o bounded_varint_ceng18 bounded_varint_ceng18.c && ./bounded_varint_ceng18
+cc -O2 -std=c11 -Wall -Wextra -o crc32_ceng19 crc32_ceng19.c && ./crc32_ceng19
