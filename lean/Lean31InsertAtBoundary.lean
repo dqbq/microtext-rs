@@ -111,7 +111,6 @@ theorem lean31LenInsertAt (n x : Nat)
       rw [lean31InsertAtConsSucc]
       simp only [lean31Len]
       rw [ih]
-      omega
 
 /- The inserted value is a member of the output,
     wherever it lands. -/
@@ -134,7 +133,7 @@ theorem lean31MemInsertAtSelf (n x : Nat)
       exact Or.inl rfl
     | succ n =>
       rw [lean31InsertAtConsSucc]
-      exact Or.inr ih
+      exact Or.inr (ih n)
 
 /- Every original member survives insertion:
     nothing is lost. -/
@@ -154,7 +153,7 @@ theorem lean31MemPreserved (n x y : Nat)
       rw [lean31InsertAtConsSucc]
       cases hy with
       | inl hy => exact Or.inl hy
-      | inr hy => exact Or.inr (ih hy)
+      | inr hy => exact Or.inr (ih n hy)
 
 /- Every output member is either the inserted
     value or an original member: inserting
@@ -190,7 +189,7 @@ theorem lean31MemFromInsertAt (n x y : Nat)
       cases hy with
       | inl hy => exact Or.inr (Or.inl hy)
       | inr hy =>
-        cases ih hy with
+        cases ih n hy with
         | inl h => exact Or.inl h
         | inr h => exact Or.inr (Or.inr h)
 
