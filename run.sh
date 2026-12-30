@@ -124,3 +124,4 @@ cc -O2 -std=c11 -Wall -Wextra -o implication_direction_audit14 implication_direc
 cc -O2 -std=c11 -Wall -Wextra -o union_find_ceng08 union_find_ceng08.c && ./union_find_ceng08
 cc -O2 -std=c11 -Wall -Wextra -o bounded_heap_ceng09 bounded_heap_ceng09.c && ./bounded_heap_ceng09
 cc -O2 -std=c11 -Wall -Wextra -o quantifier_strength_audit15 quantifier_strength_audit15.c && ./quantifier_strength_audit15
+cc -O2 -std=c11 -Wall -Wextra -o negation_parity_gate_data09 negation_parity_gate_data09.c && ./negation_parity_gate_data09
