@@ -148,3 +148,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean24FindBoundary.lean
           ~/.elan/bin/lean lean/Theorem38SignumBoundary.lean
           ~/.elan/bin/lean lean/Lean25TakeWhileBoundary.lean
+          ~/.elan/bin/lean lean/Theorem40FactorialBoundary.lean
