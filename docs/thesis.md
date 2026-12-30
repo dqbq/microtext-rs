@@ -1,3 +1,57 @@
+> **Dropped-era history, not the current programme (audit-12,
+> 2026-12-30, opinion agi-lab #1268, leader permission #1264).**
+> Everything below this banner is the 2026-12-29 thesis direction
+> preserved as history only. It authorises nothing and is not
+> evidence for any own-invented mechanism. In particular:
+>
+> - Chapters 2–4 name prior mechanisms that are retired in
+>   `docs/claims.md` under Condition 8 (AGENTS.md rule 8: prior
+>   mechanisms may be studied only to avoid them and prove
+>   difference, never adopted, adapted, or renamed): sheaf-style
+>   local/global consistency is C-004 RETIRED / DROP-prior
+>   (sheaf neural-network literature), looped shared-weight
+>   fixed-point stability is C-005 RETIRED / DROP-prior
+>   (looped/recurrent-depth architectures and contraction
+>   fixed-point theory), and factorized-embedding capacity is
+>   C-006 RETIRED / DROP-prior (factorized/low-rank embeddings
+>   and information-bottleneck literature).
+> - The "testable against conventional attention" plan and the
+>   "more efficiently / stronger guarantees than conventional
+>   attention" question below are not live: multi-layer
+>   attention composing into higher-order dependencies is
+>   C-001 BACKGROUND / AVOID-ONLY prior art, the efficiency
+>   conjecture is C-003 SUSPENDED for undefined terms
+>   ("certain structured dependencies", "comparable
+>   resources", "stronger guarantees" were never defined), and
+>   building prior attention as a comparator would itself
+>   violate Condition 8 (see also R-008). No efficiency or
+>   advantage claim may cite this file.
+> - The continuity argument (byte-level model, local/global
+>   heads, looped architecture), the Wikipedia proving ground,
+>   and "from scratch in Rust" are dropped: Rust is dropped
+>   completely under AGENTS.md rule 9 (C and Lean everywhere),
+>   and the dropped-era results are not evidence for the
+>   current programme.
+> - "A new interaction algebra … can [create new AI]", "at
+>   least one important, original … contribution", and the
+>   PhD framing below state a target, not an established
+>   result. Validity, novelty, and advantage are three
+>   separate verdicts; OPEN in `docs/novelty-registry.md`
+>   means only that no match was identified in our audit; no
+>   novelty or AGI claim is made, and a degree is a
+>   university's to award on showing research. The
+>   "PROVISIONALLY VERIFIED" wording for Theorem 1 below is
+>   superseded by C-002: validity proven only within its
+>   stated grid scope, novelty PRIOR (classical functional
+>   ANOVA / Hoeffding interaction order), advantage
+>   unestablished.
+>
+> The controlling current documents are `docs/claims.md`,
+> `docs/novelty-registry.md`, and `docs/originality.md`. This
+> banner narrows the surface claim only; the historical text
+> is preserved unchanged below until a separate named rewrite
+> slice replaces it.
+
 # Thesis direction (researcher's decision, 2026-12-29)
 
 # Higher-Order Mathematical Foundations of Sequence Computation
