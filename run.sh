@@ -263,3 +263,4 @@ cc -O2 -std=c11 -Wall -Wextra -o codeowners_strict_data45 codeowners_strict_data
 cc -O2 -std=c11 -Wall -Wextra -o ismn_strict_ceng46 ismn_strict_ceng46.c && ./ismn_strict_ceng46
 cc -O2 -std=c11 -Wall -Wextra -o foolproof_wording_audit54 foolproof_wording_audit54.c && ./foolproof_wording_audit54
 cc -O2 -std=c11 -Wall -Wextra -o sscc_strict_ceng47 sscc_strict_ceng47.c && ./sscc_strict_ceng47
+cc -O2 -std=c11 -Wall -Wextra -o robots_strict_data46 robots_strict_data46.c && ./robots_strict_data46
