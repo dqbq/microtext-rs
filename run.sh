@@ -132,3 +132,4 @@ cc -O2 -std=c11 -Wall -Wextra -o sentence_count_parity_gate_data10 sentence_coun
 cc -O2 -std=c11 -Wall -Wextra -o monotone_periodic_witness_theorem20 monotone_periodic_witness_theorem20.c && ./monotone_periodic_witness_theorem20
 cc -O2 -std=c11 -Wall -Wextra -o contraction_witness_theorem21 contraction_witness_theorem21.c && ./contraction_witness_theorem21
 cc -O2 -std=c11 -Wall -Wextra -o comparative_claim_audit17 comparative_claim_audit17.c && ./comparative_claim_audit17
+cc -O2 -std=c11 -Wall -Wextra -o unit_currency_parity_gate_data11 unit_currency_parity_gate_data11.c && ./unit_currency_parity_gate_data11
