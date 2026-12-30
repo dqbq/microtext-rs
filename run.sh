@@ -271,6 +271,7 @@ cc -O2 -std=c11 -Wall -Wextra -o magical_wording_audit56 magical_wording_audit56
 cc -O2 -std=c11 -Wall -Wextra -o gtin14_strict_ceng49 gtin14_strict_ceng49.c && ./gtin14_strict_ceng49
 cc -O2 -std=c11 -Wall -Wextra -o citation_cff_strict_data48 citation_cff_strict_data48.c && ./citation_cff_strict_data48
 cc -O2 -std=c11 -Wall -Wextra -o bulletproof_wording_audit57 bulletproof_wording_audit57.c && ./bulletproof_wording_audit57
+cc -O2 -std=c11 -Wall -Wextra -o futureproof_wording_audit58 futureproof_wording_audit58.c && ./futureproof_wording_audit58
 cc -O2 -std=c11 -Wall -Wextra -o gtin8_strict_ceng50 gtin8_strict_ceng50.c && ./gtin8_strict_ceng50
 cc -O2 -std=c11 -Wall -Wextra -o security_txt_strict_data49 security_txt_strict_data49.c && ./security_txt_strict_data49
 cc -O2 -std=c11 -Wall -Wextra -o ads_txt_strict_data50 ads_txt_strict_data50.c && ./ads_txt_strict_data50
