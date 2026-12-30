@@ -172,14 +172,14 @@ theorem syl_lt_add_succ (m k : Nat) :
 theorem syl_strict_mono {m n : Nat} (h : m < n) :
     syl m < syl n := by
   obtain ⟨k, hk⟩ := Nat.le.dest (show m + 1 <= n by omega)
-  rw [hk]
+  rw [← hk]
   exact syl_lt_add_succ m k
 
 /-- Monotonicity in the index. -/
 theorem syl_mono {m n : Nat} (h : m <= n) :
     syl m <= syl n := by
   by_cases heq : m = n
-  · rw [heq]
+  · rw [heq]; exact Nat.le_refl _
   · have h' := syl_strict_mono (show m < n by omega); omega
 
 /-- Injectivity: no value repeats, unlike the flat starts
