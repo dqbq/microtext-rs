@@ -193,7 +193,7 @@ theorem drop_not_downStep : ¬ DownStep drop := by
     level at its own position: the forced hit is attainable. -/
 theorem id_unit_steps_hits :
     UpStep (fun i => i) ∧ DownStep (fun i => i) ∧
-    ∀ k, ∃ i, (fun j => j) i = k :=
+    ∀ k : Nat, ∃ i : Nat, (fun j : Nat => j) i = k :=
   ⟨fun i => by show i + 1 ≤ i + 1; omega,
    fun i => by show i ≤ (i + 1) + 1; omega,
    fun k => ⟨k, rfl⟩⟩
@@ -206,7 +206,7 @@ theorem const_two_misses_one :
     ∀ i, (fun _i => 2) i ≠ 1 :=
   ⟨fun _i => by show (2 : Nat) ≤ 2 + 1; omega,
    rfl,
-   fun _i => by decide⟩
+   fun _i => by show (2 : Nat) ≠ 1; decide⟩
 
 /- (5b) End hypothesis is load-bearing: constant 0 has unit
     steps and starts below level 1, but ends below it and
@@ -216,7 +216,7 @@ theorem const_zero_misses_one :
     ∀ i, (fun _i => 0) i ≠ 1 :=
   ⟨fun _i => by show (0 : Nat) ≤ 0 + 1; omega,
    rfl,
-   fun _i => by decide⟩
+   fun _i => by show (0 : Nat) ≠ 1; decide⟩
 
 /- Full boundary packaged: unit steps force an exact hit on any
     crossing in either direction and a miss certifies the
@@ -234,7 +234,7 @@ theorem discrete_crossing_boundary :
     (drop 0 = 2 ∧ drop 1 = 0 ∧ (∀ i, drop i ≠ 1) ∧
       (∀ i, drop i ≤ drop (i + 1) + 2) ∧ ¬ DownStep drop) ∧
     (UpStep (fun i => i) ∧ DownStep (fun i => i) ∧
-      ∀ k, ∃ i, (fun j => j) i = k) :=
+      ∀ k : Nat, ∃ i : Nat, (fun j : Nat => j) i = k) :=
   ⟨fun _f hf k n h0 hn => hit_up hf k n h0 hn,
    fun _f hf k n h0 hn => hit_down hf k n h0 hn,
    ⟨jump_crosses_and_misses_one.1, jump_crosses_and_misses_one.2.1,
