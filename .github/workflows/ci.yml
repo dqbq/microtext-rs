@@ -89,3 +89,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem08BlindPairBoundary.lean
           ~/.elan/bin/lean lean/Lean09DifferenceBoundary.lean
           ~/.elan/bin/lean lean/Theorem09BlindSelectionBoundary.lean
+          ~/.elan/bin/lean lean/Lean10QuadraticDetermining.lean
