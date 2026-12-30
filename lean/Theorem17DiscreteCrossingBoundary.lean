@@ -202,8 +202,8 @@ theorem id_unit_steps_hits :
     steps and ends above level 1, but starts above it and
     misses it, so (1) cannot drop f 0 <= k. -/
 theorem const_two_misses_one :
-    UpStep (fun _i => 2) ∧ (fun _i => 2) 1 = 2 ∧
-    ∀ i, (fun _i => 2) i ≠ 1 :=
+    UpStep (fun _i : Nat => (2 : Nat)) ∧ (fun _i : Nat => (2 : Nat)) 1 = 2 ∧
+    ∀ i : Nat, (fun _i : Nat => (2 : Nat)) i ≠ 1 :=
   ⟨fun _i => by show (2 : Nat) ≤ 2 + 1; omega,
    rfl,
    fun _i => by show (2 : Nat) ≠ 1; decide⟩
@@ -212,8 +212,8 @@ theorem const_two_misses_one :
     steps and starts below level 1, but ends below it and
     misses it, so (1) cannot drop k <= f n. -/
 theorem const_zero_misses_one :
-    UpStep (fun _i => 0) ∧ (fun _i => 0) 0 = 0 ∧
-    ∀ i, (fun _i => 0) i ≠ 1 :=
+    UpStep (fun _i : Nat => (0 : Nat)) ∧ (fun _i : Nat => (0 : Nat)) 0 = 0 ∧
+    ∀ i : Nat, (fun _i : Nat => (0 : Nat)) i ≠ 1 :=
   ⟨fun _i => by show (0 : Nat) ≤ 0 + 1; omega,
    rfl,
    fun _i => by show (0 : Nat) ≠ 1; decide⟩
