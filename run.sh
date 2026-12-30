@@ -138,3 +138,4 @@ cc -O2 -std=c11 -Wall -Wextra -o additive_bounded_witness_theorem23 additive_bou
 cc -O2 -std=c11 -Wall -Wextra -o foldl_witness_lean16 foldl_witness_lean16.c && ./foldl_witness_lean16
 cc -O2 -std=c11 -Wall -Wextra -o nonexpansive_witness_theorem22 nonexpansive_witness_theorem22.c && ./nonexpansive_witness_theorem22
 cc -O2 -std=c11 -Wall -Wextra -o causal_attribution_audit18 causal_attribution_audit18.c && ./causal_attribution_audit18
+cc -O2 -std=c11 -Wall -Wextra -o placeholder_parity_gate_data12 placeholder_parity_gate_data12.c && ./placeholder_parity_gate_data12
