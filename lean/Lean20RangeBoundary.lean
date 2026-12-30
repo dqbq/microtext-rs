@@ -164,7 +164,6 @@ theorem lean20from_start_of_pos {k j n : Nat}
   have h' : k :: lean20From (k + 1) n =
       j :: lean20From (j + 1) n := h
   injection h' with h1 _h2
-  exact h1
 
 /- At zero the start collapses. -/
 theorem lean20from_zero_collapse :
