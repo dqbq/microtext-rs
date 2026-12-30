@@ -152,3 +152,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem40FactorialBoundary.lean
           ~/.elan/bin/lean lean/Theorem41TriangularBoundary.lean
           ~/.elan/bin/lean lean/Theorem42SquareBoundary.lean
+          ~/.elan/bin/lean lean/Theorem43FibonacciBoundary.lean
