@@ -165,3 +165,4 @@ cc -O2 -std=c11 -Wall -Wextra -o ordinal_parity_gate_data16 ordinal_parity_gate_
 cc -O2 -std=c11 -Wall -Wextra -o sum_witness_lean21 sum_witness_lean21.c && ./sum_witness_lean21
 cc -O2 -std=c11 -Wall -Wextra -o rank_wording_audit22 rank_wording_audit22.c && ./rank_wording_audit22
 cc -O2 -std=c11 -Wall -Wextra -o bounded_ttl_ceng16 bounded_ttl_ceng16.c && ./bounded_ttl_ceng16
+cc -O2 -std=c11 -Wall -Wextra -o capped_addition_cancellation_witness_theorem33 capped_addition_cancellation_witness_theorem33.c && ./capped_addition_cancellation_witness_theorem33
