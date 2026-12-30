@@ -197,3 +197,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem71CenteredSquareBoundary.lean
           ~/.elan/bin/lean lean/Theorem72TriplingPlusOneBoundary.lean
           ~/.elan/bin/lean lean/Theorem73CenteredTriangularBoundary.lean
+          ~/.elan/bin/lean lean/Theorem74DivisibilityBoundary.lean
