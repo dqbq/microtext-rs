@@ -154,7 +154,7 @@ theorem sternF_pos :
     | zero => omega
     | succ n =>
       cases n with
-      | zero => decide
+      | zero => exact Nat.le_refl 1
       | succ m =>
         rw [sternF_succ_succ]
         by_cases hc : (m + 2) % 2 = 0
@@ -198,10 +198,10 @@ theorem sternF_le :
   | succ fuel ih =>
     intro n hle
     cases n with
-    | zero => decide
+    | zero => exact Nat.le_refl 0
     | succ n =>
       cases n with
-      | zero => decide
+      | zero => exact Nat.le_refl 1
       | succ m =>
         rw [sternF_succ_succ]
         by_cases hc : (m + 2) % 2 = 0
@@ -268,7 +268,6 @@ theorem stern_pow_two_sub_one (n : Nat) :
     rw [heq, stern_odd, ih,
       show 2 ^ (n + 1) - 1 + 1 = 2 ^ (n + 1) from by omega,
       stern_pow_two]
-    omega
 
 /-- No skipped values: every positive integer is hit, at
     one below a power of two.  This is the opposite boundary
