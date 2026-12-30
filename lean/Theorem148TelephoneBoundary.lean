@@ -88,7 +88,8 @@ theorem succ_le_succ_mul (n s : Nat) (hs : 1 <= s) :
   cases s with
   | zero => omega
   | succ s =>
-    have h := Nat.mul_succ (n + 1) s
+    have h : (n + 1) * (s + 1) = (n + 1) * s + (n + 1) :=
+      Nat.mul_succ (n + 1) s
     omega
 
 /-- Each value from `tel 2` on dominates the sum
