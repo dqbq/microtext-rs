@@ -99,7 +99,7 @@ theorem lean20mem_from (y k n : Nat) :
         cases h with
         | inl hy =>
             subst hy
-            exact ⟨Nat.le_refl k, by omega⟩
+            exact ⟨by omega, by omega⟩
         | inr h =>
             obtain ⟨h1, h2⟩ := h
             exact ⟨by omega, by omega⟩
@@ -155,9 +155,6 @@ theorem lean20from_split (k m n : Nat) :
       simp only [lean20From, lean20Append]
       congr 1
       rw [ih (k := k + 1)]
-      have hstart : k + 1 + m = k + (m + 1) := by
-        omega
-      rw [hstart]
 
 /- The start is recoverable at positive count. -/
 theorem lean20from_start_of_pos {k j n : Nat}
