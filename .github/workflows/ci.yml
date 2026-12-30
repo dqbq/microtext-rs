@@ -137,3 +137,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem30ExponentialCauchyBoundary.lean
           ~/.elan/bin/lean lean/Theorem31DoublingStepBoundary.lean
           ~/.elan/bin/lean lean/Lean21SumBoundary.lean
+          ~/.elan/bin/lean lean/Theorem32MaxMinMonotoneBoundary.lean
