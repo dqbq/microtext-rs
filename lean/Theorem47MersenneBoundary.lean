@@ -157,7 +157,7 @@ theorem mer_witnesses :
     mer 3 = 7 ∧ mer 4 = 15 ∧ mer 5 = 31 ∧
     mer 4 + 1 = 2 * (mer 3 + 1) ∧
     mer 2 < 4 ∧ 4 < mer 3 ∧
-    mer 3 < 6 ∧ 6 < mer 4 := by
+    mer 3 < 14 ∧ 14 < mer 4 := by
   decide
 
 end Theorem47
