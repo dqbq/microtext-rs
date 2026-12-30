@@ -118,3 +118,4 @@ cc -O2 -std=c11 -Wall -Wextra -o lease_heartbeat_ceng05 lease_heartbeat_ceng05.c
 cc -O2 -std=c11 -Wall -Wextra -o consecutive_dup_line_data06 consecutive_dup_line_data06.c && ./consecutive_dup_line_data06
 cc -O2 -std=c11 -Wall -Wextra -o bounded_ring_ceng06 bounded_ring_ceng06.c && ./bounded_ring_ceng06
 cc -O2 -std=c11 -Wall -Wextra -o bounded_stack_ceng07 bounded_stack_ceng07.c && ./bounded_stack_ceng07
+cc -O2 -std=c11 -Wall -Wextra -o pair_length_ratio_data07 pair_length_ratio_data07.c && ./pair_length_ratio_data07
