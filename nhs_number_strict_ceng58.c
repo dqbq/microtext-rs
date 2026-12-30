@@ -479,7 +479,7 @@ int main(void)
 
                 snprintf(body, sizeof body, "%03u%06u",
                          prefixes[pi],
-                         (k * 37u + pi * 101u) % 1000000u);
+                         (k * 37u + (unsigned)pi * 101u) % 1000000u);
                 memset(built, '?', sizeof built);
                 rc = nhs_number_build(body,
                                       NHS_NUMBER_BODY_LEN,
