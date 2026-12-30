@@ -297,3 +297,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem143CenteredTetracontapentagonalBoundary.lean
           ~/.elan/bin/lean lean/Theorem144CenteredTetracontahexagonalBoundary.lean
           ~/.elan/bin/lean lean/Theorem145CenteredTetracontaheptagonalBoundary.lean
+          ~/.elan/bin/lean lean/Theorem147DerangementBoundary.lean
