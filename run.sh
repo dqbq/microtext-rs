@@ -282,3 +282,4 @@ cc -O2 -std=c11 -Wall -Wextra -o grai_strict_ceng52 grai_strict_ceng52.c && ./gr
 cc -O2 -std=c11 -Wall -Wextra -o llms_txt_strict_data52 llms_txt_strict_data52.c && ./llms_txt_strict_data52
 cc -O2 -std=c11 -Wall -Wextra -o enterprise_ready_wording_audit60 enterprise_ready_wording_audit60.c && ./enterprise_ready_wording_audit60
 cc -O2 -std=c11 -Wall -Wextra -o gdti_strict_ceng53 gdti_strict_ceng53.c && ./gdti_strict_ceng53
+cc -O2 -std=c11 -Wall -Wextra -o gsrn_strict_ceng54 gsrn_strict_ceng54.c && ./gsrn_strict_ceng54
