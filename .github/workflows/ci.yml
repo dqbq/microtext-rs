@@ -100,3 +100,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem04BlindRowDeterminationBoundary.lean
           ~/.elan/bin/lean lean/Lean03ListMaximumBoundary.lean
           ~/.elan/bin/lean lean/Theorem07BlindMonusBoundary.lean
+          ~/.elan/bin/lean lean/Theorem06EquivalenceClassBoundary.lean
