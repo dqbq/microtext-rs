@@ -283,3 +283,4 @@ cc -O2 -std=c11 -Wall -Wextra -o llms_txt_strict_data52 llms_txt_strict_data52.c
 cc -O2 -std=c11 -Wall -Wextra -o enterprise_ready_wording_audit60 enterprise_ready_wording_audit60.c && ./enterprise_ready_wording_audit60
 cc -O2 -std=c11 -Wall -Wextra -o gdti_strict_ceng53 gdti_strict_ceng53.c && ./gdti_strict_ceng53
 cc -O2 -std=c11 -Wall -Wextra -o gsrn_strict_ceng54 gsrn_strict_ceng54.c && ./gsrn_strict_ceng54
+cc -O2 -std=c11 -Wall -Wextra -o turnkey_wording_audit61 turnkey_wording_audit61.c && ./turnkey_wording_audit61
