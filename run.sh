@@ -201,3 +201,4 @@ cc -O2 -std=c11 -Wall -Wextra -o uuid_strict_ceng25 uuid_strict_ceng25.c && ./uu
 cc -O2 -std=c11 -Wall -Wextra -o power_parity_gate_data26 power_parity_gate_data26.c && ./power_parity_gate_data26
 cc -O2 -std=c11 -Wall -Wextra -o deterministic_wording_audit32 deterministic_wording_audit32.c && ./deterministic_wording_audit32
 cc -O2 -std=c11 -Wall -Wextra -o semver_strict_ceng26 semver_strict_ceng26.c && ./semver_strict_ceng26
+cc -O2 -std=c11 -Wall -Wextra -o corpus_line_length_distribution_gate_data27 corpus_line_length_distribution_gate_data27.c && ./corpus_line_length_distribution_gate_data27
