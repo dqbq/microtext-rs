@@ -171,3 +171,4 @@ cc -O2 -std=c11 -Wall -Wextra -o distance_witness_theorem35 distance_witness_the
 cc -O2 -std=c11 -Wall -Wextra -o zero_failure_wording_audit23 zero_failure_wording_audit23.c && ./zero_failure_wording_audit23
 cc -O2 -std=c11 -Wall -Wextra -o fraction_parity_gate_data17 fraction_parity_gate_data17.c && ./fraction_parity_gate_data17
 cc -O2 -std=c11 -Wall -Wextra -o bounded_builder_ceng17 bounded_builder_ceng17.c && ./bounded_builder_ceng17
+cc -O2 -std=c11 -Wall -Wextra -o median_three_witness_theorem34 median_three_witness_theorem34.c && ./median_three_witness_theorem34
