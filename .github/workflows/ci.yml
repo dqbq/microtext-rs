@@ -123,3 +123,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean15FilterBoundary.lean
           ~/.elan/bin/lean lean/Theorem23AdditiveBoundedBoundary.lean
           ~/.elan/bin/lean lean/Lean16FoldlBoundary.lean
+          ~/.elan/bin/lean lean/Theorem22NonExpansiveBoundary.lean
