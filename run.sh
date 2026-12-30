@@ -303,3 +303,4 @@ cc -O2 -std=c11 -Wall -Wextra -o figi_strict_ceng59 figi_strict_ceng59.c && ./fi
 cc -O2 -std=c11 -Wall -Wextra -o industry_leading_wording_audit67 industry_leading_wording_audit67.c && ./industry_leading_wording_audit67
 cc -O2 -std=c11 -Wall -Wextra -o gpc_json_strict_data59 gpc_json_strict_data59.c && ./gpc_json_strict_data59
 cc -O2 -std=c11 -Wall -Wextra -o imo_number_strict_ceng60 imo_number_strict_ceng60.c && ./imo_number_strict_ceng60
+cc -O2 -std=c11 -Wall -Wextra -o best_in_class_wording_audit68 best_in_class_wording_audit68.c && ./best_in_class_wording_audit68
