@@ -240,3 +240,4 @@ cc -O2 -std=c11 -Wall -Wextra -o editorconfig_strict_data37 editorconfig_strict_
 cc -O2 -std=c11 -Wall -Wextra -o portability_wording_audit46 portability_wording_audit46.c && ./portability_wording_audit46
 cc -O2 -std=c11 -Wall -Wextra -o orcid_strict_ceng39 orcid_strict_ceng39.c && ./orcid_strict_ceng39
 cc -O2 -std=c11 -Wall -Wextra -o gitattributes_strict_data38 gitattributes_strict_data38.c && ./gitattributes_strict_data38
+cc -O2 -std=c11 -Wall -Wextra -o npmrc_strict_data39 npmrc_strict_data39.c && ./npmrc_strict_data39
