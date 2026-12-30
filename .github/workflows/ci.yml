@@ -191,3 +191,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem67SternBoundary.lean
           ~/.elan/bin/lean lean/Theorem68NarayanaBoundary.lean
           ~/.elan/bin/lean lean/Theorem69TetrahedralBoundary.lean
+          ~/.elan/bin/lean lean/Theorem70SylvesterBoundary.lean
