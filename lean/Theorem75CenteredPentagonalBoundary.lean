@@ -92,10 +92,11 @@ theorem cpe_mono {m n : Nat} (h : m <= n) :
     cpe m <= cpe n := by
   obtain ⟨d, rfl⟩ := Nat.le.dest h
   induction d with
-  | zero => rw [Nat.add_zero]
+  | zero => rw [Nat.add_zero]; exact Nat.le_refl _
   | succ d ih =>
-    rw [Nat.add_succ]
     have hstep := cpe_mono_step (m + d)
+    have heq : m + (d + 1) = (m + d) + 1 := by omega
+    rw [heq]
     omega
 
 /-- The `5k+1` invariant: every value is five times
@@ -133,7 +134,7 @@ theorem cpe_eq_six_iff {n : Nat} :
   · intro h
     by_cases hn : n <= 1
     · by_cases h0 : n = 0
-      · rw [h0] at h; decide at h
+      · rw [h0, cpe_zero] at h; omega
       · omega
     · have hge : cpe 2 <= cpe n := cpe_mono (by omega)
       rw [cpe_two] at hge
