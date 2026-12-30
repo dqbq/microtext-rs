@@ -104,3 +104,4 @@ cc -O2 -std=c11 -Wall -Wextra -o bracket_quote_gate_data10 bracket_quote_gate_da
 cc -O2 -std=c11 -Wall -Wextra -o refcount_guard_ceng01 refcount_guard_ceng01.c && ./refcount_guard_ceng01
 cc -O2 -std=c11 -Wall -Wextra -o contact_surface_gate_data01 contact_surface_gate_data01.c && ./contact_surface_gate_data01
 cc -O2 -std=c11 -Wall -Wextra -o hysteresis_guard_ceng02 hysteresis_guard_ceng02.c && ./hysteresis_guard_ceng02
+cc -O2 -std=c11 -Wall -Wextra -o phone_contact_gate_data02 phone_contact_gate_data02.c && ./phone_contact_gate_data02
