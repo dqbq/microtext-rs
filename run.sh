@@ -115,3 +115,4 @@ cc -O2 -std=c11 -Wall -Wextra -o ci_verdict_honesty_audit05 ci_verdict_honesty_a
 cc -O2 -std=c11 -Wall -Wextra -o scope_widening_audit06 scope_widening_audit06.c && ./scope_widening_audit06
 cc -O2 -std=c11 -Wall -Wextra -o curriculum_guard_data05 curriculum_guard_data05.c && ./curriculum_guard_data05
 cc -O2 -std=c11 -Wall -Wextra -o lease_heartbeat_ceng05 lease_heartbeat_ceng05.c && ./lease_heartbeat_ceng05
+cc -O2 -std=c11 -Wall -Wextra -o consecutive_dup_line_data06 consecutive_dup_line_data06.c && ./consecutive_dup_line_data06
