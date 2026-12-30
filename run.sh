@@ -199,3 +199,4 @@ cc -O2 -std=c11 -Wall -Wextra -o energy_parity_gate_data25 energy_parity_gate_da
 cc -O2 -std=c11 -Wall -Wextra -o anonymity_wording_audit31 anonymity_wording_audit31.c && ./anonymity_wording_audit31
 cc -O2 -std=c11 -Wall -Wextra -o uuid_strict_ceng25 uuid_strict_ceng25.c && ./uuid_strict_ceng25
 cc -O2 -std=c11 -Wall -Wextra -o power_parity_gate_data26 power_parity_gate_data26.c && ./power_parity_gate_data26
+cc -O2 -std=c11 -Wall -Wextra -o deterministic_wording_audit32 deterministic_wording_audit32.c && ./deterministic_wording_audit32
