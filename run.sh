@@ -236,3 +236,4 @@ cc -O2 -std=c11 -Wall -Wextra -o isin_strict_ceng37 isin_strict_ceng37.c && ./is
 cc -O2 -std=c11 -Wall -Wextra -o scalability_wording_audit44 scalability_wording_audit44.c && ./scalability_wording_audit44
 cc -O2 -std=c11 -Wall -Wextra -o reliability_wording_audit45 reliability_wording_audit45.c && ./reliability_wording_audit45
 cc -O2 -std=c11 -Wall -Wextra -o lei_strict_ceng38 lei_strict_ceng38.c && ./lei_strict_ceng38
+cc -O2 -std=c11 -Wall -Wextra -o editorconfig_strict_data37 editorconfig_strict_data37.c && ./editorconfig_strict_data37
