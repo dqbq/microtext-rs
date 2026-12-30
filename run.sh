@@ -233,3 +233,4 @@ cc -O2 -std=c11 -Wall -Wextra -o realtime_wording_audit43 realtime_wording_audit
 cc -O2 -std=c11 -Wall -Wextra -o isbn10_strict_ceng36 isbn10_strict_ceng36.c && ./isbn10_strict_ceng36
 cc -O2 -std=c11 -Wall -Wextra -o gitconfig_strict_data36 gitconfig_strict_data36.c && ./gitconfig_strict_data36
 cc -O2 -std=c11 -Wall -Wextra -o isin_strict_ceng37 isin_strict_ceng37.c && ./isin_strict_ceng37
+cc -O2 -std=c11 -Wall -Wextra -o scalability_wording_audit44 scalability_wording_audit44.c && ./scalability_wording_audit44
