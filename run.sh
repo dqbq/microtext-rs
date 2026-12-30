@@ -227,3 +227,4 @@ cc -O2 -std=c11 -Wall -Wextra -o vin_strict_ceng34 vin_strict_ceng34.c && ./vin_
 cc -O2 -std=c11 -Wall -Wextra -o intelligence_wording_audit41 intelligence_wording_audit41.c && ./intelligence_wording_audit41
 cc -O2 -std=c11 -Wall -Wextra -o toml_strict_data34 toml_strict_data34.c && ./toml_strict_data34
 cc -O2 -std=c11 -Wall -Wextra -o ean13_strict_ceng35 ean13_strict_ceng35.c && ./ean13_strict_ceng35
+cc -O2 -std=c11 -Wall -Wextra -o certainty_wording_audit42 certainty_wording_audit42.c && ./certainty_wording_audit42
