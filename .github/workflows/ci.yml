@@ -194,3 +194,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem69TetrahedralBoundary.lean
           ~/.elan/bin/lean lean/Theorem70SylvesterBoundary.lean
           ~/.elan/bin/lean lean/Theorem71CenteredSquareBoundary.lean
+          ~/.elan/bin/lean lean/Theorem72TriplingPlusOneBoundary.lean
