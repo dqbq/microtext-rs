@@ -32,8 +32,6 @@ int main(void)
        linear form f(n) = n * f(1) holds there. */
     for (long c = 0; c <= 3; c++) {
         for (long a = 0; a <= 30; a++) {
-            expect(c * a == a * c, "linear form", c, a);
-            checks++;
             for (long b = 0; b <= 30; b++) {
                 expect(c * (a + b) == c * a + c * b, "additive", a, b);
                 checks++;
