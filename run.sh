@@ -285,4 +285,4 @@ cc -O2 -std=c11 -Wall -Wextra -o gdti_strict_ceng53 gdti_strict_ceng53.c && ./gd
 cc -O2 -std=c11 -Wall -Wextra -o gsrn_strict_ceng54 gsrn_strict_ceng54.c && ./gsrn_strict_ceng54
 cc -O2 -std=c11 -Wall -Wextra -o turnkey_wording_audit61 turnkey_wording_audit61.c && ./turnkey_wording_audit61
 cc -O2 -std=c11 -Wall -Wextra -o sitemap_xml_strict_data53 sitemap_xml_strict_data53.c && ./sitemap_xml_strict_data53
-cc -O2 -std=c11 -Wall -Wextra -o gsin_strict_ceng55 gsin_strict_ceng55.c && ./gsin_strict_ceng55
+cc -O2 -std=c11 -Wall -Wextra -o gsin_strict_ceng55 gsin_strict_ceng55.c && ./gsin_strict_ceng55cc -O2 -std=c11 -Wall -Wextra -o browserconfig_xml_strict_data54 browserconfig_xml_strict_data54.c && ./browserconfig_xml_strict_data54
