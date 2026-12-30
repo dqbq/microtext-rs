@@ -146,3 +146,4 @@ cc -O2 -std=c11 -Wall -Wextra -o zip_witness_lean17 zip_witness_lean17.c && ./zi
 cc -O2 -std=c11 -Wall -Wextra -o significance_wording_audit19 significance_wording_audit19.c && ./significance_wording_audit19
 cc -O2 -std=c11 -Wall -Wextra -o bounded_sortedset_ceng13 bounded_sortedset_ceng13.c && ./bounded_sortedset_ceng13
 cc -O2 -std=c11 -Wall -Wextra -o monotone_surjective_witness_theorem26 monotone_surjective_witness_theorem26.c && ./monotone_surjective_witness_theorem26
+cc -O2 -std=c11 -Wall -Wextra -o concat_witness_lean18 concat_witness_lean18.c && ./concat_witness_lean18
