@@ -86,7 +86,9 @@ theorem th07_monus_const_left_blind
 theorem th07_position_minuend_not_blind :
     ¬ Th07MonusBlind (fun i _x => i - 0) := by
   intro h
-  have h01 := h 0 1 0
+  -- Explicit type forces beta reduction; unannotated, omega saw
+  -- (fun i _x => i - 0) 1 0 as an opaque atom (CI 52653817372).
+  have h01 : (0 : Nat) - 0 = 1 - 0 := h 0 1 0
   omega
 
 /- (4) Position as subtrahend leaks against a blind constant
@@ -94,7 +96,8 @@ theorem th07_position_minuend_not_blind :
 theorem th07_position_subtrahend_not_blind :
     ¬ Th07MonusBlind (fun i _x => 1 - i) := by
   intro h
-  have h01 := h 0 1 0
+  -- Same beta-reduction annotation as (3) above.
+  have h01 : (1 : Nat) - 0 = 1 - 1 := h 0 1 0
   omega
 
 /- (5a) Saturation characterisation: a - b = 0 iff a <= b. -/
