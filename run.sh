@@ -267,3 +267,4 @@ cc -O2 -std=c11 -Wall -Wextra -o robots_strict_data46 robots_strict_data46.c && 
 cc -O2 -std=c11 -Wall -Wextra -o isni_strict_ceng48 isni_strict_ceng48.c && ./isni_strict_ceng48
 cc -O2 -std=c11 -Wall -Wextra -o delightful_wording_audit55 delightful_wording_audit55.c && ./delightful_wording_audit55
 cc -O2 -std=c11 -Wall -Wextra -o funding_strict_data47 funding_strict_data47.c && ./funding_strict_data47
+cc -O2 -std=c11 -Wall -Wextra -o magical_wording_audit56 magical_wording_audit56.c && ./magical_wording_audit56
