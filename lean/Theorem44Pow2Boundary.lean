@@ -73,9 +73,7 @@ theorem pow2_mono_step (n : Nat) : pow2 n <= pow2 (n + 1) := by
 /-- Adding to the exponent never decreases the value. -/
 theorem pow2_mono_add (m k : Nat) : pow2 m <= pow2 (m + k) := by
   induction k with
-  | zero =>
-    rw [Nat.add_zero]
-    exact Nat.le_refl _
+  | zero => rw [Nat.add_zero]; exact Nat.le_refl _
   | succ k ih =>
     rw [show m + (k + 1) = (m + k) + 1 from by omega]
     have h := pow2_mono_step (m + k); omega
