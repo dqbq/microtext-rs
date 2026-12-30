@@ -247,3 +247,4 @@ cc -O2 -std=c11 -Wall -Wextra -o accuracy_wording_audit48 accuracy_wording_audit
 cc -O2 -std=c11 -Wall -Wextra -o cusip_strict_ceng41 cusip_strict_ceng41.c && ./cusip_strict_ceng41
 cc -O2 -std=c11 -Wall -Wextra -o dockerignore_strict_data40 dockerignore_strict_data40.c && ./dockerignore_strict_data40
 cc -O2 -std=c11 -Wall -Wextra -o robustness_wording_audit49 robustness_wording_audit49.c && ./robustness_wording_audit49
+cc -O2 -std=c11 -Wall -Wextra -o gitignore_strict_data41 gitignore_strict_data41.c && ./gitignore_strict_data41
