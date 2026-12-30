@@ -184,3 +184,4 @@ cc -O2 -std=c11 -Wall -Wextra -o trend_wording_audit26 trend_wording_audit26.c &
 cc -O2 -std=c11 -Wall -Wextra -o base64_strict_ceng20 base64_strict_ceng20.c && ./base64_strict_ceng20
 cc -O2 -std=c11 -Wall -Wextra -o mass_parity_gate_data20 mass_parity_gate_data20.c && ./mass_parity_gate_data20
 cc -O2 -std=c11 -Wall -Wextra -o hex_strict_ceng21 hex_strict_ceng21.c && ./hex_strict_ceng21
+cc -O2 -std=c11 -Wall -Wextra -o length_parity_gate_data21 length_parity_gate_data21.c && ./length_parity_gate_data21
