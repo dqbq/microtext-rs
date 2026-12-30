@@ -120,7 +120,7 @@ theorem eq_const_blind_true_witness_recovers
   have hall : ∀ i, f i = c := by
     intro i
     have hik : (f i = c) = (f k = c) := h i k
-    exact Eq.mpr hik.symm hk
+    exact Eq.mpr hik hk
   refine ⟨?_, hall⟩
   intro i j
   rw [hall i, hall j]
@@ -133,7 +133,7 @@ theorem eq_const_blind_false_witness_everywhere
     ∀ i, ¬ f i = c := by
   intro i hi
   have hki : (f k = c) = (f i = c) := h k i
-  exact hk (Eq.mpr hki.symm hi)
+  exact hk (Eq.mpr hki hi)
 
 /- (4) All-or-nothing: a blind equality-to-constant test is
     true everywhere or false everywhere; its truth value
