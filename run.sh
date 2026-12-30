@@ -205,3 +205,4 @@ cc -O2 -std=c11 -Wall -Wextra -o corpus_line_length_distribution_gate_data27 cor
 cc -O2 -std=c11 -Wall -Wextra -o endian_stable_ceng27 endian_stable_ceng27.c && ./endian_stable_ceng27
 cc -O2 -std=c11 -Wall -Wextra -o evidence_tier_wording_audit33 evidence_tier_wording_audit33.c && ./evidence_tier_wording_audit33
 cc -O2 -std=c11 -Wall -Wextra -o frequency_parity_gate_data28 frequency_parity_gate_data28.c && ./frequency_parity_gate_data28
+cc -O2 -std=c11 -Wall -Wextra -o clock_hms_strict_ceng28 clock_hms_strict_ceng28.c && ./clock_hms_strict_ceng28
