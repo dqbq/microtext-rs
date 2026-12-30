@@ -253,3 +253,4 @@ cc -O2 -std=c11 -Wall -Wextra -o efficiency_wording_audit50 efficiency_wording_a
 cc -O2 -std=c11 -Wall -Wextra -o s10_upu_strict_ceng43 s10_upu_strict_ceng43.c && ./s10_upu_strict_ceng43
 cc -O2 -std=c11 -Wall -Wextra -o properties_strict_data42 properties_strict_data42.c && ./properties_strict_data42
 cc -O2 -std=c11 -Wall -Wextra -o flawless_wording_audit51 flawless_wording_audit51.c && ./flawless_wording_audit51
+cc -O2 -std=c11 -Wall -Wextra -o isrc_strict_ceng44 isrc_strict_ceng44.c && ./isrc_strict_ceng44
