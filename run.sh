@@ -259,3 +259,4 @@ cc -O2 -std=c11 -Wall -Wextra -o mailmap_strict_data43 mailmap_strict_data43.c &
 cc -O2 -std=c11 -Wall -Wextra -o seamless_wording_audit52 seamless_wording_audit52.c && ./seamless_wording_audit52
 cc -O2 -std=c11 -Wall -Wextra -o gitmodules_strict_data44 gitmodules_strict_data44.c && ./gitmodules_strict_data44
 cc -O2 -std=c11 -Wall -Wextra -o effortless_wording_audit53 effortless_wording_audit53.c && ./effortless_wording_audit53
+cc -O2 -std=c11 -Wall -Wextra -o codeowners_strict_data45 codeowners_strict_data45.c && ./codeowners_strict_data45
