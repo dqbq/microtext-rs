@@ -167,3 +167,4 @@ cc -O2 -std=c11 -Wall -Wextra -o rank_wording_audit22 rank_wording_audit22.c && 
 cc -O2 -std=c11 -Wall -Wextra -o bounded_ttl_ceng16 bounded_ttl_ceng16.c && ./bounded_ttl_ceng16
 cc -O2 -std=c11 -Wall -Wextra -o capped_addition_cancellation_witness_theorem33 capped_addition_cancellation_witness_theorem33.c && ./capped_addition_cancellation_witness_theorem33
 cc -O2 -std=c11 -Wall -Wextra -o max_min_monotone_witness_theorem32 max_min_monotone_witness_theorem32.c && ./max_min_monotone_witness_theorem32
+cc -O2 -std=c11 -Wall -Wextra -o distance_witness_theorem35 distance_witness_theorem35.c && ./distance_witness_theorem35
