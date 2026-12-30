@@ -166,4 +166,5 @@ jobs:
           ~/.elan/bin/lean lean/Theorem48RepunitBoundary.lean
           ~/.elan/bin/lean lean/Theorem50CubeBoundary.lean
           ~/.elan/bin/lean lean/Theorem51LazyCatererBoundary.lean
+          ~/.elan/bin/lean lean/Theorem53PellBoundary.lean
           ~/.elan/bin/lean lean/Theorem52JacobsthalBoundary.lean
