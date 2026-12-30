@@ -142,3 +142,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean22ProductBoundary.lean
           ~/.elan/bin/lean lean/Theorem34MedianThreeBoundary.lean
           ~/.elan/bin/lean lean/Theorem37ParityBoundary.lean
+          ~/.elan/bin/lean lean/Theorem36HalvingBoundary.lean
