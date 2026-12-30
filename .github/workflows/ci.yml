@@ -158,6 +158,7 @@ jobs:
           ~/.elan/bin/lean lean/Lean33InitsBoundary.lean
           ~/.elan/bin/lean lean/Lean34TailsBoundary.lean
           ~/.elan/bin/lean lean/Lean35SublistsBoundary.lean
+          ~/.elan/bin/lean lean/Lean36PairsBoundary.lean
           ~/.elan/bin/lean lean/Theorem40FactorialBoundary.lean
           ~/.elan/bin/lean lean/Theorem41TriangularBoundary.lean
           ~/.elan/bin/lean lean/Theorem42SquareBoundary.lean
