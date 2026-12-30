@@ -229,8 +229,9 @@ static const struct fixture fixtures[] = {
     { "আমার তিনটি বই আছে।", "I have 3 books.", V_REVIEW_COUNT },
     { "ঘর নম্বর ০৭।", "Room number 7.", V_REVIEW_LEADING_ZERO },
     { "ঘর নম্বর ৭।", "Room number 07.", V_REVIEW_LEADING_ZERO },
-    { "সংখ্যাটি ১২৩৪৫৬৭৮৯০১২৩৪৫৬৭৮৯০।",
-      "The number is 12345678901234567890.", V_REVIEW_OVERFLOW },
+    /* 18446744073709551616 is 2^64, one past uint64 max. */
+    { "সংখ্যাটি ১৮৪৪৬৭৪৪০৭৩৭০৯৫৫১৬১৬।",
+      "The number is 18446744073709551616.", V_REVIEW_OVERFLOW },
     { "\xE0\xA7", "I have 3 books.", V_HARD_INVALID_UTF8 },
     { "আমার ৩টি বই আছে।", "I have \xFF books.",
       V_HARD_INVALID_UTF8 },
