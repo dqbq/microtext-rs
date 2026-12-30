@@ -78,7 +78,7 @@ theorem pan_gap (n : Nat) :
 theorem pan_gap_succ (n : Nat) :
     pan ((n + 1) + 1) - pan (n + 1) =
       (pan (n + 1) - pan n) + 1 := by
-  rw [pan_gap (n + 1), pan_gap n]; omega
+  rw [pan_gap (n + 1), pan_gap n]
 
 /-- Gaps strictly increase from step to step. -/
 theorem pan_gap_lt_succ_gap (n : Nat) :
@@ -135,7 +135,7 @@ theorem pan_ne_three (n : Nat) : pan n ≠ 3 := by
 theorem pan_eq_one_iff {n : Nat} :
     pan n = 1 ↔ n = 0 := by
   cases n with
-  | zero => exact Iff.rfl
+  | zero => decide
   | succ n =>
     show pan (n + 1) = 1 ↔ n + 1 = 0
     rw [pan_succ]
