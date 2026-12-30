@@ -610,7 +610,7 @@ int main(void) {
     expect_bad("*.x -text=auto\n", 1u, 0u, 1u);  /* prefix+value */
     expect_bad("*.x key=\n", 1u, 0u, 1u);        /* empty value */
     expect_bad("*.x =value\n", 1u, 0u, 1u);      /* empty name */
-    expect_bad("*.x -9lives\n", 1u, 0u, 1u);     /* name start */
+    expect_bad("*.x -_lives\n", 1u, 0u, 1u);     /* name start */
     expect_bad("*.x key=va/lue\n", 1u, 0u, 1u); /* value slash */
     expect_bad("[attr]text custom=1\n*.x text\n", 1u, 1u, 2u);
     expect_bad("[attr]binary custom=1\n*.x binary\n", 1u, 1u, 2u);
