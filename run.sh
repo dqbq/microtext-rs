@@ -244,3 +244,4 @@ cc -O2 -std=c11 -Wall -Wextra -o npmrc_strict_data39 npmrc_strict_data39.c && ./
 cc -O2 -std=c11 -Wall -Wextra -o cas_rn_strict_ceng40 cas_rn_strict_ceng40.c && ./cas_rn_strict_ceng40
 cc -O2 -std=c11 -Wall -Wextra -o security_wording_audit47 security_wording_audit47.c && ./security_wording_audit47
 cc -O2 -std=c11 -Wall -Wextra -o accuracy_wording_audit48 accuracy_wording_audit48.c && ./accuracy_wording_audit48
+cc -O2 -std=c11 -Wall -Wextra -o cusip_strict_ceng41 cusip_strict_ceng41.c && ./cusip_strict_ceng41
