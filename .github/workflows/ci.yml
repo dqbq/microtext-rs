@@ -106,3 +106,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean05FourOffsetSignScope.lean
           ~/.elan/bin/lean lean/Theorem08EqualityPropositionBoundary.lean
           ~/.elan/bin/lean lean/Theorem11BlindIterationBoundary.lean
+          ~/.elan/bin/lean lean/Lean06PairSwapBoundary.lean
