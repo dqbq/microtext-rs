@@ -154,7 +154,8 @@ theorem cake_succ (n : Nat) :
     growing, which is where the doubling regime ends. -/
 theorem gap_succ (n : Nat) :
     gap (n + 1) = gap n + n + 1 := by
-  show (state n).2.1 + (state n).2.2 = gap n + n + 1
+  show (state n).2.1 + (state n).2.2 =
+    (state n).2.1 + n + 1
   rw [state_snd_snd n]
   omega
 
