@@ -218,3 +218,4 @@ cc -O2 -std=c11 -Wall -Wextra -o iban_mod97_strict_ceng32 iban_mod97_strict_ceng
 cc -O2 -std=c11 -Wall -Wextra -o speedup_wording_audit37 speedup_wording_audit37.c && ./speedup_wording_audit37
 cc -O2 -std=c11 -Wall -Wextra -o csv_quoting_strict_data31 csv_quoting_strict_data31.c && ./csv_quoting_strict_data31
 cc -O2 -std=c11 -Wall -Wextra -o latency_wording_audit38 latency_wording_audit38.c && ./latency_wording_audit38
+cc -O2 -std=c11 -Wall -Wextra -o benchmark_wording_audit39 benchmark_wording_audit39.c && ./benchmark_wording_audit39
