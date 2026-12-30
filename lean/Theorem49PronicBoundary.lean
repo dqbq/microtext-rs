@@ -53,11 +53,15 @@ theorem pro_eq_mul (n : Nat) :
   | succ n ih =>
     show pro (n + 1) = (n + 1) * ((n + 1) + 1)
     rw [pro_succ, ih]
-    have h1 := Nat.mul_succ (n + 1) (n + 1)
-    have h2 := Nat.mul_succ (n + 1) n
+    have h1 : (n + 1) * ((n + 1) + 1) =
+        (n + 1) * (n + 1) + (n + 1) :=
+      Nat.mul_succ _ _
+    have h2 : (n + 1) * (n + 1) =
+        (n + 1) * n + (n + 1) :=
+      Nat.mul_succ _ _
     have h3 : (n + 1) * n = n * (n + 1) :=
       Nat.mul_comm _ _
-    omega
+    rw [h1, h2, h3]; omega
 
 /-- Every pronic value is even. -/
 theorem pro_even (n : Nat) :
