@@ -224,3 +224,4 @@ cc -O2 -std=c11 -Wall -Wextra -o json_lines_strict_data32 json_lines_strict_data
 cc -O2 -std=c11 -Wall -Wextra -o hype_wording_audit40 hype_wording_audit40.c && ./hype_wording_audit40
 cc -O2 -std=c11 -Wall -Wextra -o ini_strict_data33 ini_strict_data33.c && ./ini_strict_data33
 cc -O2 -std=c11 -Wall -Wextra -o vin_strict_ceng34 vin_strict_ceng34.c && ./vin_strict_ceng34
+cc -O2 -std=c11 -Wall -Wextra -o intelligence_wording_audit41 intelligence_wording_audit41.c && ./intelligence_wording_audit41
