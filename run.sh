@@ -228,3 +228,4 @@ cc -O2 -std=c11 -Wall -Wextra -o intelligence_wording_audit41 intelligence_wordi
 cc -O2 -std=c11 -Wall -Wextra -o toml_strict_data34 toml_strict_data34.c && ./toml_strict_data34
 cc -O2 -std=c11 -Wall -Wextra -o ean13_strict_ceng35 ean13_strict_ceng35.c && ./ean13_strict_ceng35
 cc -O2 -std=c11 -Wall -Wextra -o certainty_wording_audit42 certainty_wording_audit42.c && ./certainty_wording_audit42
+cc -O2 -std=c11 -Wall -Wextra -o dotenv_strict_data35 dotenv_strict_data35.c && ./dotenv_strict_data35
