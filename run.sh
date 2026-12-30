@@ -211,3 +211,4 @@ cc -O2 -std=c11 -Wall -Wextra -o roman_numeral_strict_ceng29 roman_numeral_stric
 cc -O2 -std=c11 -Wall -Wextra -o pressure_parity_gate_data29 pressure_parity_gate_data29.c && ./pressure_parity_gate_data29
 cc -O2 -std=c11 -Wall -Wextra -o calibration_wording_audit35 calibration_wording_audit35.c && ./calibration_wording_audit35
 cc -O2 -std=c11 -Wall -Wextra -o isbn13_strict_ceng30 isbn13_strict_ceng30.c && ./isbn13_strict_ceng30
+cc -O2 -std=c11 -Wall -Wextra -o metric_wording_audit36 metric_wording_audit36.c && ./metric_wording_audit36
