@@ -89,6 +89,7 @@ theorem step_second_iterate_const :
 theorem step_second_iterate_blind :
     Blind (fun i => step (step i)) := by
   intro i j
+  show step (step i) = step (step j)
   rw [step_second_iterate_const i, step_second_iterate_const j]
 
 /- (2d) Masking packaged: blind second iterate, leaking
