@@ -79,16 +79,22 @@ int main(void) {
     }
     expect(tables == 256, "256 tables");
     expect(exact == 1, "exactly one exact-step 4-table (identity)");
-    expect(at_least > exact, "step-at-least strictly wider than exact");
+    /* Values capped at 3: three steps of >= +1 already force the
+       identity table, so step-at-least collapses to exact here;
+       its wider-ness is window-only (doubling, below). */
+    expect(at_least == 1, "step-at-least collapses on capped table");
     expect(at_most > exact, "step-at-most strictly wider than exact");
 
-    /* Named witnesses on window 0..63. */
+    /* Named witnesses on window 0..63, via function values. */
     for (n = 0; n < 64; n++) {
+        int id_n = n, id_next = n + 1;
+        int succ_n = n + 1, succ_next = n + 2;
         /* identity: exact step, translation with f0 = 0 */
-        expect(n + 1 == n + 1, "identity exact step");
+        expect(id_next == id_n + 1, "identity exact step");
+        expect(id_n == 0 + n, "identity translation");
         /* successor: exact step, translation f0 = 1, never 0, no fixed */
-        expect((n + 1) + 1 == (n + 1) + 1, "successor exact step");
-        expect(n + 1 == 1 + n, "successor translation");
+        expect(succ_next == succ_n + 1, "successor exact step");
+        expect(succ_n == 1 + n, "successor translation");
         expect(n + 1 != 0, "successor misses 0");
         expect(n + 1 != n, "successor no fixed point");
         /* constant 0: step at most one, not injective */
