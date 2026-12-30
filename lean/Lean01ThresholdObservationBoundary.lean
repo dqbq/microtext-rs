@@ -56,7 +56,8 @@ theorem lean01threshold_true_iff (t a : Int) :
 theorem lean01threshold_false_iff (t a : Int) :
     lean01Threshold t a = false ↔ t < a := by
   unfold lean01Threshold
-  simp only [decide_eq_false_iff_not, not_le]
+  simp only [decide_eq_false_iff_not]
+  omega
 
 /- The boundary point itself answers true: equality is
     grouped with below, not with above. -/
@@ -169,7 +170,7 @@ theorem lean01threshold_all_determine (a b : Int)
   have hb : lean01Threshold b b = true :=
     lean01threshold_at_boundary b
   have hab : a ≤ b :=
-    (lean01threshold_true_iff b a).mp (by rw [← h b]; exact hb)
+    (lean01threshold_true_iff b a).mp (by rw [h b]; exact hb)
   omega
 
 /- Converse direction, stated so the determination is
