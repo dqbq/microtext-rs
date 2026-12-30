@@ -207,3 +207,4 @@ cc -O2 -std=c11 -Wall -Wextra -o evidence_tier_wording_audit33 evidence_tier_wor
 cc -O2 -std=c11 -Wall -Wextra -o frequency_parity_gate_data28 frequency_parity_gate_data28.c && ./frequency_parity_gate_data28
 cc -O2 -std=c11 -Wall -Wextra -o clock_hms_strict_ceng28 clock_hms_strict_ceng28.c && ./clock_hms_strict_ceng28
 cc -O2 -std=c11 -Wall -Wextra -o uniqueness_wording_audit34 uniqueness_wording_audit34.c && ./uniqueness_wording_audit34
+cc -O2 -std=c11 -Wall -Wextra -o roman_numeral_strict_ceng29 roman_numeral_strict_ceng29.c && ./roman_numeral_strict_ceng29
