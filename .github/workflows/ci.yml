@@ -91,3 +91,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean10QuadraticDetermining.lean
           ~/.elan/bin/lean lean/Theorem09BlindSelectionBoundary.lean
           ~/.elan/bin/lean lean/Theorem10CubicDetermining.lean
+          ~/.elan/bin/lean lean/Theorem01BlindEventualBoundary.lean
