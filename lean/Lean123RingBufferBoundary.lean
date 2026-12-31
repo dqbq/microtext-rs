@@ -184,7 +184,7 @@ theorem size_push_of_full
     (x : Nat) (r : Ring) (h : r.cap ≤ size r) :
     size (push x r) = r.cap := by
   have hle : r.cap ≤ (x :: r.items).length := by
-    simp only [List.length_cons]
+    simp only [List.length_cons, size] at h ⊢
     omega
   exact length_takeCap_of_cap_le r.cap _ hle
 
