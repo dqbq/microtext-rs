@@ -203,8 +203,7 @@ theorem mirror_height (t : Tree) :
       show Nat.max (treeHeight (mirror r))
             (treeHeight (mirror l)) + 1
           = Nat.max (treeHeight l) (treeHeight r) + 1
-      rw [ihl, ihr]
-      omega
+      rw [ihl, ihr, Nat.max_comm]
 
 theorem mirror_sum (t : Tree) :
     treeSum (mirror t) = treeSum t := by
@@ -237,12 +236,18 @@ theorem height_le_size (t : Tree) :
   | node l x r ihl ihr =>
       show Nat.max (treeHeight l) (treeHeight r) + 1
           <= treeSize l + 1 + treeSize r
-      omega
+      cases le_total (treeHeight l) (treeHeight r) with
+      | inl h =>
+          rw [Nat.max_eq_right h]
+          omega
+      | inr h =>
+          rw [Nat.max_eq_left h]
+          omega
 
 theorem inorder_eq_nil_iff (t : Tree) :
     inorder t = [] <-> t = Tree.empty := by
   cases t with
-  | empty => exact Iff.rfl
+  | empty => exact ⟨fun _ => rfl, fun _ => rfl⟩
   | node l x r =>
       constructor
       · intro h
@@ -259,7 +264,7 @@ theorem inorder_eq_nil_iff (t : Tree) :
 theorem size_eq_zero_iff (t : Tree) :
     treeSize t = 0 <-> t = Tree.empty := by
   cases t with
-  | empty => exact Iff.rfl
+  | empty => exact ⟨fun _ => rfl, fun _ => rfl⟩
   | node l x r =>
       constructor
       · intro h
