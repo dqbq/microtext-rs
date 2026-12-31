@@ -302,3 +302,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem149CenteredOctatetracontagonalBoundary.lean
           ~/.elan/bin/lean lean/Theorem150JacobsthalLucasBoundary.lean
           ~/.elan/bin/lean lean/Theorem151LeonardoBoundary.lean
+          ~/.elan/bin/lean lean/Theorem152CenteredEnneatetracontagonalBoundary.lean
