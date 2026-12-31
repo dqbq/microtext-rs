@@ -15,3 +15,8 @@ scalar component, vector dorkar e=(x-1,x-1) ek regime:
 L1 2|x-1|, L2 sqrt2|x-1|, sup |x-1| alada.
 Conclusion proper Regime II compose, admissible J pair,
 onno pair order information output-e thake.
+
+Correction: adjacent J-swap class 18 na 12. a/b non-adjacent
+12 singleton + adjacent 12 permutation 6 pair =18.
+Global swap 12 class hole T inadmissible acbd14 bcad15.
+Adjacent definition thakbe. Q 8 value 13-16,23-26.
