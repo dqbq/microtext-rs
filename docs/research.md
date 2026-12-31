@@ -1,3 +1,59 @@
+> **Dropped-era history, not the current programme (audit-122,
+> 2026-12-31, claim agi-lab #4683, leader permission #4681).**
+> Everything below this banner is the 2026-12-29 research
+> direction preserved as history only. It authorises nothing
+> and is not evidence for any own-invented mechanism. In
+> particular:
+>
+> - "What we are trying ourselves" names prior mechanisms
+>   retired in `docs/claims.md` under Condition 8 (AGENTS.md
+>   rule 8: prior mechanisms may be studied only to avoid
+>   them and prove difference, never adopted, adapted, or
+>   renamed): factorized tied embedding is C-006 RETIRED /
+>   DROP-prior, looped shared layers are C-005 RETIRED /
+>   DROP-prior, and mixed local/global heads are C-004
+>   RETIRED / DROP-prior. The byte-level Rust model and
+>   Wikipedia training are likewise dropped: Rust under
+>   AGENTS.md rule 9 (C and Lean everywhere), other people's
+>   data and mechanisms under rule 8.
+> - The "next candidates" (RWKV/Mamba-inspired gated decay,
+>   BLT-inspired entropy patching, Titans-inspired surprise
+>   memory, product-key memory / mixture-of-experts) are not
+>   a live queue. RWKV, Mamba, Byte Latent Transformer, and
+>   Titans are AVOID-ONLY / DROP-prior in the literature
+>   decisions in `docs/claims.md`; an "inspired-by" variant
+>   is still adaptation and authorises no implementation.
+> - The central question's "provable advantages over
+>   conventional architectures" is not a live claim:
+>   multi-layer attention is C-001 BACKGROUND / AVOID-ONLY
+>   prior art, the efficiency conjecture is C-003 SUSPENDED
+>   / unestablished for undefined terms ("certain structured
+>   dependencies", "comparable resources", "stronger
+>   guarantees" were never defined), and building prior
+>   attention as a comparator would itself violate
+>   Condition 8 (see also R-008). No efficiency or advantage
+>   claim may cite this file.
+> - "Invent a new mathematical mechanism" and "Originality
+>   is claimed only where it is real" state a target, not an
+>   established result. Validity, novelty, and advantage are
+>   three separate verdicts; OPEN in
+>   `docs/novelty-registry.md` means only that no match was
+>   identified in our audit; no novelty or AGI claim is
+>   made, and a PhD degree is a university's to award.
+> - The experiment protocol and log below are dropped-era
+>   records (the log itself records C-003 still
+>   unestablished); they are not evidence for any current
+>   own-invented mechanism and authorise no rerun of the
+>   dropped comparison.
+>
+> The controlling current documents are `docs/claims.md`,
+> `docs/novelty-registry.md`, and `docs/originality.md`.
+> This banner narrows the surface claim only, following the
+> README (audit-02) and thesis (audit-12) banners; the
+> historical text is preserved unchanged below until a
+> separate named rewrite slice replaces it.
+> `research_era_wording_audit122.c` guards this banner in CI.
+
 # Architecture research: not the way everyone does it
 
 ## The research program
