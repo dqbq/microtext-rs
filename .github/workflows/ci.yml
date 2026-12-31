@@ -305,3 +305,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem152CenteredEnneatetracontagonalBoundary.lean
           ~/.elan/bin/lean lean/Theorem153CollatzStepBoundary.lean
           ~/.elan/bin/lean lean/Theorem154PellLucasBoundary.lean
+          ~/.elan/bin/lean lean/Theorem155TetranacciBoundary.lean
