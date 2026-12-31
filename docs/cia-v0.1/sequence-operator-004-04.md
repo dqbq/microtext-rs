@@ -47,3 +47,21 @@ Status: specification direction closed for now; complete
 Sequence Operator UNVERIFIED, independence semantics
 UNVERIFIED, output type regime-dependent unresolved, novelty
 UNVERIFIED, no AGI capability evidence.
+
+## 6. Final patch (review)
+Prerequisites: finite E, hybrid P=(R union R_I)+,
+R union R_I acyclic; P strict partial order.
+Regime II theorem: quantify over {a,b} in J (not all Inc(P)).
+For every J pair, every legal prefix rho, 
+T_a(T_b(s_rho)) ~=X T_b(T_a(s_rho)); congruence
+x~=X y => T_e(x)~=X T_e(y). Then Eval constant up to ~=X
+within each connected component of G_J(P):
+Eval-bar: Lin(P)/~_J -> X/~=X. PROVEN sufficient.
+Output type: Eval:Lin(P)->X for current theorem; eventual
+Y via explicit q:X->Y, decision open.
+Equivariance transport Phi must preserve ~=X both directions.
+Operational semantics counterexample: E={a,b}, P empty.
+A: T_a=T_b=id extension-independent. B: T_a=s+1,T_b=2s,s0=0
+order-dependent {1,2}. Same S, different semantics. PROVEN.
+Freeze ORDER 004 at proven scope. Next: compatibility audit
+hybrid precedence / independence / F4 / debt / evaluation.
