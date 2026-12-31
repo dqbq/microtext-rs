@@ -208,9 +208,15 @@ Debt certificate (`debt-certificate.md`):
    vacuous.
 2. Empty `I`: PROVEN admissible in both; precedence empty in A,
    arbitrary acyclic in B (§1). Decisive structural difference.
-3. Self-interaction `({a},{a}) in I`: PROVEN `(a,a) in R_I`,
-   A1 violated in A; in B, constraint forces `(a,a) in R+`,
-   contradicting A1 for `R`. Both models reject; no difference.
+3. Self-interaction `({a},{a}) in I`: DISALLOWED BY THE CURRENT
+   INTERACTION DEFINITION. Specification requires `A cap B = empty`
+   for every interaction; `{a} cap {a} = {a}`. This example is
+   outside the admissible structure class, not a counterexample
+   demonstrating a difference between Model A and Model B. Invalid
+   input is distinct from admissible input violating an axiom.
+   If a future definition permits overlapping cause/effect sets,
+   nonempty intersection generates a self-loop in `R_I`, violating
+   A1 in Model A and the A2 constraint under Model B. PROVEN.
 4. Composition creating cycles: §3 identification example.
    PROVEN possible in both models; interface conditions are
    necessary either way. DISPROVEN: "composition of admissible
@@ -289,3 +295,12 @@ architecture; no such claim is made.
   after A2 selection. Not decided here.
 - Option A/B (D3 vs positional exclusion): owner decision,
   unchanged by this file.
+- Empty interactions (C12, UNVERIFIED semantics): `(empty,{b})`
+  gives `empty x {b} = empty`, no precedence edge in Model A;
+  `(A,empty)` likewise. Explicitly distinguish exogenous/input
+  occurrences, genuine interactions with nonempty causes/effects,
+  and terminal occurrences causing nothing further; do not assume
+  identical semantics. Petri-net source transitions are
+  unconditionally enabled under marking/firing semantics; CIA has
+  no corresponding state-transition semantics yet. PROVEN prior
+  difference, CIA meaning UNVERIFIED.
