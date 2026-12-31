@@ -1,6 +1,6 @@
 # A2 Formalization — Interaction-Generated vs Interaction-Constrained Order
 
-Author: a2-01 (agi-lab), ORDER 003 (2026-12-31).
+Author: a2-01 (agi-lab), ORDER 003; A2-02 corrections by brainGAS (owner review, team off).
 Status: mathematical discovery draft. No code, no training, no
 Phase 2 formulas. IO4 is frozen UNVERIFIED
 (`io4-formalization.md`, head eb2e71a); this file does not reopen it.
@@ -89,13 +89,16 @@ are not notational variants; they admit different structures.
 
 ## 3. Composition implications
 
-Parallel composition `||` (disjoint union):
-- PROVEN both models: `R_I` of a disjoint union is the disjoint
-  union of the `R_I`s; no cross-component precedence arises in
-  Model A. In Model B cross-component precedence can exist via
-  primitive `R` even with no cross interaction — PROVEN by the
-  same empty-`I` construction on two components. So `||` is
-  order-separating in A, not necessarily in B.
+Parallel composition `||` (disjoint union, spec definition):
+- PROVEN both models: for genuine disjoint union,
+  `R_{S1||S2} = R1 union R2` on disjoint domains, so
+  `R_{S1||S2} cap (E1 x E2) = empty`: no cross-component
+  precedence in either model. An arbitrary Model B structure may
+  contain a cross-component primitive `R` edge with no cross
+  interaction, but that structure is not the disjoint-union
+  composite. A separate operation permitting cross-component
+  primitive constraints would need its own definition; parallel
+  composition is not silently redefined. PROVEN.
 
 Sequential composition `;` (interface identification, spec §3):
 - Model A: PROVEN that identifying interface occurrences unions
@@ -105,14 +108,19 @@ Sequential composition `;` (interface identification, spec §3):
   interface). CONJECTURE: associativity up to isomorphism under
   the spec's downward/upward-closed interface conditions
   (unchanged from spec §3, still unproven).
-- Model B: the constraint `R_I subset R+` must be rechecked after
-  identification; PROVEN that identification can create a cycle
-  in `R+` from two acyclic components (identify `x1~y2`, `y1~x2`
-  with `x1 precedes y1`, `x2 precedes y2`), violating A1 although
-  each component satisfied A1+A2. Model A has the same cycle
-  risk through `R_I` (see §5), so neither model makes `;`
-  unconditionally safe: DISPROVEN for both without interface
-  conditions (spec C8 already shows bracket-dependence).
+- Sequential counterexample (both models): `S1: x1->y1`,
+  `S2: x2->y2`, identify `x1~y2`, `y1~x2`, interface = whole
+  occurrence sets. Both interfaces are automatically upward- and
+  downward-closed, yet quotient gives `p->q`, `q->p`: A1 fails.
+  PROVEN: downward/upward-closure conditions are NOT sufficient
+  for acyclicity. Composition needs an additional compatibility
+  requirement (order-preserving identification map, or explicit
+  quotient-acyclicity condition). Associativity is a separate
+  property from acyclicity; neither proves the other.
+- Model B refinement: when quotient composition is the image of
+  component relations, `R_I subset R+` is preserved by mapping
+  paths through the quotient. PROVEN (path image). A1 can still
+  fail; constraint preservation and acyclicity are distinct.
 
 Identity for `;`: UNVERIFIED in both models (spec §3); Model A at
 least fixes what an identity's `I` must generate (nothing), while
@@ -121,6 +129,28 @@ identity existence is easier to state, not yet easier to prove,
 under A.
 
 ## 4. Meaning of interaction; IO4/D3, F4, debt interfaces
+
+Joint causality:
+- PROVEN: `R_I` flattens joint interactions into pairwise edges.
+  `I1={({a,c},{b})}` and `I2={({a},{b}),({c},{b})}` both give
+  `R_I={(a,b),(c,b)}`, yet joint-enabling semantics can differ
+  (both causes required vs two separate interactions). `R_I`
+  captures pairwise precedence consequences only; it does not
+  encode full joint-enabling semantics. Original `I` must remain
+  available if jointness is mathematically meaningful. Petri-net
+  enabling (token availability across all input places, marking
+  and firing semantics) is more than Cartesian product of causes
+  and effects. PROVEN prior difference.
+
+A4 reconsidered:
+- Model A signature `(E,l,I)`: `I` can itself encode external
+  order. Model B signature `(E,l,R,I)`: `R` is already a supplied
+  ordering relation, so definability from structure is almost
+  trivial. PROVEN: definability does not establish provenance.
+- A4-structural: order is a function of supplied structure
+  (formalisable by signature). A4-provenance: order was not
+  generated using an inadmissible external positional source
+  (requires generation evidence). First is not proof of second.
 
 Meaning:
 - Model A: an interaction `(A,B)` *is* a precedence-generating
@@ -139,10 +169,14 @@ IO4 / D3 extension-independence (frozen record):
   fewer extensions) for the same `I`.
 - CONJECTURE: under Model B, extrinsic precedence shrinks the
   extension set, so D3 becomes easier to satisfy for a reason
-  unrelated to label generation — a confound. Under Model A any
-  shrinkage is attributable to `I` itself. UNVERIFIED: whether
-  this confound matters for any future use of D3; recorded so
-  the owner decision sees it.
+  unrelated to label generation — a confound.
+- PROVEN: Model A does not remove this problem. Interactions can
+  generate a total order `a<b<c` with exactly one linear
+  extension; D3 equality is then automatically satisfied
+  (vacuous), without demonstrating legitimate provenance of `I`.
+  Model A removes the independent primitive-order channel;
+  interaction-generated total orders can still make D3 vacuous.
+  D3 remains conditional on admissibility of `I`.
 - IO4 overall remains UNVERIFIED under both models; A2 choice
   does not solve label admissibility. PROVEN by the frozen
   impossibility theorem, whose construction (`I` empty) is
@@ -206,12 +240,14 @@ Ingredients are prior art; novelty of the conjunction UNVERIFIED.
 - Causal sets (Bombelli–Lee–Meyer–Sorkin, PRL 1987): primitive
   partial order, no interaction generating it — structurally
   Model B without the interaction constraint. PROVEN prior.
-- Event structures (Winskel, 1980): causality relation primitive,
-  configurations derived — Model B-like; conflict is extra
-  structure CIA lacks. PROVEN prior.
-- Process algebra / Petri nets: transitions generate reachability
-  order — Model A-like generation, but with state/token semantics
-  CIA does not have. PROVEN prior ingredients.
+- Event structures (Winskel, 1980): causal partial orders and
+  consistency/configuration semantics are established. Model B
+  resembles primitive causality level only; no equivalence
+  established. PROVEN prior.
+- Process algebra / Petri nets: joint transition enabling has
+  explicit marking/firing semantics, relevant to interaction
+  concept; does not prove Model A is or equals a Petri net.
+  PROVEN prior ingredients.
 - Happens-before (Lamport, 1978): order generated by program
   order + message send/receive — a hybrid: part supplied
   (program order), part interaction-generated. PROVEN prior;
@@ -225,14 +261,17 @@ Ingredients are prior art; novelty of the conjunction UNVERIFIED.
 
 ## 7. Recommendation (selection is the owner's)
 
-CONJECTURE / recommendation: Model A, because (i) it is the only
-model under which precedence is intrinsic by construction rather
-than by an extra provenance condition that currently does not
-exist (D5 vacuous, frozen record); (ii) it removes B's
-inconsistency mode (§5.5) and extrinsic-order confounds for D3
-and debt (§4); (iii) its cost is explicit and localised: an
-admissibility condition for `I` against smuggled total order
-(§5.6), analogous to IO4 for labels. Model B remains the right
+CONJECTURE / recommendation: Model A, worded precisely:
+interaction-generated order, with interaction provenance still
+UNVERIFIED. Model A eliminates the separately supplied primitive
+order relation; it does not establish that interaction provenance
+is independent of external positional information. The
+admissibility problem is relocated from `R` to `I` (chain
+`({a},{b}),({b},{c}),({c},{d})` gives total order; nothing in
+Model A prevents constructing `I` from an external index).
+I-derived order PROVEN; provenance-intrinsic order UNVERIFIED.
+Model A also removes B's inconsistency mode (§5.5); D3 remains
+conditional on `I` admissibility (§4). Model B remains the right
 choice if CIA is meant to model systems with genuinely supplied
 order (observed time); that is a question about what CIA
 represents, which is the owner's, not derivable from the math
