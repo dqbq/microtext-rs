@@ -140,6 +140,7 @@ theorem p_strict_step (n : Nat) :
   show p (n + 5) < p ((n + 1) + 5)
   rw [p_add_five (n + 1)]
   have heq : p (n + 1 + 4) = p (n + 5) := rfl
+  have heq2 : p (n + 1 + 3) = p (n + 4) := rfl
   have hpos := p_add_four_pos n
   omega
 
