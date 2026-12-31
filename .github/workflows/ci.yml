@@ -322,3 +322,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem180DecanacciBoundary.lean
           ~/.elan/bin/lean lean/Theorem181NonanacciBoundary.lean
           ~/.elan/bin/lean lean/Lean117BinaryCounterBoundary.lean
+          ~/.elan/bin/lean lean/Theorem184UndecanacciBoundary.lean
