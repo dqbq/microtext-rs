@@ -78,7 +78,7 @@ def treeSize : Tree -> Nat
 def treeHeight : Tree -> Nat
   | .empty => 0
   | .node l _ r =>
-      Nat.max (treeHeight l) (treeHeight r) + 1
+      max (treeHeight l) (treeHeight r) + 1
 
 /- Own label sum over a tree. -/
 def treeSum : Tree -> Nat
@@ -200,9 +200,9 @@ theorem mirror_height (t : Tree) :
   induction t with
   | empty => rfl
   | node l x r ihl ihr =>
-      show Nat.max (treeHeight (mirror r))
+      show max (treeHeight (mirror r))
             (treeHeight (mirror l)) + 1
-          = Nat.max (treeHeight l) (treeHeight r) + 1
+          = max (treeHeight l) (treeHeight r) + 1
       rw [ihl, ihr, Nat.max_comm]
 
 theorem mirror_sum (t : Tree) :
@@ -234,15 +234,14 @@ theorem height_le_size (t : Tree) :
   induction t with
   | empty => exact Nat.le_refl 0
   | node l x r ihl ihr =>
-      show Nat.max (treeHeight l) (treeHeight r) + 1
+      show max (treeHeight l) (treeHeight r) + 1
           <= treeSize l + 1 + treeSize r
-      cases le_total (treeHeight l) (treeHeight r) with
-      | inl h =>
-          rw [Nat.max_eq_right h]
-          omega
-      | inr h =>
-          rw [Nat.max_eq_left h]
-          omega
+      by_cases h : treeHeight l <= treeHeight r
+      · rw [Nat.max_eq_right h]
+        omega
+      · have h' : treeHeight r <= treeHeight l := by omega
+        rw [Nat.max_eq_left h']
+        omega
 
 theorem inorder_eq_nil_iff (t : Tree) :
     inorder t = [] <-> t = Tree.empty := by
