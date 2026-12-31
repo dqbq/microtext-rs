@@ -4,6 +4,7 @@ Author: io4-03 (agi-lab), ORDER 001+002 (2026-12-31).
 Correction pass: io4-04 (agi-lab), owner review 2026-12-31.
 Targeted correction: io4-05r (agi-lab), D4 retired, D3 scope (F8).
 Wording/proof refinement: io4-06 (agi-lab), owner review io4-05r.
+Exact obligations: io4-07 (agi-lab), owner review io4-06.
 IO4 overall: UNVERIFIED (not PROVEN; not ready for closure).
 Status: mathematical discovery only. No Phase 2 formulas, no code,
 no training, no architecture claim. Every claim labelled
@@ -41,16 +42,23 @@ does not say this is UNVERIFIED as stated.
   (rejects every positional-smuggled labelling) and complete
   (accepts every innocent content labelling), under the
   admissibility assumptions below. Construction with the external
-  order chosen FIRST, independently of the labels (no post-hoc
-  index selection): let `E = {a, b}`, `<` empty, `I` arbitrary
-  but fixed, `Sigma = Nat`. First choose external order
-  `tau0 = (a, b)` independently. History A (positional
-  generation): assign labels by the previously selected order,
-  `l(a) = 0`, `l(b) = 1`. History B (content generation): `a`
-  and `b` carry two distinct content identities, and a fixed
-  content-to-label mapping assigns `l(a) = 0`, `l(b) = 1`
-  without consulting `tau0`; the alignment with `tau0` is by
-  coincidence, which is admissible. Both histories produce
+  order chosen independently of the labels (no post-hoc index
+  selection; refined io4-07): let `E = {a, b}`, `<` empty,
+  `I` empty (not arbitrary, so no interaction can generate
+  ordering constraints under a future A2 decision),
+  `Sigma = Nat`. FIRST fix two distinct content identities
+  `c_a`, `c_b` and a content-to-label mapping `f(c_a) = 0`,
+  `f(c_b) = 1`, established independently before any external
+  order is chosen. THEN choose the external order independently
+  and uniformly from the two possible orders; consider the
+  realization `tau0 = (a, b)`. History A (positional
+  generation): assign labels using `tau0`, `l(a) = 0`,
+  `l(b) = 1`. History B (content generation): assign labels
+  using the pre-fixed content identities, `l(a) = f(c_a) = 0`,
+  `l(b) = f(c_b) = 1`, without consulting `tau0`; the
+  alignment with `tau0` is by coincidence, which is admissible
+  (the content mapping was not designed after seeing the
+  external index). Both histories produce
   exactly the same observed structure `S = (E, l, <, I)`. A
   predicate of `S` alone returns one verdict for both, so it
   either accepts the positional history or rejects the innocent
@@ -125,10 +133,17 @@ does not say this is UNVERIFIED as stated.
   additional assumptions beyond marginal invariance; none is
   supplied here, so the claim stands UNVERIFIED.
 - DISPROVEN as sufficient for IO4: counterexample F2 (depth label
-  is automorphism-invariant yet is pure position). D2 forbids
-  P-orbit smuggling only; it permits P-partial and, on rigid
-  structures (trivial automorphism group), permits everything,
-  including C5 (PROVEN: if Aut is trivial, D2 is vacuous).
+  is automorphism-invariant yet is pure position).
+- CORRECTED final statement (io4-07, owner review; replaces the
+  earlier "D2 forbids P-orbit smuggling only", which contradicted
+  F7): D2 imposes marginal invariance of the labelling
+  distribution under automorphisms. It does not guarantee
+  independence from hidden positional information, either
+  P-orbit or P-total (F7 is the decisive counterexample: D2
+  holds, yet labels reveal which occurrence came first). On
+  rigid structures (trivial automorphism group) its invariance
+  condition is vacuous and permits everything, including C5
+  (PROVEN).
 
 ### D3. Conditional independence from linear extension
 Formalisation (io4-04): fix a structure skeleton `(<, I)` on a
@@ -242,8 +257,9 @@ w.r.t. which `l` is monotone along `idx`.
   rejects innocent labellings that happen to be monotone in
   the fixed Sigma-order (false positives, §1). Note also the
   dual trap (PROVEN): if the Sigma-order may be chosen after
-  seeing an injective `l`, repaired D4 is always violable by
-  pullback along `l`, so "fixed in advance, shared across
+  seeing an injective `l`, a monotone order can always be
+  constructed after observing injective `l`, so "fixed in
+  advance, shared across
   class" is load-bearing and itself needs a class-level
   quantifier discipline D4 never supplied.
 - Verdict (io4-05r): D4 is RETIRED as a candidate definition
@@ -277,6 +293,25 @@ position, ancestors, or index.
   timestamp/serial, D5 is satisfied in form and C5 returns through
   `c` (counterexample F6). D5 needs its own admissibility clause
   on `c`, recursively — stated, not solved.
+- VACUOUS without admissibility constraints (io4-07, owner
+  review; PROVEN by trivial factorisation): take `C = Sigma`,
+  `c(e) = l(e)`, `f = id`. Then `l = f o c` holds for EVERY
+  labelling, including an entirely position-encoded one. The
+  factorisation condition alone therefore places no restriction
+  on the label-generation process; F6 (timestamp smuggling) is
+  only one instance of this more fundamental defect. To make D5
+  meaningful, an admissibility theory must specify: (1) an
+  independently established content domain `C`; (2) how content
+  identities are assigned before, or independently of,
+  positional information; (3) whether the same content identity
+  must retain its meaning across different structures; (4) what
+  evidence establishes that the content map was not constructed
+  from the labels or the positional index. Limitation (PROVEN,
+  §1): these provenance requirements cannot generally be
+  verified from the finished CIA tuple alone. Verdict: D5 is not
+  merely unfinished; its current factorisation condition is
+  mathematically vacuous without additional admissibility
+  requirements. D5 stays open.
 
 ## 3. Counterexamples / failed definitions (>=3; eight given)
 
@@ -386,16 +421,16 @@ auxiliary restrictions).
   Novelty: UNVERIFIED. Not-found is not proof; no systematic
   literature search is claimed here.
 
-## 5.1 Verdict table after io4-04 + io4-05r + io4-06 corrections
+## 5.1 Verdict table after io4-04 + io4-05r + io4-06 + io4-07 corrections
 
 | Item | Verdict |
 |---|---|
-| Main impossibility (§1) | Proof refined io4-06: tau0 chosen first independently, positional vs content histories, same observed structure; corollary narrowed to sound+complete provenance detection; identifiability limitation, not new mathematics |
-| D1 | Narrowed: injective labelling impossible for `|E|>K`; total-order encoding ruled out only when `n! > K^n` under stated observation model |
-| D2 | Claim corrected: marginal invariance does not imply independence from hidden linear extension (F7); posterior claim UNVERIFIED |
+| Main impossibility (§1) | Accepted, proof refined io4-06 + io4-07: `I` empty, content identities/mapping fixed before external order, tau0 uniform realization `(a,b)`, positional vs content histories, same observed structure, different provenance; corollary narrowed to sound+complete provenance detection; identifiability limitation, not new mathematics |
+| D1 | Accepted, narrowed: injective labelling impossible for `|E|>K`; total-order encoding ruled out only when `n! > K^n` under stated observation model |
+| D2 | F7 accepted; final interpretation corrected io4-07: marginal invariance under automorphisms, no guarantee of independence from hidden positional information (P-orbit or P-total), vacuous on rigid structures; posterior claim UNVERIFIED |
 | D3 | Extension-independence condition (established scope, not complete IO4): kernel-equality formalised; generation restriction only — constant-kernel / fixed-order scope counterexample F8 shows it neither forbids index-shaped labels nor certifies observed labellings; not a dataset test |
 | D4 | RETIRED (io4-05r): as stated unsatisfiable (indiscrete preorder makes every labelling monotone); strict/total-order repair still evaded by F3 and rejects innocent monotone labellings; survives only as literal-C5 diagnostic |
-| D5 | Not formalized: content admissibility recursion unsolved (F6) |
+| D5 | Vacuous without admissibility constraints (io4-07): trivial factorisation `C=Sigma, c=l, f=id` satisfies `l=f o c` for every labelling; needs independent content domain, identity assignment independent of position, cross-structure meaning, provenance evidence — not verifiable from finished tuple alone (§1); D5 open |
 | F5 | Overclaimed verdict corrected to ILLUSTRATIVE; importance CONJECTURE |
 | IO4 overall | UNVERIFIED — do not mark PROVEN |
 
