@@ -307,3 +307,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem154PellLucasBoundary.lean
           ~/.elan/bin/lean lean/Theorem155TetranacciBoundary.lean
           ~/.elan/bin/lean lean/Lean100ZipWithBoundary.lean
+          ~/.elan/bin/lean lean/Lean102ScanlBoundary.lean
