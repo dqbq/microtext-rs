@@ -24,3 +24,12 @@ structural/computational/certification.
 8. C implementation, Lean verification, synthetic Bangla+
    English, size vs capability measurement.
 No AGI/novelty claim before proof/audit/tests.
+
+## Review corrections
+IO4 not solved, impossibility+D3 scope only. D3 vs positional
+exclusion layered possible not mutually exclusive. Regime
+I/II equivalence policy. Partition/cover terminology precise.
+Norm/alpha application-informed, debt as function of r
+alternative. ORDER 005-19 done f7bc9be before owner decisions.
+Safeguards: no silent assumptions, no cross-layer inference,
+no premature success claims. Merge DISABLED Phase2 FROZEN.
