@@ -146,6 +146,7 @@ theorem t_strict_step (n : Nat) :
   show t (n + 4) < t ((n + 1) + 4)
   rw [t_add_four (n + 1)]
   have heq : t (n + 1 + 3) = t (n + 4) := rfl
+  have heq2 : t (n + 1 + 2) = t (n + 3) := rfl
   have hpos := t_add_three_pos n
   omega
 
