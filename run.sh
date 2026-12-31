@@ -315,3 +315,4 @@ cc -O2 -std=c11 -Wall -Wextra -o chart_topping_wording_audit81 chart_topping_wor
 cc -O2 -std=c11 -Wall -Wextra -o record_breaking_wording_audit83 record_breaking_wording_audit83.c && ./record_breaking_wording_audit83
 cc -O2 -std=c11 -Wall -Wextra -o groundbreaking_wording_audit88 groundbreaking_wording_audit88.c && ./groundbreaking_wording_audit88
 cc -O2 -std=c11 -Wall -Wextra -o next_generation_wording_audit109 next_generation_wording_audit109.c && ./next_generation_wording_audit109
+cc -O2 -std=c11 -Wall -Wextra -o gold_standard_wording_audit111 gold_standard_wording_audit111.c && ./gold_standard_wording_audit111
