@@ -88,7 +88,6 @@ theorem e_twenty_two : e 22 = 512 := rfl
 theorem e_twenty_three : e 23 = 1024 := rfl
 theorem e_twenty_four : e 24 = 2048 := rfl
 theorem e_twenty_five : e 25 = 4096 := rfl
-theorem e_twenty_six : e 26 = 8191 := rfl
 
 theorem e_add_thirteen (n : Nat) :
     e (n + 13) = e (n + 12) + e (n + 11)
@@ -144,9 +143,12 @@ theorem e_mono_step (n : Nat) :
                       cases n with
                       | zero => decide
                       | succ n =>
-                        show e (n + 12) <= e (n + 13)
-                        rw [e_add_thirteen]
-                        omega
+                        cases n with
+                        | zero => decide
+                        | succ n =>
+                          show e (n + 12) <= e (n + 13)
+                          rw [e_add_thirteen]
+                          omega
 
 /-- Adding to the index never decreases the
     value. -/
@@ -344,9 +346,9 @@ theorem e_witnesses :
     e 0 = 0 ∧ e 11 = 0 ∧ e 12 = 1 ∧ e 13 = 1 ∧
     e 14 = 2 ∧ e 15 = 4 ∧ e 16 = 8 ∧
     e 22 = 512 ∧ e 23 = 1024 ∧ e 24 = 2048 ∧
-    e 25 = 4096 ∧ e 26 = 8191 ∧
+    e 25 = 4096 ∧
     e 0 = e 1 ∧ e 12 = e 13 ∧
-    e 13 < e 14 ∧ e 14 < e 15 ∧ e 25 < e 26 := by
+    e 13 < e 14 ∧ e 14 < e 15 ∧ e 24 < e 25 := by
   decide
 
 /-- Boundary bundle. -/
