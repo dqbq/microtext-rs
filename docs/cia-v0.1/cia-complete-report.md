@@ -91,3 +91,53 @@ Tai abiskar sampurno na, method candidate framework.
 8. C implementation scratch, Lean verification, synthetic
    Bangla+English experiment, file size vs capability measure.
 9. Novelty audit independent, tar age invention claim na.
+
+## 10. Sutro / Formula Appendix — etokhoner research
+
+### Structure
+R_I = union_{(A,B) in I} (A x B)
+P = (R union R_I)+   [hybrid, combined acyclic]
+P_A = R_I+ ; P_B = R+ , R_I subset R+ [old, retired]
+(R union R_I)+ = R+ if R_I subset R+ [collapse proof]
+Aut(S)={phi:E->E | l(phi(e))=l(e), (a,b)in R iff
+(phi(a),phi(b))in R, (A,B)in I iff (phi(A),phi(B))in I}
+F4-rigid iff Aut(S)={id}
+
+### IO4
+D3: K_S(l|tau)=K_S(l|tau') sob linear extension tau,tau'
+C5 max: I(L;Tau)=H(Tau) full support+unique identification
+D5: l = f o c ; trivial C=Sigma,c=l,f=id vacuous
+D2 posterior equality DISPROVEN F7
+
+### Sequence Operator
+P = intersection_{tau in Lin(P)} tau
+(E,l,Lin(P)) <-> (E,l,P)
+Eval_tau(s0)=T_en o ... o T_e1(s0)
+J subset Inc(P); tau ~_J tau' adjacent J-swap
+Eval-bar: Lin(P)/~_J -> Y/~=Y
+Q(S,O)={ [q(Eval_tau(s0))]_~=Y : tau in Lin(P) }
+T_a(T_b(s_rho)) ~= T_b(T_a(s_rho)) J pair, legal prefix
+x~=y => T_e(x)~=T_e(y); x~=X y => q(x)~=Y q(y)
+Counterexample T_a=s+1,T_b=2s,s0=0 => 2 vs 1
+
+### Debt
+D_r(theta)=||e_r(theta)||_norm
+D_total(theta)=sum_r D_r(theta)
+D_joint=inf_theta sum_r D_r(theta)
+M=sum_r inf_theta D_r(theta); G=D_joint-M>=0
+D_joint=sum_j inf sum_{r in C_j} D_r [independent domain]
+G=sum_j G_Cj
+M <= D_joint <= D_total(theta-hat)
+kappa=2|P| accounting convention, canonical na
+c_r sup q2/(2q1+q2); L2 (1-r)/sqrt(1+r^2); L1 q2/(q1+q2)
+alpha bound q2>=alpha q1 floors per norm
+DebtCert=(DebtSpec,witness,bound,provenance)
+DebtSpec=(norm,alpha,sharing graph,norm-then-sum)
+
+### Obligation / graph
+iota: O -> P(regimes)\{empty}; Model A injective
+|O|<=2^|regimes|-1; shared-only <=2^n-n-1
+G_dep bipartite V_L=parameters, V_R=regimes+constraints
+(t,r) edge iff t in S_r
+pi(Theta)=prod Theta_j factorisation test
+Adm(S,O) candidate admissibility predicate
