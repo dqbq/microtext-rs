@@ -320,3 +320,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean111StackBoundary.lean
           ~/.elan/bin/lean lean/Theorem178OctonacciBoundary.lean
           ~/.elan/bin/lean lean/Theorem180DecanacciBoundary.lean
+          ~/.elan/bin/lean lean/Theorem181NonanacciBoundary.lean
