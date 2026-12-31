@@ -317,3 +317,4 @@ cc -O2 -std=c11 -Wall -Wextra -o groundbreaking_wording_audit88 groundbreaking_w
 cc -O2 -std=c11 -Wall -Wextra -o next_generation_wording_audit109 next_generation_wording_audit109.c && ./next_generation_wording_audit109
 cc -O2 -std=c11 -Wall -Wextra -o gold_standard_wording_audit111 gold_standard_wording_audit111.c && ./gold_standard_wording_audit111
 cc -O2 -std=c11 -Wall -Wextra -o best_of_breed_wording_audit114 best_of_breed_wording_audit114.c && ./best_of_breed_wording_audit114
+cc -O2 -std=c11 -Wall -Wextra -o first_of_its_kind_wording_audit116 first_of_its_kind_wording_audit116.c && ./first_of_its_kind_wording_audit116
