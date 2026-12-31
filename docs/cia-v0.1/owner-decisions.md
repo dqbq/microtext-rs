@@ -49,3 +49,13 @@ nijer kothay likho. Na janle "tumi decide koro" bolo.
 ## 10. Next phase
 - A. Compatibility closure age
 - B. Phase 2 formula shuru (foundation open thakleo)
+
+## Recorded 2026-12-31
+1A Layered D3+D5; 2B Regime II J subset Inc(P);
+3A Partition; 4D norm defer separate labelled;
+5B alpha defer; 6B external+Adm(S,O);
+7C set of results Q(S,O)={ [q(Eval_tau(s0))] };
+8A incidence identity provisional convention, kappa not canonical;
+9 bipartite dependency/factor graph regime+parameter+constraint nodes;
+10A compatibility closure first, Phase2 frozen.
+Merge DISABLED IO4/novelty UNVERIFIED.
