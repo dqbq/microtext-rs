@@ -3,6 +3,7 @@
 Author: io4-03 (agi-lab), ORDER 001+002 (2026-12-31).
 Correction pass: io4-04 (agi-lab), owner review 2026-12-31.
 Targeted correction: io4-05r (agi-lab), D4 retired, D3 scope (F8).
+Wording/proof refinement: io4-06 (agi-lab), owner review io4-05r.
 IO4 overall: UNVERIFIED (not PROVEN; not ready for closure).
 Status: mathematical discovery only. No Phase 2 formulas, no code,
 no training, no architecture claim. Every claim labelled
@@ -35,42 +36,48 @@ does not say this is UNVERIFIED as stated.
 
 ## 1. Main negative result: IO4 is not a property of one structure
 
-- PROVEN (with explicit shared structure, io4-04 repair): No
-  predicate of a single finite structure `S = (E, l, <, I)` alone
-  is both sound (rejects every index-smuggled labelling) and
-  complete (accepts every innocent content labelling), provided
-  innocent labellings may be injective.
-  Explicit construction: fix a finite set `E` with `|E| >= 2`,
-  take `<` empty (antichain; every total order is a linear
-  extension), `I` arbitrary but fixed, `Sigma = Nat`, and an
-  injective `l : E -> Nat`. Provenance A (smuggled): define the
-  external index `idx` by sorting `E` according to `l` (smallest
-  label first); `idx` is a linear extension of the empty `<`, and
-  `l` is monotone in, hence compatible with and revealing of,
-  `idx` — this is C5 smuggling, with the smuggled labelling
-  explicitly compatible with a linear extension. Provenance B
-  (innocent): each occurrence's content is a distinct word and
-  `l` is word identity (an injective content code assigned
-  without reference to any index). Both provenances produce the
-  identical tuple `S = (E, l, <, I)`. A predicate of `S` alone
-  returns one verdict for both, so it either accepts the smuggled
-  case or rejects the innocent case. QED.
+- PROVEN (proof refined io4-06, owner review): No predicate of a
+  finished structure `S = (E, l, <, I)` alone is both sound
+  (rejects every positional-smuggled labelling) and complete
+  (accepts every innocent content labelling), under the
+  admissibility assumptions below. Construction with the external
+  order chosen FIRST, independently of the labels (no post-hoc
+  index selection): let `E = {a, b}`, `<` empty, `I` arbitrary
+  but fixed, `Sigma = Nat`. First choose external order
+  `tau0 = (a, b)` independently. History A (positional
+  generation): assign labels by the previously selected order,
+  `l(a) = 0`, `l(b) = 1`. History B (content generation): `a`
+  and `b` carry two distinct content identities, and a fixed
+  content-to-label mapping assigns `l(a) = 0`, `l(b) = 1`
+  without consulting `tau0`; the alignment with `tau0` is by
+  coincidence, which is admissible. Both histories produce
+  exactly the same observed structure `S = (E, l, <, I)`. A
+  predicate of `S` alone returns one verdict for both, so it
+  either accepts the positional history or rejects the innocent
+  one. QED. (The same argument extends to any finite antichain
+  with injective labels.)
   Provenance assumptions, stated explicitly: (i) innocent
   injective content labelling is admissible (distinct contents
-  may receive distinct labels); (ii) the smuggled provenance is
-  admissible as an attack (an external index may be chosen after,
-  or aligned with, the labels); (iii) the predicate's only input
-  is the finished tuple `S` — no generation history, kernel, or
-  content map is observable. Under weaker assumptions (e.g.
-  innocent labellings required non-injective) the result need not
-  hold; that is exactly the D1 trade-off below.
+  may receive distinct labels, and coincidental alignment with
+  an external order does not make it positional); (ii) the
+  positional provenance is admissible as an attack (an
+  independently established external index may cause the
+  labels); (iii) the predicate's only input is the finished
+  tuple `S` — no generation history, kernel, or content map is
+  observable. Under weaker assumptions (e.g. innocent labellings
+  required non-injective) the result need not hold; that is
+  exactly the D1 trade-off below.
   This is an identifiability limitation of the finished
   structure, not evidence of new mathematics (owner review).
-- Corollary (PROVEN): IO4 must quantify over a class of structures,
-  a labelling kernel/distribution, or a provenance/content
-  factorisation — never over one `S`. Conservative single-`S`
-  predicates (e.g. bounded alphabet, §2-D1) can be sound-ish only by
-  also rejecting innocent cases (false positives).
+- Corollary (PROVEN, narrowed io4-06): No predicate of a
+  finished structure alone can be both sound and complete for
+  provenance-based positional-smuggling detection under the
+  stated admissibility assumptions. A stronger distinction
+  requires additional observable assumptions, such as generation
+  kernels, provenance information, or a restricted admissible
+  class. This does not prohibit every useful single-structure
+  restriction: D1 (bounded alphabet) imposes a useful structural
+  restriction, at the cost of false positives.
 - This is an identifiability statement, not a novelty claim:
   exchangeability, conditional independence and label/target
   leakage are prior art (PROVEN prior, §5).
@@ -137,8 +144,12 @@ kernel-equality condition
   extensions `Tau` and the joint model `Tau ~ P_Tau`,
   `L | Tau=tau ~ K_S(. | tau)`, kernel equality implies
   conditional independence `L ⟂ Tau | (<, I)`, i.e.
-  `I(L ; Tau | <, I) = 0` in the standard setting: labels refine
-  the partial order to a total order by exactly zero bits. C5
+  `I(L ; Tau | <, I) = 0` in the standard setting. Precisely
+  (io4-06, owner review): under the specified probability
+  distribution over linear extensions, the generated labels have
+  zero mutual information with the sampled extension. This does
+  not establish that labels cannot encode or coincide with some
+  fixed linear extension (see F8). C5
   violates D3 maximally (`l = idx` determines `idx` given
   `(<,I)` whenever `<` is not already total).
 - Distinction (PROVEN, by definition): kernel equality for
@@ -188,6 +199,20 @@ kernel-equality condition
   synthetic labelling process, not of the world. Whether CIA wants
   D3 for its own generated structures only is an owner decision
   (UNVERIFIED), not settled here.
+- Naming/scope (io4-06, owner review): D3 is recorded as a
+  separate established-scope candidate, the
+  *extension-independence condition*: a precise constraint on
+  how labels are generated relative to a sampled linear
+  extension. It is NOT declared the complete IO4 definition.
+  D5 (provenance/content factorisation) stays open; it is also
+  NOT declared complete IO4. Owner decision between objectives:
+  Option A, generation independence (adopt D3 as generation
+  constraint; limitation: does not certify finished labels free
+  of positional patterns) vs Option B, positional information
+  exclusion (labels cannot communicate an external positional
+  index, including fixed/hidden encodings; D3 alone cannot
+  establish this, D5 needs a formal provenance/content
+  admissibility theory, and §1 limits verification).
 
 ### D4. No fixed monotone decoder on Sigma — RETIRED (io4-05r)
 As originally stated: there is no total preorder on `Sigma`,
@@ -361,14 +386,14 @@ auxiliary restrictions).
   Novelty: UNVERIFIED. Not-found is not proof; no systematic
   literature search is claimed here.
 
-## 5.1 Verdict table after io4-04 + io4-05r corrections
+## 5.1 Verdict table after io4-04 + io4-05r + io4-06 corrections
 
 | Item | Verdict |
 |---|---|
-| Main impossibility (§1) | Accept with proof repair (explicit shared structure added); identifiability limitation, not new mathematics |
+| Main impossibility (§1) | Proof refined io4-06: tau0 chosen first independently, positional vs content histories, same observed structure; corollary narrowed to sound+complete provenance detection; identifiability limitation, not new mathematics |
 | D1 | Narrowed: injective labelling impossible for `|E|>K`; total-order encoding ruled out only when `n! > K^n` under stated observation model |
 | D2 | Claim corrected: marginal invariance does not imply independence from hidden linear extension (F7); posterior claim UNVERIFIED |
-| D3 | Strong candidate: kernel-equality formalised; generation restriction only — constant-kernel / fixed-order scope counterexample F8 shows it neither forbids index-shaped labels nor certifies observed labellings; not a dataset test |
+| D3 | Extension-independence condition (established scope, not complete IO4): kernel-equality formalised; generation restriction only — constant-kernel / fixed-order scope counterexample F8 shows it neither forbids index-shaped labels nor certifies observed labellings; not a dataset test |
 | D4 | RETIRED (io4-05r): as stated unsatisfiable (indiscrete preorder makes every labelling monotone); strict/total-order repair still evaded by F3 and rejects innocent monotone labellings; survives only as literal-C5 diagnostic |
 | D5 | Not formalized: content admissibility recursion unsolved (F6) |
 | F5 | Overclaimed verdict corrected to ILLUSTRATIVE; importance CONJECTURE |
@@ -393,10 +418,13 @@ Options with reasons, for the v0.1 mathematical closure report:
   violates A4 (PROVEN by definition of A4) and reopens exactly
   the P-total channel IO4/D3 exist to close. Awaiting owner
   decision.
-- IO4 form: D3 (kernel, checkable for generated structures,
-  too strong for natural data), D5 (provenance, needs new content
-  primitive + recursive admissibility), or D3-for-generation +
-  D5-for-data. Awaiting owner decision.
+- IO4 objective (io4-06): Option A generation independence
+  (D3 extension-independence condition as generation constraint;
+  does not certify finished labels) vs Option B positional
+  information exclusion (D3 alone insufficient; D5 provenance/
+  content admissibility theory required; §1 limits verification).
+  Neither D3 nor D5 is declared complete IO4. Awaiting owner
+  decision.
 
 No learning/loss/memory/growth formula is stated or implied.
 Next step is owner selection among §6 options, then proof
