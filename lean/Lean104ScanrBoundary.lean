@@ -106,6 +106,11 @@ theorem scanr_cons (f : Nat -> Nat -> Nat)
       f x (headOr a (scanr f a xs)) ::
         scanr f a xs := rfl
 
+/- The head of a cons is its first entry; the
+   default only fires on the empty list. -/
+theorem headOr_cons (a y : Nat) (ys : List Nat) :
+    headOr a (y :: ys) = y := rfl
+
 /- The head of a scan is the fold of the whole
    list: the default is never reached, because
    a scan always emits at least the initial
@@ -115,7 +120,8 @@ theorem headOr_scanr (f : Nat -> Nat -> Nat)
     headOr a (scanr f a xs) = foldr f a xs := by
   induction xs with
   | nil => rfl
-  | cons x xs ih => simp [scanr, headOr, foldr, ih]
+  | cons x xs ih =>
+      simp [scanr, headOr_cons, foldr, ih]
 
 /- The length law: one entry per suffix plus
    the initial value. -/
