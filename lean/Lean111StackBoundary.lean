@@ -182,7 +182,7 @@ theorem depth_pop_some {s t : Stack}
 theorem depth_app (s t : Stack) :
     depth (app s t) = depth s + depth t := by
   induction s with
-  | empty => rfl
+  | empty => simp [app, depth]
   | push x s ih =>
       show depth (app s t) + 1 =
         (depth s + 1) + depth t
@@ -236,7 +236,7 @@ theorem count_app (a : Nat) (s t : Stack) :
     count a (app s t) =
       count a s + count a t := by
   induction s with
-  | empty => rfl
+  | empty => simp [app, count]
   | push x s ih =>
       show (if a = x then 1 else 0) +
             count a (app s t) =
