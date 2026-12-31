@@ -154,6 +154,7 @@ theorem cstep_le (n : Nat) : cstep n ≤ 3 * n + 1 := by
   · rw [cstep_even n he]
     omega
   · rw [cstep_odd n (by omega)]
+    omega
 
 /-- Surjective: every `k` is the image of `2 * k`. -/
 theorem cstep_surjective (k : Nat) :
