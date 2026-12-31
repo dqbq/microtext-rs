@@ -146,6 +146,7 @@ theorem scanl_app_foldl (f : Nat -> Nat -> Nat)
       obtain ⟨ys, hys⟩ := ih (f a x)
       refine ⟨a :: ys, ?_⟩
       rw [scanl_cons, hys]
+      simp [app, foldl]
 
 /- Scanning a mapped list is scanning with the
    fused step: mapping first creates and loses
