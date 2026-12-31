@@ -319,3 +319,4 @@ cc -O2 -std=c11 -Wall -Wextra -o gold_standard_wording_audit111 gold_standard_wo
 cc -O2 -std=c11 -Wall -Wextra -o best_of_breed_wording_audit114 best_of_breed_wording_audit114.c && ./best_of_breed_wording_audit114
 cc -O2 -std=c11 -Wall -Wextra -o first_of_its_kind_wording_audit116 first_of_its_kind_wording_audit116.c && ./first_of_its_kind_wording_audit116
 cc -O2 -std=c11 -Wall -Wextra -o research_era_wording_audit122 research_era_wording_audit122.c && ./research_era_wording_audit122
+cc -O2 -std=c11 -Wall -Wextra -o disruptive_wording_audit125 disruptive_wording_audit125.c && ./disruptive_wording_audit125
