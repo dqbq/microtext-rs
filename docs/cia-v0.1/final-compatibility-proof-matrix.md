@@ -15,3 +15,10 @@ Matrix: hybrid/Aut established; D3 formalised integration
 open; D5/J/Adm/constructors/completeness UNVERIFIED;
 evaluation conditional; factorisation PROVEN assumptions;
 norm/alpha deferred; kappa unresolved; cross-layer NOT CLOSED.
+
+Baseline frozen. Notation V parameter coordinates.
+Eval-bar([tau])=[q(Eval_tau(s0))] well-defined only swap
+invariance+congruence. Next obligations D5, J construction,
+executable Adm, dependency validation, debt witness/bound,
+cross-layer proof. No reopen settled definitions without
+counterexample. Merge DISABLED Phase2 FROZEN.
