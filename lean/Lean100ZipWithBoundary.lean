@@ -102,6 +102,7 @@ theorem len_zipWith_le_left (f : Nat -> Nat -> Nat)
     (xs ys : List Nat) :
     len (zipWith f xs ys) ≤ len xs := by
   have h := len_zipWith f xs ys
+  rw [Nat.min_eq_min] at h
   omega
 
 /- The output never outgrows the right input. -/
@@ -109,6 +110,7 @@ theorem len_zipWith_le_right (f : Nat -> Nat -> Nat)
     (xs ys : List Nat) :
     len (zipWith f xs ys) ≤ len ys := by
   have h := len_zipWith f xs ys
+  rw [Nat.min_eq_min] at h
   omega
 
 /- Swapping the inputs while flipping the
