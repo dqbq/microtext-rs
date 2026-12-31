@@ -44,12 +44,16 @@ counterexample C5, which shows it fails without a label restriction).
   Status: CONJECTURE as an axiom choice; PROVEN that without it
   `<` is not a strict partial order (a cycle `a<b<a` gives `a<a`
   by transitivity, contradicting irreflexivity).
-- A2 (interaction soundness): for every `(A,B) in I`, every
-  `b in B` and every `a in A`, `a < b` or `a` reaches `b` through
-  `<`. Status: CONJECTURE (alternative: interactions *generate*
-  `<`, in which case A2 is a definition, not an axiom; which
-  direction is primitive is UNVERIFIED and must be decided before
-  any theorem using both).
+- A2 (interaction soundness): notation — `R` primitive relation,
+  `R+` its transitive closure (precedence), `R_I` the union of
+  `A x B` over `(A,B) in I`; direct precedence is included in
+  reachability, so no separate "or reaches" clause is needed
+  (`a2-formalization.md` §0). Two models, neither selected:
+  Model A generated — `R := R_I`, precedence `R_I+`, A2 a
+  definition; Model B constrained — primitive `R` supplied with
+  `R_I subset R+`, A2 an axiom. Status: CONJECTURE; which model
+  is primitive is UNVERIFIED, owner decision, must be decided
+  before any theorem using both.
 - A3 (renaming invariance): for any bijection `f : E -> E'`
   preserving labels, `<` and `I`, every CIA predicate holds of `S`
   iff it holds of `f(S)`. Status: PROVEN for predicates defined
@@ -157,8 +161,15 @@ Status: IO1+IO2+IO5 PROVEN jointly sufficient for `<` to be a
 renaming-invariant strict partial order (by §4). IO4 is
 CONJECTURE as stated — no formal definition of "encode" exists in
 v0.1, so the intrinsic-order claim is UNVERIFIED until IO4 is made
-precise (e.g. bounded alphabet, label statistics invariant under
-permutation of incomparable occurrences — both CONJECTURE).
+precise. Frozen IO4 record (`io4-formalization.md`, io4-08,
+eb2e71a): bounded alphabet (D1) and permutation-invariant label
+statistics (D2) are each INSUFFICIENT on their own as IO4
+formulations — D1 counting does not exclude joint label patterns
+encoding order, D2 marginal invariance does not guarantee
+independence from hidden positional information (F7; posterior
+equality implication DISPROVEN). D3 extension-independence is a
+separate generation constraint, D4 retired, D5 vacuous without
+content admissibility. Complete IO4 remains UNVERIFIED.
 
 Debt: defined in `debt-certificate.md` (DebtSpec tuple,
 norm-then-sum, sharing graph, merge disabled while norm/alpha
