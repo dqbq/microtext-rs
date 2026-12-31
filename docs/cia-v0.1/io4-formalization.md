@@ -1,6 +1,8 @@
 # IO4 Formalisation — What "Label Encodes Position" Must Mean
 
 Author: io4-03 (agi-lab), ORDER 001+002 (2026-12-31).
+Correction pass: io4-04 (agi-lab), owner review 2026-12-31.
+IO4 overall: UNVERIFIED (not PROVEN; not ready for closure).
 Status: mathematical discovery only. No Phase 2 formulas, no code,
 no training, no architecture claim. Every claim labelled
 PROVEN / DISPROVEN / CONJECTURE / UNVERIFIED.
@@ -32,16 +34,37 @@ does not say this is UNVERIFIED as stated.
 
 ## 1. Main negative result: IO4 is not a property of one structure
 
-- PROVEN: No predicate of a single finite structure
-  `S = (E, l, <, I)` alone is both sound (rejects every
-  index-smuggled labelling) and complete (accepts every innocent
-  content labelling), provided innocent labellings may be injective.
-  Proof: take `Sigma = Nat`, `l` injective. Provenance A:
-  `l(e) = idx(e)` — this is C5 smuggling. Provenance B: each
-  occurrence's content is a distinct word, `l` = word identity —
-  innocent. Both yield the identical `S`. A predicate of `S` alone
+- PROVEN (with explicit shared structure, io4-04 repair): No
+  predicate of a single finite structure `S = (E, l, <, I)` alone
+  is both sound (rejects every index-smuggled labelling) and
+  complete (accepts every innocent content labelling), provided
+  innocent labellings may be injective.
+  Explicit construction: fix a finite set `E` with `|E| >= 2`,
+  take `<` empty (antichain; every total order is a linear
+  extension), `I` arbitrary but fixed, `Sigma = Nat`, and an
+  injective `l : E -> Nat`. Provenance A (smuggled): define the
+  external index `idx` by sorting `E` according to `l` (smallest
+  label first); `idx` is a linear extension of the empty `<`, and
+  `l` is monotone in, hence compatible with and revealing of,
+  `idx` — this is C5 smuggling, with the smuggled labelling
+  explicitly compatible with a linear extension. Provenance B
+  (innocent): each occurrence's content is a distinct word and
+  `l` is word identity (an injective content code assigned
+  without reference to any index). Both provenances produce the
+  identical tuple `S = (E, l, <, I)`. A predicate of `S` alone
   returns one verdict for both, so it either accepts the smuggled
   case or rejects the innocent case. QED.
+  Provenance assumptions, stated explicitly: (i) innocent
+  injective content labelling is admissible (distinct contents
+  may receive distinct labels); (ii) the smuggled provenance is
+  admissible as an attack (an external index may be chosen after,
+  or aligned with, the labels); (iii) the predicate's only input
+  is the finished tuple `S` — no generation history, kernel, or
+  content map is observable. Under weaker assumptions (e.g.
+  innocent labellings required non-injective) the result need not
+  hold; that is exactly the D1 trade-off below.
+  This is an identifiability limitation of the finished
+  structure, not evidence of new mathematics (owner review).
 - Corollary (PROVEN): IO4 must quantify over a class of structures,
   a labelling kernel/distribution, or a provenance/content
   factorisation — never over one `S`. Conservative single-`S`
@@ -54,9 +77,21 @@ does not say this is UNVERIFIED as stated.
 ## 2. Candidate definitions, with verdicts
 
 ### D1. Bounded alphabet: `|Sigma| <= K`, K fixed independent of `|E|`
-- PROVEN: prevents injective labelling when `|E| > K`, so exact
-  P-total recovery from label alone (O1) is impossible there
-  (pigeonhole).
+- PROVEN (narrowed, io4-04): pigeonhole prevents *injective
+  per-occurrence* labelling when `|E| > K` — two occurrences
+  share a label. It does NOT by itself prove the complete label
+  assignment cannot encode a total order: a decoder may use the
+  pattern of labels across several occurrences.
+  Observation model, now explicit: decoder observes the full
+  assignment `l : E -> Sigma` (O1 per occurrence, jointly), and
+  the hidden quantity is a linear extension `idx`. For an
+  antichain of `n` occurrences there are `n!` possible linear
+  extensions and at most `K^n` label assignments, so exact
+  recovery of `idx` from `l` for every extension is impossible
+  when `n! > K^n` (counting, PROVEN under this observation
+  model) — not merely whenever `n > K`. For `n <= K` injective
+  smuggling is possible; for `K < n` with `n! <= K^n` counting
+  alone does not rule encoding out.
 - DISPROVEN as sufficient for "no position information":
   counterexample F1 below (coarse position with 2 labels).
 - DISPROVEN as necessary: counterexample F4 (innocent large
@@ -65,10 +100,22 @@ does not say this is UNVERIFIED as stated.
 
 ### D2. Automorphism invariance of the labelling kernel
 `P(l o pi) = P(l)` for every permutation `pi` preserving `(<, I)`.
-- PROVEN: labels then carry no information distinguishing
-  occurrences inside one automorphism orbit (P-orbit): the
-  posterior over orbit members given `l` equals the prior, by
-  invariance of the kernel under the orbit action.
+- CORRECTED (io4-04, owner review): the earlier claim that labels
+  then carry no P-orbit information, with posterior equal to
+  prior, is NOT justified as written and is withdrawn. Marginal
+  symmetry of the label distribution does not imply independence
+  from a hidden linear extension. Counterexample F7 below: two
+  incomparable occurrences `a, b` with identical structural
+  roles; hidden linear extension uniform over a-before-b and
+  b-before-a; label `0` to whichever comes first, `1` to
+  whichever comes second. Then `P(l(a)=0,l(b)=1) = 1/2` and
+  `P(l(a)=1,l(b)=0) = 1/2`, so D2's marginal
+  permutation-invariance holds, yet observing `l` reveals the
+  hidden linear extension exactly. PROVEN by construction.
+  Any repaired D2 posterior claim needs a precise probabilistic
+  model (joint distribution over extension and labels) and
+  additional assumptions beyond marginal invariance; none is
+  supplied here, so the claim stands UNVERIFIED.
 - DISPROVEN as sufficient for IO4: counterexample F2 (depth label
   is automorphism-invariant yet is pure position). D2 forbids
   P-orbit smuggling only; it permits P-partial and, on rigid
@@ -76,18 +123,41 @@ does not say this is UNVERIFIED as stated.
   including C5 (PROVEN: if Aut is trivial, D2 is vacuous).
 
 ### D3. Conditional independence from linear extension
-Labelling kernel satisfies `l ⟂ idx | (<, I)` for every linear
-extension `idx` of `<`; equivalently
-`P(l | <, I, idx)` is the same for all `idx` extending `<`.
-- PROVEN: then `I(l ; idx | <, I) = 0` (definition of conditional
-  independence): labels refine the partial order to a total order
-  by exactly zero bits. C5 violates D3 maximally (`l = idx`
-  determines `idx` given `(<,I)` whenever `<` is not already total).
+Formalisation (io4-04): fix a structure skeleton `(<, I)` on a
+finite set `E`. A *labelling kernel* `K_S` is a map assigning to
+each linear extension `tau` of `<` a probability distribution
+`K_S(. | tau)` over labellings `l : E -> Sigma`. D3 is the
+kernel-equality condition
+
+  `K_S(l | tau) = K_S(l | tau')` for every labelling `l` and
+  every pair of linear extensions `tau, tau'` of `<`.
+
+- PROVEN: given any probability distribution over linear
+  extensions `Tau` and the joint model `Tau ~ P_Tau`,
+  `L | Tau=tau ~ K_S(. | tau)`, kernel equality implies
+  conditional independence `L ⟂ Tau | (<, I)`, i.e.
+  `I(L ; Tau | <, I) = 0` in the standard setting: labels refine
+  the partial order to a total order by exactly zero bits. C5
+  violates D3 maximally (`l = idx` determines `idx` given
+  `(<,I)` whenever `<` is not already total).
+- Distinction (PROVEN, by definition): kernel equality for
+  *every* extension is stronger than conditional independence
+  under one particular distribution `P_Tau`. The latter is
+  distribution-dependent and says nothing about extensions with
+  `P_Tau`-probability zero; a kernel could leak position exactly
+  on a zero-probability extension while `I(L;Tau|<,I)=0` holds.
+  D3 as adopted here is the every-extension kernel condition.
+- Scope (owner review): D3 is an operational restriction on a
+  generation process (how labels are produced), not a test that
+  can determine whether an observed natural dataset contains
+  genuine content–position correlations. By §1 no such test on
+  finished structures exists in general.
 - PROVEN: D3 permits labels encoding P-partial (depth is a function
   of `<`, hence conditionally constant), which §0 argues is
   redundancy, not smuggling.
-- DISPROVEN as a requirement on natural data: counterexample F5
-  (content genuinely predicts position). D3 is a property of a
+- CONJECTURE against D3 as a requirement on natural data:
+  illustrative F5 (content may genuinely predict position;
+  not a proved counterexample). D3 is a property of a
   synthetic labelling process, not of the world. Whether CIA wants
   D3 for its own generated structures only is an owner decision
   (UNVERIFIED), not settled here.
@@ -124,7 +194,7 @@ position, ancestors, or index.
   `c` (counterexample F6). D5 needs its own admissibility clause
   on `c`, recursively — stated, not solved.
 
-## 3. Counterexamples / failed definitions (>=3; six given)
+## 3. Counterexamples / failed definitions (>=3; seven given)
 
 - F1 (kills D1-sufficiency): `Sigma = {0,1}`, `<` empty,
   `l(e) = 0` for the first half of `idx`, `1` for the second.
@@ -143,11 +213,25 @@ position, ancestors, or index.
   whose every word is distinct — injective innocent labelling,
   large `Sigma`. Any sound single-`S` IO4 rejecting C5 rejects
   this too (§1). PROVEN.
-- F5 (kills D3 as a data requirement): greetings occur first,
-  signatures last; content labels statistically encode P-total
-  with no smuggling anywhere. Forbidding this forbids learning
-  from natural sequences. PROVEN as an existence claim about
-  natural data; its importance for CIA is CONJECTURE.
+- F5 (motivates against D3 as a data requirement):
+  ILLUSTRATIVE example only (corrected io4-04; earlier PROVEN
+  existence claim about natural data withdrawn as overclaimed):
+  greetings occurring first and signatures last would be content
+  labels statistically encoding P-total with no smuggling. The
+  example demonstrates a plausible situation; it proves neither
+  an empirical claim about natural data nor that such a
+  correlation arose without positional leakage. Its importance
+  for CIA is CONJECTURE. A PROVEN version would need a precise
+  probability/causal model and a proved existence claim inside
+  that model; not supplied here.
+- F7 (kills D2's posterior claim, owner review): two
+  incomparable occurrences `a, b`, identical structural roles,
+  hidden linear extension uniform over a-before-b / b-before-a,
+  label `0` to the first and `1` to the second. Label
+  distribution is symmetric (`1/2`, `1/2`), satisfying D2
+  marginal invariance, yet labels reveal the hidden extension
+  exactly. PROVEN by construction. Marginal symmetry does not
+  imply independence from a hidden linear extension.
 - F6 (kills naive D5): content map `c(e) = (word, timestamp)`.
   Factorisation holds, index channel reopens through `c`. PROVEN.
 
@@ -176,22 +260,54 @@ auxiliary restrictions).
 
 ## 5. Literature / originality audit (strict)
 
-- Exchangeability and permutation invariance: de Finetti;
-  permutation-invariant architectures (DeepSets, GNNs) — PROVEN
-  prior. D2 is a restriction of these ideas, not new.
+- Exchangeability and permutation invariance: de Finetti's
+  theorem on exchangeable sequences (de Finetti, 1931;
+  standard statement e.g. Kallenberg, *Probabilistic
+  Symmetries and Invariance Principles*, Springer, 2005) —
+  PROVEN prior. Permutation-invariant/equivariant architectures:
+  Zaheer et al., "Deep Sets", NeurIPS 2017 (permutation-invariant
+  functions and permutation-equivariant models); graph neural
+  networks likewise. D2 is a restriction of these ideas, not new.
+  These establish permutation symmetry/exchangeability are not
+  new ingredients; they do not establish whether the IO4/CIA
+  combination is novel (UNVERIFIED).
 - Conditional independence / mutual information as "no extra
-  information": classical information theory — PROVEN prior. D3
-  is an application, not a new measure.
+  information": classical information theory (Shannon, 1948;
+  Cover & Thomas, *Elements of Information Theory*, 2nd ed.,
+  2006, ch. 2: zero conditional mutual information iff
+  conditional independence in the standard setting) — PROVEN
+  prior. D3 is an application, not a new measure.
 - Label/target leakage, identifiability up to automorphism:
-  prior in ML methodology and in causal discovery / event
-  structures / causal sets (spec §8) — PROVEN prior.
+  prior in ML methodology and in causal discovery (Spirtes,
+  Glymour & Scheines, *Causation, Prediction, and Search*,
+  2nd ed., 2000; Pearl, *Causality*, 2nd ed., 2009), event
+  structures (Winskel, 1980) and causal sets (Bombelli, Lee,
+  Meyer & Sorkin, *Phys. Rev. Lett.* 59, 1987) (spec §8) —
+  PROVEN prior.
 - Positional encoding and its removal: prior in sequence
-  modelling — PROVEN prior.
+  modelling (Vaswani et al., "Attention Is All You Need",
+  NeurIPS 2017, for positional encoding itself) — PROVEN prior.
 - Surviving candidate contribution is only the conjunction:
   IO4 stated as a kernel/provenance condition (D3/D5) inside the
   CIA package, with the §1 impossibility for single structures.
   Novelty: UNVERIFIED. Not-found is not proof; no systematic
   literature search is claimed here.
+
+## 5.1 Verdict table after io4-04 correction (owner review)
+
+| Item | Verdict |
+|---|---|
+| Main impossibility (§1) | Accept with proof repair (explicit shared structure added); identifiability limitation, not new mathematics |
+| D1 | Narrowed: injective labelling impossible for `|E|>K`; total-order encoding ruled out only when `n! > K^n` under stated observation model |
+| D2 | Claim corrected: marginal invariance does not imply independence from hidden linear extension (F7); posterior claim UNVERIFIED |
+| D3 | Strong candidate: kernel-equality formalised; operational generation restriction, not a dataset test |
+| D4 | Insufficient alone (F3) |
+| D5 | Not formalized: content admissibility recursion unsolved (F6) |
+| F5 | Overclaimed verdict corrected to ILLUSTRATIVE; importance CONJECTURE |
+| IO4 overall | UNVERIFIED — do not mark PROVEN |
+
+All unresolved claims above are preserved with their status
+tags; no claim was upgraded by this correction pass.
 
 ## 6. Structural decisions — OWNER's, not decided here
 
