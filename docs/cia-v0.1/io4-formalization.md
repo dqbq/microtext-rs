@@ -128,10 +128,13 @@ does not say this is UNVERIFIED as stated.
   `P(l(a)=1,l(b)=0) = 1/2`, so D2's marginal
   permutation-invariance holds, yet observing `l` reveals the
   hidden linear extension exactly. PROVEN by construction.
-  Any repaired D2 posterior claim needs a precise probabilistic
-  model (joint distribution over extension and labels) and
-  additional assumptions beyond marginal invariance; none is
-  supplied here, so the claim stands UNVERIFIED.
+  Status (io4-08, owner review): the original implication that
+  D2 guarantees posterior equality (posterior equal to prior)
+  is DISPROVEN, with F7 as the counterexample. Separately, a
+  different posterior theorem under additional probabilistic
+  assumptions (precise joint model over extension and labels,
+  beyond marginal invariance) may still hold; none is supplied
+  here, so that separate claim remains UNVERIFIED.
 - DISPROVEN as sufficient for IO4: counterexample F2 (depth label
   is automorphism-invariant yet is pure position).
 - CORRECTED final statement (io4-07, owner review; replaces the
@@ -164,9 +167,16 @@ kernel-equality condition
   distribution over linear extensions, the generated labels have
   zero mutual information with the sampled extension. This does
   not establish that labels cannot encode or coincide with some
-  fixed linear extension (see F8). C5
-  violates D3 maximally (`l = idx` determines `idx` given
-  `(<,I)` whenever `<` is not already total).
+  fixed linear extension (see F8). C5 violates D3's kernel
+  equality (`l = idx` determines `idx` given `(<,I)` whenever
+  `<` is not already total). The stronger phrase "violates D3
+  maximally", i.e. maximum mutual information
+  `I(L ; Tau) = H(Tau)`, holds only under explicit probability
+  assumptions: the deterministic rank labelling uniquely
+  identifies every linear extension, and the sampled extension
+  `Tau` has full support over all linear extensions. Without
+  those assumptions, only kernel-equality violation is claimed
+  (io4-08, owner review).
 - Distinction (PROVEN, by definition): kernel equality for
   *every* extension is stronger than conditional independence
   under one particular distribution `P_Tau`. The latter is
@@ -421,13 +431,13 @@ auxiliary restrictions).
   Novelty: UNVERIFIED. Not-found is not proof; no systematic
   literature search is claimed here.
 
-## 5.1 Verdict table after io4-04 + io4-05r + io4-06 + io4-07 corrections
+## 5.1 Verdict table after io4-04 + io4-05r + io4-06 + io4-07 + io4-08 corrections
 
 | Item | Verdict |
 |---|---|
 | Main impossibility (§1) | Accepted, proof refined io4-06 + io4-07: `I` empty, content identities/mapping fixed before external order, tau0 uniform realization `(a,b)`, positional vs content histories, same observed structure, different provenance; corollary narrowed to sound+complete provenance detection; identifiability limitation, not new mathematics |
 | D1 | Accepted, narrowed: injective labelling impossible for `|E|>K`; total-order encoding ruled out only when `n! > K^n` under stated observation model |
-| D2 | F7 accepted; final interpretation corrected io4-07: marginal invariance under automorphisms, no guarantee of independence from hidden positional information (P-orbit or P-total), vacuous on rigid structures; posterior claim UNVERIFIED |
+| D2 | F7 accepted; final interpretation corrected io4-07: marginal invariance under automorphisms, no guarantee of independence from hidden positional information (P-orbit or P-total), vacuous on rigid structures; original posterior-equality implication DISPROVEN by F7 (io4-08); separate posterior theorem under additional assumptions UNVERIFIED |
 | D3 | Extension-independence condition (established scope, not complete IO4): kernel-equality formalised; generation restriction only — constant-kernel / fixed-order scope counterexample F8 shows it neither forbids index-shaped labels nor certifies observed labellings; not a dataset test |
 | D4 | RETIRED (io4-05r): as stated unsatisfiable (indiscrete preorder makes every labelling monotone); strict/total-order repair still evaded by F3 and rejects innocent monotone labellings; survives only as literal-C5 diagnostic |
 | D5 | Vacuous without admissibility constraints (io4-07): trivial factorisation `C=Sigma, c=l, f=id` satisfies `l=f o c` for every labelling; needs independent content domain, identity assignment independent of position, cross-structure meaning, provenance evidence — not verifiable from finished tuple alone (§1); D5 open |
@@ -464,3 +474,15 @@ Options with reasons, for the v0.1 mathematical closure report:
 No learning/loss/memory/growth formula is stated or implied.
 Next step is owner selection among §6 options, then proof
 obligations for the chosen IO4 form.
+
+## 7. Status-record freeze (io4-08, owner review)
+
+Discovery loop temporarily stopped; no new definition (no D6/D7)
+is introduced by this pass. Frozen record: D3 is a separate
+established-scope extension-independence condition (generation
+constraint; does not certify finished labels). D5 remains open
+and vacuous without admissibility constraints. Neither D3 nor
+D5 solves IO4 completely. Complete IO4: UNVERIFIED.
+Literature novelty: UNVERIFIED. Option A (generation
+independence) vs Option B (positional-information exclusion)
+remains an owner decision, pending.
