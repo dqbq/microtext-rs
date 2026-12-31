@@ -122,13 +122,6 @@ theorem mem_insert (x y : Nat)
       by_cases h : x <= z
       · simp only [insert, if_pos h,
           List.mem_cons]
-        constructor
-        · rintro (rfl | hmem)
-          · exact Or.inl rfl
-          · exact Or.inr hmem
-        · rintro (rfl | hmem)
-          · exact Or.inl rfl
-          · exact Or.inr hmem
       · simp only [insert, if_neg h,
           List.mem_cons, ih]
         constructor
