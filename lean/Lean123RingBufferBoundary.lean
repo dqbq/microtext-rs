@@ -103,7 +103,10 @@ theorem length_takeCap_of_length_le
       | nil => rfl
       | cons x xs =>
           simp only [takeCap, List.length_cons]
-          rw [ih xs (by omega)]
+          have h' : xs.length ≤ n := by
+            simp only [List.length_cons] at h
+            omega
+          rw [ih xs h']
 
 theorem length_takeCap_of_cap_le
     (n : Nat) (xs : List Nat)
@@ -116,7 +119,10 @@ theorem length_takeCap_of_cap_le
       | nil => simp at h
       | cons x xs =>
           simp only [takeCap, List.length_cons]
-          rw [ih xs (by omega)]
+          have h' : n ≤ xs.length := by
+            simp only [List.length_cons] at h
+            omega
+          rw [ih xs h']
 
 /- Own ring buffer: fixed capacity and
    entries stored newest first, so the
@@ -185,8 +191,9 @@ theorem size_push_of_full
 theorem size_push_cap_zero
     (x : Nat) (r : Ring) (h : r.cap = 0) :
     size (push x r) = 0 := by
-  have := size_push_le_cap x r
-  omega
+  have hle : size (push x r) ≤ 0 :=
+    h ▸ size_push_le_cap x r
+  exact Nat.le_zero.mp hle
 
 theorem peek_push_of_cap_pos
     (x : Nat) (r : Ring) (h : 0 < r.cap) :
