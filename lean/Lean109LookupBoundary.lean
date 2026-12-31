@@ -158,6 +158,7 @@ theorem lookup_some_count_keys_pos {k w : Nat}
       by_cases hak : a = k
       · subst hak
         simp [count, keys]
+        omega
       · have htail : lookup k xs = some w := by
           simpa [lookup, hak] using h
         have hkna : ¬ k = a := fun hh => hak hh.symm
@@ -176,7 +177,7 @@ theorem count_keys_pos_lookup_some {k : Nat}
       obtain ⟨a, v⟩ := p
       by_cases hak : a = k
       · subst hak
-        exact ⟨v, lookup_cons_hit k v xs⟩
+        exact ⟨v, lookup_cons_hit a v xs⟩
       · have hkna : ¬ k = a := fun hh => hak hh.symm
         simp [count, keys, hkna] at h
         obtain ⟨w, hw⟩ := ih h
