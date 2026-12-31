@@ -308,3 +308,4 @@ jobs:
           ~/.elan/bin/lean lean/Theorem155TetranacciBoundary.lean
           ~/.elan/bin/lean lean/Lean100ZipWithBoundary.lean
           ~/.elan/bin/lean lean/Lean102ScanlBoundary.lean
+          ~/.elan/bin/lean lean/Lean103FoldrBoundary.lean
