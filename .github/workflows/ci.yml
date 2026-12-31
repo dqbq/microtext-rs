@@ -328,3 +328,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean122DequeBoundary.lean
           ~/.elan/bin/lean lean/Theorem187TridecanacciBoundary.lean
           ~/.elan/bin/lean lean/Lean123RingBufferBoundary.lean
+          ~/.elan/bin/lean lean/Lean124PriorityQueueBoundary.lean
