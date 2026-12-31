@@ -152,18 +152,20 @@ theorem count_insertSorted (v x : Nat)
       count v ys + (if v = x then 1 else 0) := by
   induction ys with
   | nil =>
-      by_cases hvx : v = x <;> simp [count, hvx]
+      by_cases hvx : v = x <;>
+        simp [insertSorted, count, hvx]
   | cons y ys ih =>
       by_cases h : x ≤ y
       · rw [insertSorted_cons_le x y ys h]
         by_cases hvx : v = x <;>
           by_cases hvy : v = y <;>
-          simp [count, hvx, hvy]
+          simp [count, hvx, hvy] <;> omega
       · rw [insertSorted_cons_gt x y ys h]
+        simp only [count]
+        rw [ih]
         by_cases hvx : v = x <;>
           by_cases hvy : v = y <;>
-          simp [count, hvx, hvy, ih] <;>
-          omega
+          simp [hvx, hvy] <;> omega
 
 /- Sorting preserves every count: the output is
    a permutation of the input, entry for entry
