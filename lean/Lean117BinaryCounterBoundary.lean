@@ -47,7 +47,7 @@
         [false, false, true] (value 4),
         while [true, true, false]
         increments in place to
-        [false, false, true, false].
+        [false, false, true].
 
     Scope lock only: this proves nothing
     about token correctness, Bangla/English
@@ -193,7 +193,7 @@ theorem counter_example :
       inc [true, true] = [false, false, true] ∧
       value (inc [true, true]) = 4 ∧
       inc [true, true, false] =
-        [false, false, true, false] ∧
+        [false, false, true] ∧
       value [true, false, true] = 5 := by
   decide
 
