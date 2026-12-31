@@ -85,3 +85,20 @@ discipline as operator requirement (prove order-independence
 or label UNVERIFIED), Object 2 only as analysis tool, never
 stored. Owner decision pending. No Phase 2 until foundations
 survive compatibility audit.
+
+## 6. ORDER 004-01 integration (brainGAS)
+Corrections in sequence-operator-004-01.md (b74a20b) supersede
+original formulations above where they differ.
+- Hybrid soundness decision: if old condition R_I subset R+
+  remains, then (R union R_I)+ = R+ PROVEN, interactions add no
+  new precedence. Hybrid interpretation adopted: R primitive
+  constraints, R_I interaction-generated constraints,
+  P=(R union R_I)+, A1 combined acyclicity, provenance of both
+  UNVERIFIED. Soundness condition NOT retained.
+- Two representation levels: order-level (E,l,P) abstraction;
+  full CIA (E,l,R,I,P) P derived. P alone loses source of each
+  precedence and joint-cause semantics (I1 vs I2 example).
+  Abstraction must not silently replace full representation.
+- Causal order != computational independence: central
+  distinction. Adjacent-swap / trace theory prior art, no
+  originality claim.
