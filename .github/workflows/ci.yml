@@ -309,3 +309,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean100ZipWithBoundary.lean
           ~/.elan/bin/lean lean/Lean102ScanlBoundary.lean
           ~/.elan/bin/lean lean/Lean103FoldrBoundary.lean
+          ~/.elan/bin/lean lean/Lean104ScanrBoundary.lean
