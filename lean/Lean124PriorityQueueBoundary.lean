@@ -103,10 +103,11 @@ theorem size_push (x : Nat) (q : PQ) :
   | nil => rfl
   | cons y ys ih =>
       show (insert x (y :: ys)).length = _
-      simp only [insert]
-      split
-      · rfl
-      · simp only [List.length_cons]
+      by_cases hxy : x <= y
+      · simp only [insert, if_pos hxy,
+          List.length_cons, size]
+      · simp only [insert, if_neg hxy,
+          List.length_cons, size]
         have h : (insert x ys).length =
             ys.length + 1 := ih
         omega
@@ -118,10 +119,18 @@ theorem mem_insert (x y : Nat)
   | nil =>
       simp [insert]
   | cons z zs ih =>
-      simp only [insert]
-      split with h
-      · simp [or_comm, or_left_comm]
-      · simp only [List.mem_cons, ih]
+      by_cases h : x <= z
+      · simp only [insert, if_pos h,
+          List.mem_cons]
+        constructor
+        · rintro (rfl | hmem)
+          · exact Or.inl rfl
+          · exact Or.inr hmem
+        · rintro (rfl | hmem)
+          · exact Or.inl rfl
+          · exact Or.inr hmem
+      · simp only [insert, if_neg h,
+          List.mem_cons, ih]
         constructor
         · rintro (rfl | rfl | hmem)
           · exact Or.inr (Or.inl rfl)
@@ -149,10 +158,11 @@ theorem sortedFrom_insert (lo x : Nat)
   induction xs generalizing lo with
   | nil => exact ⟨hlo, trivial⟩
   | cons y ys ih =>
-      simp only [insert]
-      split with hxy
-      · exact ⟨hlo, hxy, h.2⟩
-      · refine ⟨h.1, ih (lo := y) ?_ h.2⟩
+      by_cases hxy : x <= y
+      · simp only [insert, if_pos hxy]
+        exact ⟨hlo, hxy, h.2⟩
+      · simp only [insert, if_neg hxy]
+        refine ⟨h.1, ih (lo := y) ?_ h.2⟩
         omega
 
 theorem sorted_push (x : Nat) (q : PQ)
@@ -176,7 +186,7 @@ theorem head_le_of_sortedFrom (lo m : Nat)
   cases hy with
   | head => exact Nat.le_refl m
   | tail _ hmem =>
-      induction xs generalizing m with
+      induction xs generalizing lo m with
       | nil => cases hmem
       | cons z zs ih =>
           cases hmem with
@@ -184,7 +194,7 @@ theorem head_le_of_sortedFrom (lo m : Nat)
           | tail _ hmem' =>
               have hmz : m <= z := h.2.1
               have hle : z <= y :=
-                ih (m := z) h.2 hmem'
+                ih (lo := m) (m := z) h.2 hmem'
               omega
 
 theorem peekMin_is_min (m : Nat)
