@@ -326,3 +326,4 @@ jobs:
           ~/.elan/bin/lean lean/Lean120TreeTraversalBoundary.lean
           ~/.elan/bin/lean lean/Theorem186DodecanacciBoundary.lean
           ~/.elan/bin/lean lean/Lean122DequeBoundary.lean
+          ~/.elan/bin/lean lean/Theorem187TridecanacciBoundary.lean
