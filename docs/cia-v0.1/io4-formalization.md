@@ -2,6 +2,7 @@
 
 Author: io4-03 (agi-lab), ORDER 001+002 (2026-12-31).
 Correction pass: io4-04 (agi-lab), owner review 2026-12-31.
+Targeted correction: io4-05r (agi-lab), D4 retired, D3 scope (F8).
 IO4 overall: UNVERIFIED (not PROVEN; not ready for closure).
 Status: mathematical discovery only. No Phase 2 formulas, no code,
 no training, no architecture claim. Every claim labelled
@@ -152,6 +153,32 @@ kernel-equality condition
   can determine whether an observed natural dataset contains
   genuine content–position correlations. By §1 no such test on
   finished structures exists in general.
+- Scope counterexample F8 (io4-05r, PROVEN by construction):
+  D3 does not imply "the labels are not position-shaped", and
+  must not be paraphrased that way. (i) Constant kernel: `E =
+  {a, b}`, `<` empty, `Sigma = Nat`, `l0(a) = 0`, `l0(b) = 1`,
+  and `K_S(. | tau) = delta_{l0}` for both linear extensions
+  `tau`. Kernel equality holds exactly, so D3 is satisfied,
+  yet the finished labelling `l0` is literally the index
+  labelling of the extension `a` before `b`, and sorting by
+  label recovers that fixed total order. What D3 excludes is
+  only *dependence of the generation distribution on the
+  chosen extension* (here there is none, so `I(L ; Tau) = 0`
+  still holds); it does not forbid a constant, index-shaped
+  labelling, and the same observed `l0` is compatible with a
+  smuggled provenance (§1), so D3 cannot certify an observed
+  labelling innocent. (ii) Fixed-order skeleton: if `<` is
+  already total, there is exactly one linear extension, kernel
+  equality is vacuous, and `K_S(. | tau) = delta_{idx}`
+  satisfies D3 while `l = idx` literally. There the index is
+  already determined by `<` itself (P-partial, §0), so this is
+  redundancy rather than extra P-total information — but it
+  shows D3's content depends entirely on what `<` leaves
+  open. Conclusion: any restriction drawn from D3 is a
+  *generation restriction only* — a constraint on how labels
+  are produced relative to the choice of extension — never a
+  property testable on, or certifiable from, a finished
+  structure or dataset.
 - PROVEN: D3 permits labels encoding P-partial (depth is a function
   of `<`, hence conditionally constant), which §0 argues is
   redundancy, not smuggling.
@@ -162,18 +189,50 @@ kernel-equality condition
   D3 for its own generated structures only is an owner decision
   (UNVERIFIED), not settled here.
 
-### D4. No fixed monotone decoder on Sigma
-There is no total preorder on `Sigma`, fixed before seeing `S` and
-shared across the admissible class, w.r.t. which `l` is monotone
-along `idx`.
-- PROVEN: C5 in its literal form (`Sigma = Nat`, natural order)
-  violates D4.
-- DISPROVEN as sufficient: counterexample F3 (per-structure
+### D4. No fixed monotone decoder on Sigma — RETIRED (io4-05r)
+As originally stated: there is no total preorder on `Sigma`,
+fixed before seeing `S` and shared across the admissible class,
+w.r.t. which `l` is monotone along `idx`.
+- DISPROVEN as stated — indiscrete-preorder defect (PROVEN):
+  the indiscrete relation `x <= y` for all `x, y in Sigma` is a
+  total preorder (reflexive, transitive, total), it can be
+  fixed in advance and shared across any class, and *every*
+  labelling `l` is monotone w.r.t. it, since the conclusion
+  `l(e) <= l(e')` is always true. So the stated D4 is
+  satisfied by no labelling at all: it rejects innocent and
+  smuggled labellings alike and distinguishes nothing. The
+  defect is that mere monotonicity w.r.t. some preorder does
+  not express decodability — the indiscrete preorder's single
+  equivalence class carries no order information, so sorting
+  by it recovers nothing.
+- The syntactic repair is known but does not salvage D4 as
+  IO4 (PROVEN limitations): require a total *order*
+  (antisymmetric), or strict monotonicity
+  `idx(e) < idx(e') => l(e) <_Sigma l(e')` for the strict part
+  of the preorder (empty for the indiscrete preorder, so the
+  trivial witness is excluded when `|E| >= 2`). Even repaired,
+  D4 remains DISPROVEN as sufficient by F3 (per-structure
   permuted/hash encoding evades any fixed decoder while a
-  per-structure decoder recovers `idx` exactly). Note the dual
-  trap (PROVEN): if the Sigma-order may be chosen after seeing an
-  injective `l`, D4 is always violable by pullback along `l`, so
-  "fixed in advance, shared across class" is load-bearing.
+  per-structure decoder recovers `idx` exactly), and it
+  rejects innocent labellings that happen to be monotone in
+  the fixed Sigma-order (false positives, §1). Note also the
+  dual trap (PROVEN): if the Sigma-order may be chosen after
+  seeing an injective `l`, repaired D4 is always violable by
+  pullback along `l`, so "fixed in advance, shared across
+  class" is load-bearing and itself needs a class-level
+  quantifier discipline D4 never supplied.
+- Verdict (io4-05r): D4 is RETIRED as a candidate definition
+  of IO4, not repaired into one. Why retirement rather than
+  repair: the indiscrete defect shows the statement never
+  expressed its intent, and the repaired statement still
+  fails on both sides (F3 evasion; innocent monotone false
+  positives), so keeping it as a candidate would overstate
+  it. What survives is only a diagnostic: literal C5
+  (`Sigma = Nat`, natural order, `l = idx` strictly monotone)
+  is detectable by the repaired strict-monotonicity check
+  (PROVEN), which may serve as an auxiliary literal-attack
+  detector alongside a real IO4 form (D3/D5), never as IO4
+  itself.
 
 ### D5. Content factorisation (provenance form)
 There exists a content map `c : E -> C` and `f : C -> Sigma` with
@@ -194,7 +253,7 @@ position, ancestors, or index.
   `c` (counterexample F6). D5 needs its own admissibility clause
   on `c`, recursively — stated, not solved.
 
-## 3. Counterexamples / failed definitions (>=3; seven given)
+## 3. Counterexamples / failed definitions (>=3; eight given)
 
 - F1 (kills D1-sufficiency): `Sigma = {0,1}`, `<` empty,
   `l(e) = 0` for the first half of `idx`, `1` for the second.
@@ -234,6 +293,15 @@ position, ancestors, or index.
   imply independence from a hidden linear extension.
 - F6 (kills naive D5): content map `c(e) = (word, timestamp)`.
   Factorisation holds, index channel reopens through `c`. PROVEN.
+- F8 (bounds D3's scope, io4-05r): constant kernel
+  `K_S(. | tau) = delta_{l0}` with `l0(a) = 0`, `l0(b) = 1` on
+  the two-element antichain satisfies D3 exactly while the
+  finished labelling is index-shaped for one extension; and on
+  an already-total `<`, `K_S(. | tau) = delta_{idx}` satisfies
+  D3 vacuously while `l = idx` literally. PROVEN by
+  construction (full statement in §2-D3). D3 is a generation
+  restriction only; it neither forbids position-shaped labels
+  nor certifies an observed labelling.
 
 ## 4. Is the intrinsic-order claim established without IO4?
 
@@ -293,15 +361,15 @@ auxiliary restrictions).
   Novelty: UNVERIFIED. Not-found is not proof; no systematic
   literature search is claimed here.
 
-## 5.1 Verdict table after io4-04 correction (owner review)
+## 5.1 Verdict table after io4-04 + io4-05r corrections
 
 | Item | Verdict |
 |---|---|
 | Main impossibility (§1) | Accept with proof repair (explicit shared structure added); identifiability limitation, not new mathematics |
 | D1 | Narrowed: injective labelling impossible for `|E|>K`; total-order encoding ruled out only when `n! > K^n` under stated observation model |
 | D2 | Claim corrected: marginal invariance does not imply independence from hidden linear extension (F7); posterior claim UNVERIFIED |
-| D3 | Strong candidate: kernel-equality formalised; operational generation restriction, not a dataset test |
-| D4 | Insufficient alone (F3) |
+| D3 | Strong candidate: kernel-equality formalised; generation restriction only — constant-kernel / fixed-order scope counterexample F8 shows it neither forbids index-shaped labels nor certifies observed labellings; not a dataset test |
+| D4 | RETIRED (io4-05r): as stated unsatisfiable (indiscrete preorder makes every labelling monotone); strict/total-order repair still evaded by F3 and rejects innocent monotone labellings; survives only as literal-C5 diagnostic |
 | D5 | Not formalized: content admissibility recursion unsolved (F6) |
 | F5 | Overclaimed verdict corrected to ILLUSTRATIVE; importance CONJECTURE |
 | IO4 overall | UNVERIFIED — do not mark PROVEN |
